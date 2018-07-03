@@ -686,6 +686,16 @@ final class DefaultPermissionGrantPolicy {
                     && doesPackageSupportRuntimePermissions(storageManagerPckg)) {
                 grantRuntimePermissionsLPw(storageManagerPckg, STORAGE_PERMISSIONS, true, userId);
             }
+            
+            // Account Manager
+      	    PackageParser.Package accountManagerPackage = getDefaultProviderAuthorityPackageLPr(
+            "at.bitfire.davdroid", userId);
+      	    if (accountManagerPackage != null) {
+          	    grantRuntimePermissionsLPw(accountManagerPackage, CONTACTS_PERMISSIONS, userId);
+          	    grantRuntimePermissionsLPw(accountManagerPackage, CALENDAR_PERMISSIONS, userId);
+          	    grantRuntimePermissionsLPw(accountManagerPackage, LOCATION_PERMISSIONS, userId);
+      	    }
+            
             mService.mSettings.onDefaultRuntimePermissionsGrantedLPr(userId);
         }
     }
