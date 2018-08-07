@@ -100,6 +100,9 @@
     <color name="material_deep_teal_500">#ff077fff</color>
     <color name="material_deep_teal_700">#ff1059b3</color>
 
+    <color name="eelo_green_500">#ff38D874</color>
+    <color name="eelo_gray_500">#ff757575</color>
+
     <color name="material_blue_grey_200">#ffb0bec5</color>
     <color name="material_blue_grey_700">#ff455a64</color>
     <color name="material_blue_grey_800">#ff37474f</color>

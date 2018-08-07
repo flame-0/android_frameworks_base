@@ -50,6 +50,9 @@ please see themes_device_defaults.xml.
         <item name="disabledAlpha">@dimen/disabled_alpha_material_dark</item>
         <item name="backgroundDimAmount">0.6</item>
 
+        <item name="colorSwitchTrackOn">@color/eelo_green_500</item>
+        <item name="colorSwitchTrackOff">@color/eelo_gray_500</item>
+
         <!-- Text styles -->
         <item name="textAppearance">@style/TextAppearance.Material</item>
         <item name="textAppearanceInverse">@style/TextAppearance.Material.Inverse</item>
@@ -393,7 +396,7 @@ please see themes_device_defaults.xml.
         <item name="colorEdgeEffect">?attr/colorPrimary</item>
 
         <item name="colorControlNormal">?attr/textColorSecondary</item>
-        <item name="colorControlActivated">?attr/colorAccent</item>
+        <item name="colorControlActivated">@color/eelo_green_500</item>
 
         <item name="colorControlHighlight">@color/ripple_material_dark</item>
         <item name="colorButtonNormal">@color/btn_default_material_dark</item>
