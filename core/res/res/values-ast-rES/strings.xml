@@ -384,7 +384,7 @@
   <!-- Spoken description for ringer normal option. [CHAR LIMIT=NONE] -->
   <string name="silent_mode_ring">Timbre activáu</string>
   <!-- Reboot to Recovery Progress Dialog. This is shown before it reboots to recovery. -->
-  <string name="reboot_to_update_title">Anovamientu del sistema Android</string>
+  <string name="reboot_to_update_title">System update</string>
   <string name="reboot_to_update_prepare">Tresnando p\'anovar\u2026</string>
   <string name="reboot_to_update_package">Procesando\'l paquete d\'anovamientu\u2026</string>
   <string name="reboot_to_update_reboot">Reaniciando\u2026</string>
