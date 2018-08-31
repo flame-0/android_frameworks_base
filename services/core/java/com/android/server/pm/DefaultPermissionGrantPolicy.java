@@ -379,13 +379,13 @@ final class DefaultPermissionGrantPolicy {
             		&& doesPackageSupportRuntimePermissions(launcherPackage)){
             	grantRuntimePermissionsLPw(launcherPackage, LOCATION_PERMISSIONS, userId);
             }
-            
+
             // NlpMozillaBackend
             PackageParser.Package mozillaNlpBackendPackage = getSystemPackageLPr("org.microg.nlp.backend.ichnaea");
             if(launcherPackage != null
             		&& doesPackageSupportRuntimePermissions(launcherPackage)){
-            	grantRuntimePermissionsLPw(launcherPackage, PHONE_PERMISSIONS, userId);
-              grantRuntimePermissionsLPw(launcherPackage, LOCATION_PERMISSIONS, userId);
+            	grantRuntimePermissionsLPw(mozillaNlpBackendPackage, PHONE_PERMISSIONS, userId);
+              grantRuntimePermissionsLPw(mozillaNlpBackendPackage, LOCATION_PERMISSIONS, userId);
             }
 
             // Sim call manager
