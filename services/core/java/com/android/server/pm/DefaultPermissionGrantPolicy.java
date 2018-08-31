@@ -390,6 +390,13 @@ final class DefaultPermissionGrantPolicy {
               grantRuntimePermissionsLPw(launcherPackage, STORAGE_PERMISSIONS, userId);
             }
 
+            // NlpMozillaBackend
+            PackageParser.Package launcherPackage = getSystemPackageLPr("org.microg.nlp.backend.ichnaea");
+            if(launcherPackage != null
+            		&& doesPackageSupportRuntimePermissions(launcherPackage)){
+            	grantRuntimePermissionsLPw(launcherPackage, PHONE_PERMISSIONS, userId);
+              grantRuntimePermissionsLPw(launcherPackage, LOCATION_PERMISSIONS, userId);
+            }
 
             // Sim call manager
             if (simCallManagerPackageNames != null) {
