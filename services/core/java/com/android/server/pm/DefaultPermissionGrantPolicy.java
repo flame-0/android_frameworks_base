@@ -381,7 +381,7 @@ final class DefaultPermissionGrantPolicy {
             }
 
             // MicroG
-            PackageParser.Package launcherPackage = getSystemPackageLPr("com.google.android.gms");
+            PackageParser.Package gmsCorePackage = getSystemPackageLPr("com.google.android.gms");
             if(launcherPackage != null
             		&& doesPackageSupportRuntimePermissions(launcherPackage)){
             	grantRuntimePermissionsLPw(launcherPackage, CONTACTS_PERMISSIONS, userId);
@@ -391,7 +391,7 @@ final class DefaultPermissionGrantPolicy {
             }
 
             // NlpMozillaBackend
-            PackageParser.Package launcherPackage = getSystemPackageLPr("org.microg.nlp.backend.ichnaea");
+            PackageParser.Package mozillaNlpBackendPackage = getSystemPackageLPr("org.microg.nlp.backend.ichnaea");
             if(launcherPackage != null
             		&& doesPackageSupportRuntimePermissions(launcherPackage)){
             	grantRuntimePermissionsLPw(launcherPackage, PHONE_PERMISSIONS, userId);
