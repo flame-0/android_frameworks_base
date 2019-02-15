@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2007 The Android Open Source Project
+ * Copyright (C) 2019 e.foundation
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -777,18 +778,33 @@ public class NetworkManagementService extends INetworkManagementService.Stub
      * Notify our observers of DNS server information received.
      */
     private void notifyInterfaceDnsServerInfo(String iface, long lifetime, String[] addresses) {
-        final int length = mObservers.beginBroadcast();
-        try {
-            for (int i = 0; i < length; i++) {
-                try {
-                    mObservers.getBroadcastItem(i).interfaceDnsServerInfo(iface, lifetime,
-                        addresses);
-                } catch (RemoteException | RuntimeException e) {
-                }
-            }
-        } finally {
-            mObservers.finishBroadcast();
-        }
+		int useNwDNS = android.provider.Settings.System.getInt(mContext.getContentResolver(), "USE_NETWORK_DNS", 1);
+
+		if ( 0 != useNwDNS ) {
+			final int length = mObservers.beginBroadcast();
+		    try {
+		        for (int i = 0; i < length; i++) {
+		            try {
+		                mObservers.getBroadcastItem(i).interfaceDnsServerInfo(iface, lifetime,
+		                    addresses);
+		            } catch (RemoteException | RuntimeException e) {
+		            }
+		        }
+		    } finally {
+		        mObservers.finishBroadcast();
+		    }
+		} else {
+			final String[] xaddresses = new String[1];
+			String s = android.provider.Settings.System.getString(mContext.getContentResolver(), "OVERRIDE_DNS_IP_V4");
+			xaddresses[0] = s;
+            try {
+                mObservers.getBroadcastItem(0).interfaceDnsServerInfo(iface, lifetime, xaddresses);
+            } catch (RemoteException | RuntimeException e) {} 
+			finally {
+		        mObservers.finishBroadcast();
+		    }
+		}
+
     }
 
     /**
