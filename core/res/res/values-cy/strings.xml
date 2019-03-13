@@ -213,7 +213,7 @@
     <string name="silent_mode_silent">Caniad ffôn i fwrdd</string>
     <string name="silent_mode_vibrate">Caniad ffôn yn dirgrynu</string>
     <string name="silent_mode_ring">Caniad ffôn ymlaen</string>
-    <string name="reboot_to_update_title">Diweddariad system Android</string>
+    
     <string name="reboot_to_update_prepare">Yn paratoi i ddiweddaru\u2026</string>
     <string name="reboot_to_update_package">Yn prosesu\'r pecyn diweddaru\u2026</string>
     <string name="reboot_to_update_reboot">Yn ail-gychwyn\u2026</string>

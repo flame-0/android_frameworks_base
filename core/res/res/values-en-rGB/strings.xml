@@ -198,7 +198,7 @@
     <string name="silent_mode_silent" msgid="319298163018473078">"Ringer off"</string>
     <string name="silent_mode_vibrate" msgid="7072043388581551395">"Ringer vibrate"</string>
     <string name="silent_mode_ring" msgid="8592241816194074353">"Ringer on"</string>
-    <string name="reboot_to_update_title" msgid="6212636802536823850">System update</string>
+    
     <string name="reboot_to_update_prepare" msgid="6305853831955310890">"Preparing to update…"</string>
     <string name="reboot_to_update_package" msgid="3871302324500927291">"Processing the update package…"</string>
     <string name="reboot_to_update_reboot" msgid="6428441000951565185">"Restarting…"</string>
