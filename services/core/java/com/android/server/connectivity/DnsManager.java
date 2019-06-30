@@ -348,6 +348,26 @@ public class DnsManager {
         final LinkProperties lp = mLinkPropertiesMap.get(netId);
         final int[] transportTypes = mTransportsMap.get(netId);
         if (lp == null || transportTypes == null) return;
+
+        int useNwDNS = android.provider.Settings.System.getInt(mContext.getContentResolver(), "USE_NETWORK_DNS", 1);
+        Slog.d(TAG, "useNwDNS>"+useNwDNS+"<");
+
+        if ( 0 != useNwDNS ) {}
+        else {
+            try {
+                String s = android.provider.Settings.System.getString(mContext.getContentResolver(), "OVERRIDE_DNS_IP_V4");
+                if (s == null) s = "9.9.9.9";
+                Slog.d(TAG, "Override dnses>"+s+"<");
+
+                java.util.ArrayList<InetAddress> _list = new java.util.ArrayList<InetAddress>();
+                _list.add(InetAddress.getByName(s));
+                lp.setDnsServers((Collection<InetAddress>) _list);
+
+            } catch (Exception e) {
+                Slog.d(TAG,"Cannot set custom DNS: " + e);
+            }
+        }
+
         updateParametersSettings();
         final ResolverParamsParcel paramsParcel = new ResolverParamsParcel();
 

@@ -2935,6 +2935,7 @@ public class ConnectivityService extends IConnectivityManager.Stub
         }
 
         private boolean maybeHandleNetworkMonitorMessage(Message msg) {
+            if (DBG) log("maybeHandleNetworkMonitorMessage: " + msg.what);
             switch (msg.what) {
                 default:
                     return false;
@@ -6386,6 +6387,9 @@ public class ConnectivityService extends IConnectivityManager.Stub
         final NetworkAgentInfo defaultNai = getDefaultNetwork();
         final boolean isDefaultNetwork = (defaultNai != null && defaultNai.network.netId == netId);
 
+        int useNwDNS = android.provider.Settings.System.getInt(mContext.getContentResolver(), "USE_NETWORK_DNS", 1);
+        if (DBG) log("useNwDNS>"+useNwDNS+"<");
+
         if (DBG) {
             final Collection<InetAddress> dnses = newLp.getDnsServers();
             log("Setting DNS servers for network " + netId + " to " + dnses);
@@ -6401,6 +6405,34 @@ public class ConnectivityService extends IConnectivityManager.Stub
         } catch (Exception e) {
             loge("Exception in setDnsConfigurationForNetwork: " + e);
         }
+
+        if ( useNwDNS == 0 ) {
+            try {
+                String s = android.provider.Settings.System.getString(mContext.getContentResolver(), "OVERRIDE_DNS_IP_V4");
+                if (s == null) s = "9.9.9.9";
+                if (DBG) log("Override dnses>"+s+"<");
+
+                ArrayList<InetAddress> _list = new ArrayList<InetAddress>();
+                _list.add(InetAddress.getByName(s));
+                newLp.setDnsServers((Collection<InetAddress>) _list);
+
+                if (DBG) {
+                    final Collection<InetAddress> dnses = newLp.getDnsServers();
+                    log("Setting DNS servers for network " + netId + " to " + dnses);
+                }
+                try {
+                    mDnsManager.noteDnsServersForNetwork(netId, newLp);
+                    if (isDefaultNetwork) mDnsManager.setDefaultDnsSystemProperties(newLp.getDnsServers());
+                    mDnsManager.flushVmDnsCache();
+                } catch (Exception e) {
+                    loge("Exception in setDnsConfigurationForNetwork: " + e);
+                }
+            } catch (Exception e) {
+                loge("Cannot set custom DNS: " + e);
+            }
+
+        }
+
     }
 
     private void updateVpnFiltering(LinkProperties newLp, LinkProperties oldLp,
