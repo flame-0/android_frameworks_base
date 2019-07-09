@@ -220,7 +220,9 @@ public class NetworkManagementService extends INetworkManagementService.Stub
     private INetd mNetdService;
 
     private String mWifiInterfaceName, mDataInterfaceName;
+    private String mVpnInterfaceName;
     private BroadcastReceiver mPendingDataRestrictReceiver;
+    private BroadcastReceiver mPendingVpnRestrictReceiver;
 
     private IBatteryStats mBatteryStats;
 
@@ -277,6 +279,8 @@ public class NetworkManagementService extends INetworkManagementService.Stub
     final SparseBooleanArray mWifiBlacklist = new SparseBooleanArray();
     @GuardedBy("mQuotaLock")
     final SparseBooleanArray mDataBlacklist = new SparseBooleanArray();
+    @GuardedBy("mQuotaLock")
+    final SparseBooleanArray mVpnBlacklist = new SparseBooleanArray();
 
     @GuardedBy("mQuotaLock")
     private boolean mDataSaverMode;
@@ -308,6 +312,7 @@ public class NetworkManagementService extends INetworkManagementService.Stub
             new RemoteCallbackList<INetworkActivityListener>();
     private boolean mNetworkActive;
     private SparseBooleanArray mPendingRestrictOnData = new SparseBooleanArray();
+    private SparseBooleanArray mPendingRestrictOnVpn = new SparseBooleanArray();
 
     /**
      * Constructs a new NetworkManagementService instance
@@ -383,9 +388,19 @@ public class NetworkManagementService extends INetworkManagementService.Stub
                 processPendingDataRestrictRequests();
            }
         };
+        // Note: processPendingVpnRestrictRequests() will unregister
+        // mPendingVpnRestrictReceiver once it has been able to determine
+        // the vpn network interface name.
+        mPendingVpnRestrictReceiver = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                processPendingVpnRestrictRequests();
+           }
+        };
         final IntentFilter filter = new IntentFilter();
         filter.addAction(ConnectivityManager.CONNECTIVITY_ACTION);
         mContext.registerReceiver(mPendingDataRestrictReceiver, filter);
+        mContext.registerReceiver(mPendingVpnRestrictReceiver, filter);
     }
 
     private IBatteryStats getBatteryStats() {
@@ -2023,6 +2038,37 @@ public class NetworkManagementService extends INetworkManagementService.Stub
     }
 
     @Override
+    public void restrictAppOnVpn(int uid, boolean restrict) {
+        mContext.enforceCallingOrSelfPermission(CONNECTIVITY_INTERNAL, TAG);
+        // silently discard when control disabled
+        if (!mBandwidthControlEnabled) return;
+
+        initVpnInterface();
+        if (TextUtils.isEmpty(mVpnInterfaceName)) {
+            // We don't have an interface name since vpn is not active
+            // yet, so queue up the request for when it comes up alive
+            mPendingRestrictOnVpn.put(uid, restrict);
+            return;
+        }
+
+        synchronized (mQuotaLock) {
+            boolean oldValue = mVpnBlacklist.get(uid, false);
+            if (oldValue == restrict) {
+                return;
+            }
+            mVpnBlacklist.put(uid, restrict);
+        }
+
+        try {
+            final String action = restrict ? "add" : "remove";
+            mConnector.execute("bandwidth", action + "restrictappsonvpn",
+                    mVpnInterfaceName, uid);
+        } catch (NativeDaemonConnectorException e) {
+            throw e.rethrowAsParcelableException();
+        }
+    }
+
+    @Override
     public void restrictAppOnWifi(int uid, boolean restrict) {
         mContext.enforceCallingOrSelfPermission(CONNECTIVITY_INTERNAL, TAG);
 
@@ -2079,6 +2125,23 @@ public class NetworkManagementService extends INetworkManagementService.Stub
                 return false;
             }
         }
+    }
+
+    private void processPendingVpnRestrictRequests() {
+        initVpnInterface();
+        if (TextUtils.isEmpty(mVpnInterfaceName)) {
+            return;
+        }
+        if (mPendingVpnRestrictReceiver != null) {
+            mContext.unregisterReceiver(mPendingVpnRestrictReceiver);
+            mPendingVpnRestrictReceiver = null;
+        }
+        int count = mPendingRestrictOnVpn.size();
+        for (int i = 0; i < count; i++) {
+            restrictAppOnVpn(mPendingRestrictOnVpn.keyAt(i),
+                    mPendingRestrictOnVpn.valueAt(i));
+        }
+        mPendingRestrictOnVpn.clear();
     }
 
     @Override
@@ -3047,6 +3110,18 @@ public class NetworkManagementService extends INetworkManagementService.Stub
         LinkProperties linkProperties = cm.getLinkProperties(ConnectivityManager.TYPE_MOBILE);
         if (linkProperties != null) {
             mDataInterfaceName = linkProperties.getInterfaceName();
+        }
+    }
+
+    private void initVpnInterface() {
+        if (!TextUtils.isEmpty(mVpnInterfaceName)) {
+            return;
+        }
+        ConnectivityManager cm = (ConnectivityManager) mContext.getSystemService(
+                Context.CONNECTIVITY_SERVICE);
+        LinkProperties linkProperties = cm.getLinkProperties(ConnectivityManager.TYPE_VPN);
+        if (linkProperties != null) {
+            mVpnInterfaceName = linkProperties.getInterfaceName();
         }
     }
 }
