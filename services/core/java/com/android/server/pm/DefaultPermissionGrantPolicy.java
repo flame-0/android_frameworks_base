@@ -724,6 +724,13 @@ final class DefaultPermissionGrantPolicy {
                             && doesPackageSupportRuntimePermissions(appsPackage)) {
                 grantRuntimePermissionsLPw(appsPackage, STORAGE_PERMISSIONS, userId);
             }
+
+            // Message
+            appsPackage = getSystemPackageLPr("foundation.e.message");
+            if (appsPackage != null
+                            && doesPackageSupportRuntimePermissions(appsPackage)) {
+                grantRuntimePermissionsLPw(appsPackage, STORAGE_PERMISSIONS, userId);
+            }
             
             mService.mSettings.onDefaultRuntimePermissionsGrantedLPr(userId);
         }
