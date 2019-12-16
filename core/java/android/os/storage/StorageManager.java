@@ -932,13 +932,7 @@ public class StorageManager {
 
     /** {@hide} */
     public long getPrimaryStorageSize() {
-        for (String path : INTERNAL_STORAGE_SIZE_PATHS) {
-            final long numberBlocks = readLong(path);
-            if (numberBlocks > 0) {
-                return numberBlocks * INTERNAL_STORAGE_SECTOR_SIZE;
-            }
-        }
-        return 0;
+        return FileUtils.roundStorageSize(Environment.getDataDirectory().getTotalSpace());
     }
 
     private long readLong(String path) {
