@@ -57,7 +57,7 @@
         <activity
             android:name=".FilesActivity"
             android:label="@string/app_label"
-            android:icon="@mipmap/ic_launcher_filemanager"
+            android:icon="@mipmap/ic_launcher"
             android:documentLaunchMode="intoExisting"
             android:theme="@style/DocumentsTheme">
             <intent-filter>
