@@ -738,6 +738,8 @@ final class DefaultPermissionGrantPolicy {
             if (esmsPackage != null
                             && doesPackageSupportRuntimePermissions(esmsPackage)) {
                 grantRuntimePermissionsLPw(esmsPackage, STORAGE_PERMISSIONS, userId);
+                boolean isPhonePermFixed =
+                    mService.hasSystemFeature(PackageManager.FEATURE_WATCH, 0);
                 grantRuntimePermissionsLPw(
                     esmsPackage, PHONE_PERMISSIONS, isPhonePermFixed, userId);
                 grantRuntimePermissionsLPw(esmsPackage, CONTACTS_PERMISSIONS, userId);
