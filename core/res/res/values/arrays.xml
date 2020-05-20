@@ -136,6 +136,15 @@
         <item>@drawable/text_select_handle_middle_material</item>
         <item>@drawable/text_select_handle_right_material</item>
         <item>@drawable/toast_frame</item>
+        <item>@drawable/ic_user_icon_0</item>
+        <item>@drawable/ic_user_icon_1</item>
+        <item>@drawable/ic_user_icon_2</item>
+        <item>@drawable/ic_user_icon_3</item>
+        <item>@drawable/ic_user_icon_4</item>
+        <item>@drawable/ic_user_icon_5</item>
+        <item>@drawable/ic_user_icon_6</item>
+        <item>@drawable/ic_user_icon_7</item>
+        <item>@drawable/ic_user_icon_gray</item>
     </array>
 
     <!-- Do not translate. These are all of the color state list resources that should be
