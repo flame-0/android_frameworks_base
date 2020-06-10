@@ -778,6 +778,13 @@ final class DefaultPermissionGrantPolicy {
                 grantRuntimePermissionsLPw(appsPackage, STORAGE_PERMISSIONS, userId);
             }
 
+            // Seedvault
+            PackageParser.Package seedVaultPackage = getSystemPackageLPr("com.stevesoltys.seedvault");
+            if (seedVaultPackage != null
+                            && doesPackageSupportRuntimePermissions(seedVaultPackage)) {
+                grantRuntimePermissionsLPw(seedVaultPackage, STORAGE_PERMISSIONS, userId);
+            }
+
             mService.mSettings.onDefaultRuntimePermissionsGrantedLPr(userId);
         }
     }
