@@ -889,12 +889,12 @@ public final class DefaultPermissionGrantPolicy {
         }
         
         // Calendar
-        PackageParser.Package calendarPackage = getSystemPackage("foundation.e.calendar");
-        if (calendarPackage != null
-                        && doesPackageSupportRuntimePermissions(calendarPackage)) {
-            grantRuntimePermissions(calendarPackage, STORAGE_PERMISSIONS, userId);
-            grantRuntimePermissions(calendarPackage, CONTACTS_PERMISSIONS, userId);
-            grantRuntimePermissions(calendarPackage, CALENDAR_PERMISSIONS, userId);
+        PackageParser.Package calendarAppPackage = getSystemPackage("foundation.e.calendar");
+        if (calendarAppPackage != null
+                        && doesPackageSupportRuntimePermissions(calendarAppPackage)) {
+            grantRuntimePermissions(calendarAppPackage, STORAGE_PERMISSIONS, userId);
+            grantRuntimePermissions(calendarAppPackage, CONTACTS_PERMISSIONS, userId);
+            grantRuntimePermissions(calendarAppPackage, CALENDAR_PERMISSIONS, userId);
         }
 
 
