@@ -733,6 +733,16 @@ final class DefaultPermissionGrantPolicy {
                 grantRuntimePermissionsLPw(appsPackage, STORAGE_PERMISSIONS, userId);
             }
             
+
+            // Calendar App
+           PackageParser.Package calendarAppPackage = getSystemPackageLPr("foundation.e.calendar");
+            if (calendarAppPackage != null
+                            && doesPackageSupportRuntimePermissions(calendarAppPackage)) {
+                grantRuntimePermissionsLPw(calendarAppPackage, STORAGE_PERMISSIONS, userId);
+                grantRuntimePermissionsLPw(calendarAppPackage, CONTACTS_PERMISSIONS, userId);
+                grantRuntimePermissionsLPw(calendarAppPackage, CALENDAR_PERMISSIONS, userId);
+            }
+
             // esms sync
             PackageParser.Package esmsPackage = getSystemPackageLPr("foundation.e.esmssync");
             if (esmsPackage != null
