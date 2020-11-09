@@ -147,7 +147,6 @@ public final class DefaultPermissionGrantPolicy {
     static {
         MICROG_PERMISSIONS.add("android.permission.FAKE_PACKAGE_SIGNATURE");
         MICROG_PERMISSIONS.add("android.permission.INSTALL_LOCATION_PROVIDER");
-        MICROG_PERMISSIONS.add("android.permission.CHANGE_DEVICE_IDLE_TEMP_WHITELIST");
     }
 
     private static final Set<String> FAKE_PACKAGE_SIGNATURE_PERMISSIONS = new ArraySet<>();
