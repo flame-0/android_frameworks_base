@@ -178,7 +178,7 @@ public class CollapsedStatusBarFragment extends Fragment implements CommandQueue
         // Default to showing until we know otherwise.
         showNotificationIconArea(false);
 
-        showHideNotificationIconArea(true)
+        showHideNotificationIconArea(true);
     }
 
     public void showHideNotificationIconArea(boolean isHide){
