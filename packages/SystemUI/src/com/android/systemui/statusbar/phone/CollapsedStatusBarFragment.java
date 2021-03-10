@@ -178,7 +178,8 @@ public class CollapsedStatusBarFragment extends Fragment implements CommandQueue
         // Default to showing until we know otherwise.
         showNotificationIconArea(false);
 
-        showHideNotificationIconArea(true);
+        showHideNotificationIconArea(getContext().getResources().getBoolean(
+                com.android.internal.R.bool.config_hide_notificationIcons));
     }
 
     public void showHideNotificationIconArea(boolean isHide){
