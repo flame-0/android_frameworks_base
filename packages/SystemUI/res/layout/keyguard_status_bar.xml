@@ -39,7 +39,7 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_marginStart="@dimen/system_icons_super_container_margin_start"
-            android:gravity="center_vertical|end" >
+            android:gravity="center_vertical| start" >
             <include layout="@layout/system_icons" />
         </FrameLayout>
 
