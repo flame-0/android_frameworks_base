@@ -82,14 +82,13 @@
                     android:gravity="center_vertical|start"
                 />
 
-                <com.android.systemui.statusbar.AlphaOptimizedFrameLayout
+               <!-- <com.android.systemui.statusbar.AlphaOptimizedFrameLayout
                     android:id="@+id/notification_icon_area"
-                    android:visibility="gone"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:orientation="horizontal"
-                    android:clipChildren="false"/>
+                    android:clipChildren="false"/>-->
 
                 <com.android.keyguard.AlphaOptimizedLinearLayout
                     android:id="@+id/system_icon_area"
@@ -97,7 +96,6 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:orientation="horizontal"
-                    android:gravity="center_vertical|start"
                     >
 
                     <include layout="@layout/system_icons" />
@@ -137,7 +135,8 @@
 
         </com.android.systemui.statusbar.LineageStatusBarItemHolder>
 
-<!--        <com.android.keyguard.AlphaOptimizedLinearLayout android:id="@+id/system_icon_area"-->
+<!--        <com.android.keyguard.AlphaOptimizedLinearLayout -->
+<!--            android:id="@+id/system_icon_area"-->
 <!--            android:layout_width="0dp"-->
 <!--            android:layout_height="match_parent"-->
 <!--            android:layout_weight="1"-->
@@ -147,6 +146,15 @@
 
 <!--            <include layout="@layout/system_icons" />-->
 <!--        </com.android.keyguard.AlphaOptimizedLinearLayout>-->
+
+        <com.android.systemui.statusbar.AlphaOptimizedFrameLayout
+            android:id="@+id/notification_icon_area"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center_vertical|end"
+            android:clipChildren="false"/>
     </LinearLayout>
 
     <com.android.keyguard.AlphaOptimizedLinearLayout
