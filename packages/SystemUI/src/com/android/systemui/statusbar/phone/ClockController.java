@@ -76,7 +76,7 @@ public class ClockController implements TunerService.Tunable {
             case CLOCK_POSITION_RIGHT:
                 return mRightClock;
             case CLOCK_POSITION_LEFT:
-                return CLOCK_POSITION_LEFT;
+                return mLeftClock;
             case CLOCK_POSITION_CENTER:
             default:
                 if(mCutoutLocation == 1)
