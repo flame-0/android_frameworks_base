@@ -86,7 +86,7 @@
                     android:id="@+id/notification_icon_area"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-
+                    android:visibility="gone"
                     android:layout_weight="1"
                     android:orientation="horizontal"
                     android:clipChildren="false"/>
