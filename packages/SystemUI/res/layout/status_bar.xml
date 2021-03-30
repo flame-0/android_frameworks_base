@@ -83,6 +83,7 @@
                 />
 
                 <com.android.systemui.statusbar.AlphaOptimizedFrameLayout
+                    android:visibility="gone"
                     android:id="@+id/notification_icon_area"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
