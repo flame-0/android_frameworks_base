@@ -175,14 +175,11 @@ public class CollapsedStatusBarFragment extends Fragment implements CommandQueue
         if(isHide){
             notificationIconArea.setVisibility(View.GONE);
 
-            for (int i = 0; i < getChildCount(); i++) {
-                View child = getChildAt(i);
-                StatusIconState state = getViewStateFromChild(child);
-                state.xTranslation = width - state.xTranslation - child.getWidth();
-            }
+            isLayoutRtl()=false;
         }
         else {
             notificationIconArea.setVisibility(View.INVISIBLE);
+            isLayoutRtl()=true;
         }
 
 

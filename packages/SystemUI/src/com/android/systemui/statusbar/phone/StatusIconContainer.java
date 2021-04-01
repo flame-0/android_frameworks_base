@@ -271,14 +271,14 @@ public class StatusIconContainer extends AlphaOptimizedLinearLayout {
             }
         }
 
-//        // Stole this from NotificationIconContainer. Not optimal but keeps the layout logic clean
-//        if (isLayoutRtl()) {
-//            for (int i = 0; i < childCount; i++) {
-//                View child = getChildAt(i);
-//                StatusIconState state = getViewStateFromChild(child);
-//                state.xTranslation = width - state.xTranslation - child.getWidth();
-//            }
-//        }
+        // Stole this from NotificationIconContainer. Not optimal but keeps the layout logic clean
+        if (isLayoutRtl()) {
+            for (int i = 0; i < childCount; i++) {
+                View child = getChildAt(i);
+                StatusIconState state = getViewStateFromChild(child);
+                state.xTranslation = width - state.xTranslation - child.getWidth();
+            }
+        }
     }
 
     private void applyIconStates() {
