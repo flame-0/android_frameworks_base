@@ -37,7 +37,7 @@ import com.android.systemui.statusbar.stack.AnimationFilter;
 import com.android.systemui.statusbar.stack.AnimationProperties;
 import com.android.systemui.statusbar.stack.ViewState;
 import java.util.ArrayList;
-
+import android.view.ViewGroup;
 /**
  * A container for Status bar system icons. Limits the number of system icons and handles overflow
  * similar to {@link NotificationIconContainer}.
@@ -286,10 +286,11 @@ public class StatusIconContainer extends AlphaOptimizedLinearLayout {
 
 
     public void showHideNotificationIconArea(boolean isHide){
+        ViewGroup notificationIconArea = CollapsedStatusBarFragment.mStatusBar.findViewById(R.id.notification_icon_area);
 
         //ViewGroup notificationIconArea = mStatusBar.findViewById(R.id.notification_icon_area);
         if(isHide){
-          //  notificationIconArea.setVisibility(View.GONE);
+            notificationIconArea.setVisibility(View.GONE);
             // isLayoutRtl()=false;
 
             for (int i = 0; i < getChildCount(); i++) {
@@ -299,7 +300,7 @@ public class StatusIconContainer extends AlphaOptimizedLinearLayout {
             }
         }
         else {
-            //notificationIconArea.setVisibility(View.INVISIBLE);
+            notificationIconArea.setVisibility(View.INVISIBLE);
             //isLayoutRtl()=true;
         }
 
