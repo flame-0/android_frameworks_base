@@ -280,7 +280,7 @@ public class StatusIconContainer extends AlphaOptimizedLinearLayout {
 //            }
 //        }
 
-        showHideNotificationIconArea(true);
+        showHideNotificationIconArea(false);
 
     }
 
