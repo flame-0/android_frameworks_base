@@ -51,6 +51,7 @@ import android.util.Log;
 
 import android.net.Uri;
 import android.os.Handler;
+import android.app.ActivityManager;
 
 import static lineageos.providers.LineageSettings.System.HIDE_NOTIFICATIONICON_LEFT_SYSTEM_ICON;
 /**
@@ -102,7 +103,7 @@ public class CollapsedStatusBarFragment extends Fragment implements CommandQueue
         mCommandQueue = SysUiServiceProvider.getComponent(getContext(), CommandQueue.class);
 
 
-        mSettingObserver = new SettingObserver(new Handler(context.getMainLooper()));
+        mSettingObserver = new SettingObserver(new Handler(getContext().getMainLooper()));
     }
 
     @Override
