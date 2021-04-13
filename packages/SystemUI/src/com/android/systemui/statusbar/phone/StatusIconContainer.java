@@ -40,6 +40,9 @@ import com.android.systemui.statusbar.notification.stack.ViewState;
 import java.util.ArrayList;
 import java.util.List;
 
+import lineageos.providers.HIDE_NOTIFICATIONICON_LEFT_SYSTEM_ICON;
+import android.util.Log;
+
 /**
  * A container for Status bar system icons. Limits the number of system icons and handles overflow
  * similar to {@link NotificationIconContainer}.
@@ -341,13 +344,13 @@ public class StatusIconContainer extends AlphaOptimizedLinearLayout {
 
         Log.e("MoveLeftRightSystemIcon", "MoveLeftRightSystemIcon ......Testing ");
 
-        for (int i = 0; i < getChildCount(); i++) {
+       /* for (int i = 0; i < getChildCount(); i++) {
             View child = getChildAt(i);
             StatusIconState state = getViewStateFromChild(child);
             state.xTranslation = width - state.xTranslation - child.getWidth();
             state.xTranslation = getWidth() - state.xTranslation - child.getWidth();
         }
-
+*/
 
     }
 
