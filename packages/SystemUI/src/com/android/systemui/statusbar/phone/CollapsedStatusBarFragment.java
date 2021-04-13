@@ -179,6 +179,17 @@ public class CollapsedStatusBarFragment extends Fragment implements CommandQueue
         showNotificationIconArea(false);
     }
 
+
+
+    public void showHideNotificationIcon(){
+
+        Log.e("showHideNotificationIcon", "showHideNotificationIcon ......Testing.... ");
+
+        ViewGroup notificationIconArea = mStatusBar.findViewById(R.id.notification_icon_area);
+        notificationIconArea.setVisibility(View.GONE);
+    }
+
+
     @Override
     public void disable(int displayId, int state1, int state2, boolean animate) {
         if (displayId != getContext().getDisplayId()) {
