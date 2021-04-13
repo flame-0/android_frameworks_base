@@ -43,7 +43,9 @@ import com.android.systemui.statusbar.policy.NetworkController;
 import com.android.systemui.statusbar.policy.NetworkController.SignalCallback;
 import com.android.systemui.tuner.TunerService;
 
-//import lineageos.providers.HIDE_NOTIFICATIONICON_LEFT_SYSTEM_ICON;
+
+import lineageos.providers.LineageSettings;
+// LineageSettings.System.HIDE_NOTIFICATIONICON_LEFT_SYSTEM_ICON
 import android.database.ContentObserver;
 import android.util.Log;
 

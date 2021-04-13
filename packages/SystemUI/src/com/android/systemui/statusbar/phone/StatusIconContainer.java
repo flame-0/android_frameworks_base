@@ -40,7 +40,7 @@ import com.android.systemui.statusbar.notification.stack.ViewState;
 import java.util.ArrayList;
 import java.util.List;
 
-//import lineageos.providers.HIDE_NOTIFICATIONICON_LEFT_SYSTEM_ICON;
+import lineageos.providers.LineageSettings;
 import android.util.Log;
 
 /**
