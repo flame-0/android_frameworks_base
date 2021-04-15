@@ -43,6 +43,18 @@ import java.util.List;
 import lineageos.providers.LineageSettings;
 import android.util.Log;
 
+
+import android.content.SharedPreferences;
+import android.preference.PreferenceManager;
+// LineageSettings.System.HIDE_NOTIFICATIONICON_LEFT_SYSTEM_ICON
+import android.database.ContentObserver;
+
+import android.net.Uri;
+import android.os.Handler;
+import android.app.ActivityManager;
+
+import static lineageos.providers.LineageSettings.System.HIDE_NOTIFICATIONICON_LEFT_SYSTEM_ICON;
+
 /**
  * A container for Status bar system icons. Limits the number of system icons and handles overflow
  * similar to {@link NotificationIconContainer}.
@@ -74,14 +86,39 @@ public class StatusIconContainer extends AlphaOptimizedLinearLayout {
     // Any ignored icon will never be added as a child
     private ArrayList<String> mIgnoredSlots = new ArrayList<>();
 
+    private SettingObserver mSettingObserver;
+    private int mUser;
+
+
+
     public StatusIconContainer(Context context) {
         this(context, null);
+        mSettingObserver = new SettingObserver(new Handler(context.getMainLooper()));
+
+        //unRegister
+        context.getContentResolver().unregisterContentObserver(mSettingObserver);
+        //register
+        mUser = ActivityManager.getCurrentUser();
+        context.getContentResolver().registerContentObserver(
+                LineageSettings.System.getUriFor(HIDE_NOTIFICATIONICON_LEFT_SYSTEM_ICON),
+                false, mSettingObserver, mUser);
     }
 
     public StatusIconContainer(Context context, AttributeSet attrs) {
         super(context, attrs);
         initDimens();
         setWillNotDraw(!DEBUG_OVERFLOW);
+
+        mSettingObserver = new SettingObserver(new Handler(context.getMainLooper()));
+
+
+        //unRegister
+        context.getContentResolver().unregisterContentObserver(mSettingObserver);
+        //register
+        mUser = ActivityManager.getCurrentUser();
+        context.getContentResolver().registerContentObserver(
+                LineageSettings.System.getUriFor(HIDE_NOTIFICATIONICON_LEFT_SYSTEM_ICON),
+                false, mSettingObserver, mUser);
     }
 
     @Override
@@ -330,14 +367,14 @@ public class StatusIconContainer extends AlphaOptimizedLinearLayout {
             }
         }
 
-        // Stole this from NotificationIconContainer. Not optimal but keeps the layout logic clean
-//        if (isLayoutRtl()) {
-//            for (int i = 0; i < childCount; i++) {
-//                View child = getChildAt(i);
-//                StatusIconState state = getViewStateFromChild(child);
-//                state.xTranslation = width - state.xTranslation - child.getWidth();
-//            }
-//        }
+         Stole this from NotificationIconContainer. Not optimal but keeps the layout logic clean
+        if (isLayoutRtl()) {
+            for (int i = 0; i < childCount; i++) {
+                View child = getChildAt(i);
+                StatusIconState state = getViewStateFromChild(child);
+                state.xTranslation = width - state.xTranslation - child.getWidth();
+            }
+        }
     }
 
     public void moveLeftRightSystemIcon(){
@@ -476,4 +513,23 @@ public class StatusIconContainer extends AlphaOptimizedLinearLayout {
             return mAnimationFilter;
         }
     }.setDuration(200);
+
+    private final class SettingObserver extends ContentObserver {
+        public SettingObserver(Handler handler) {
+            super(handler);
+        }
+
+        @Override
+        public void onChange(boolean selfChange, Uri uri) {
+            super.onChange(selfChange, uri);
+
+            Log.e("showHideNotificationIcon", "Testing....onChange................selfChange...... "+selfChange+".....Uri...."+uri);
+
+            int hide_notificationIcon_left_system_icon = LineageSettings.System.getIntForUser(
+                    getContext().getContentResolver(), uri.getLastPathSegment(), 0, mUser);
+            Log.e("showHideNotificationIcon", "onChange................hide_notificationIcon_left_system_icon..... "+hide_notificationIcon_left_system_icon);
+            showHideNotificationIcon(hide_notificationIcon_left_system_icon);
+
+        }
+    }
 }

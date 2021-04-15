@@ -465,23 +465,11 @@ public class CollapsedStatusBarFragment extends Fragment implements CommandQueue
 
             Log.e("showHideNotificationIcon", "Testing....onChange................selfChange...... "+selfChange+".....Uri...."+uri);
 
-
-
             int hide_notificationIcon_left_system_icon = LineageSettings.System.getIntForUser(
                     getContext().getContentResolver(), uri.getLastPathSegment(), 0, mUser);
-
-
             Log.e("showHideNotificationIcon", "onChange................hide_notificationIcon_left_system_icon..... "+hide_notificationIcon_left_system_icon);
-
-
             showHideNotificationIcon(hide_notificationIcon_left_system_icon);
-//
-//            updateShowPercent();
-//            if (TextUtils.equals(uri.getLastPathSegment(),
-//                    Settings.Global.BATTERY_ESTIMATES_LAST_UPDATE_TIME)) {
-//                // update the text for sure if the estimate in the cache was updated
-//                updatePercentText();
-//            }
+
         }
     }
 
