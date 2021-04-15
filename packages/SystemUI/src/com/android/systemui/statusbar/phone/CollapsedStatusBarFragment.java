@@ -465,9 +465,6 @@ public class CollapsedStatusBarFragment extends Fragment implements CommandQueue
 
             Log.e("showHideNotificationIcon", "onChange................hide_notificationIcon_left_system_icon..... "+hide_notificationIcon_left_system_icon);
 
-            SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(getActivity());
-            boolean pref = sharedPrefs.getBoolean(uri.getLastPathSegment(), false);
-            Log.e("showHideNotificationIcon", "onChange................pref..... "+pref);
 
             showHideNotificationIcon();
 //
