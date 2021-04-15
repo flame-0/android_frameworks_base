@@ -43,6 +43,8 @@ import com.android.systemui.statusbar.policy.NetworkController;
 import com.android.systemui.statusbar.policy.NetworkController.SignalCallback;
 import com.android.systemui.tuner.TunerService;
 
+import android.content.SharedPreferences;
+import android.preference.PreferenceManager;
 
 import lineageos.providers.LineageSettings;
 // LineageSettings.System.HIDE_NOTIFICATIONICON_LEFT_SYSTEM_ICON
