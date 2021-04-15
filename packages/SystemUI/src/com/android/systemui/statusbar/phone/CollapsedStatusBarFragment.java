@@ -213,6 +213,7 @@ public class CollapsedStatusBarFragment extends Fragment implements CommandQueue
 
         ViewGroup notificationIconArea = mStatusBar.findViewById(R.id.notification_icon_area);
         notificationIconArea.setVisibility(View.GONE);
+
     }
 
 
@@ -451,6 +452,8 @@ public class CollapsedStatusBarFragment extends Fragment implements CommandQueue
         @Override
         public void onChange(boolean selfChange, Uri uri) {
             super.onChange(selfChange, uri);
+
+            Log.e("showHideNotificationIcon", "Testing....onChange................selfChange...... "+selfChange+".....Uri...."+uri);
 
             showHideNotificationIcon();
 //
