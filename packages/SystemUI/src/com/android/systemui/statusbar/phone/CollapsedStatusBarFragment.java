@@ -87,7 +87,7 @@ public class CollapsedStatusBarFragment extends Fragment implements CommandQueue
 
     private SettingObserver mSettingObserver;
     private int mUser;
-    private ViewGroup notificationIconArea
+    private ViewGroup notificationIconArea;
     private SignalCallback mSignalCallback = new SignalCallback() {
         @Override
         public void setIsAirplaneMode(NetworkController.IconState icon) {
