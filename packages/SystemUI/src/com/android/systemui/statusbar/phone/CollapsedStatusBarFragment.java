@@ -453,7 +453,14 @@ public class CollapsedStatusBarFragment extends Fragment implements CommandQueue
         public void onChange(boolean selfChange, Uri uri) {
             super.onChange(selfChange, uri);
 
+
+            uri
+
             Log.e("showHideNotificationIcon", "Testing....onChange................selfChange...... "+selfChange+".....Uri...."+uri);
+            Log.e("showHideNotificationIcon", "onChange................selfChange.Uri..... "+uri.getLastPathSegment());
+
+
+
 
             showHideNotificationIcon();
 //
