@@ -56,6 +56,11 @@ import android.os.Handler;
 import android.app.ActivityManager;
 
 import static lineageos.providers.LineageSettings.System.HIDE_NOTIFICATIONICON_LEFT_SYSTEM_ICON;
+
+import android.view.Gravity;
+import android.widget.FrameLayout;
+
+
 /**
  * Contains the collapsed status bar and handles hiding/showing based on disable flags
  * and keyguard state. Also manages lifecycle to make sure the views it contains are being
@@ -217,13 +222,23 @@ public class CollapsedStatusBarFragment extends Fragment implements CommandQueue
         if(null==notificationIconArea){
             notificationIconArea = mStatusBar.findViewById(R.id.notification_icon_area);
         }
+        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT);
 
         if(ishide_notificationIcon==1){
             notificationIconArea.setVisibility(View.GONE);
-            mSystemIconArea.setVisibility(View.GONE);
+           // mSystemIconArea.setVisibility(View.GONE);
+
+            params.gravity = Gravity.CENTER_VERTICAL|Gravity.START;
+            mSystemIconArea.setLayoutParams(params);
+
+
         }else {
             notificationIconArea.setVisibility(View.VISIBLE);
-            mSystemIconArea.setVisibility(View.VISIBLE);
+            //mSystemIconArea.setVisibility(View.VISIBLE);
+
+            params.gravity = Gravity.CENTER_VERTICAL|Gravity.END;
+            mSystemIconArea.setLayoutParams(params);
+
         }
 
     }
