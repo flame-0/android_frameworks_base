@@ -368,7 +368,7 @@ public class StatusIconContainer extends AlphaOptimizedLinearLayout {
         }
 
         // Stole this from NotificationIconContainer. Not optimal but keeps the layout logic clean
-        if (!isLayoutRtl()) {
+        if (isLayoutRtl()) {
             for (int i = 0; i < childCount; i++) {
                 View child = getChildAt(i);
                 StatusIconState state = getViewStateFromChild(child);
@@ -610,7 +610,7 @@ public class StatusIconContainer extends AlphaOptimizedLinearLayout {
             int hide_notificationIcon_left_system_icon = LineageSettings.System.getIntForUser(
                     getContext().getContentResolver(), uri.getLastPathSegment(), 0, mUser);
             Log.e("showHideNotificationIcon", "onChange................hide_notificationIcon_left_system_icon..... "+hide_notificationIcon_left_system_icon);
-            moveLeftRightSystemIcon(hide_notificationIcon_left_system_icon);
+            //moveLeftRightSystemIcon(hide_notificationIcon_left_system_icon);
 
         }
     }

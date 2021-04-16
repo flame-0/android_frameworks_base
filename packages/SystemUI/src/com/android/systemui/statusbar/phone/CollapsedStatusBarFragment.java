@@ -220,8 +220,10 @@ public class CollapsedStatusBarFragment extends Fragment implements CommandQueue
 
         if(ishide_notificationIcon==1){
             notificationIconArea.setVisibility(View.GONE);
+            mSystemIconArea.setVisibility(View.GONE);
         }else {
             notificationIconArea.setVisibility(View.VISIBLE);
+            mSystemIconArea.setVisibility(View.VISIBLE);
         }
 
     }
