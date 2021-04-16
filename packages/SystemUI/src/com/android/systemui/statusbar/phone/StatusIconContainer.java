@@ -379,15 +379,28 @@ public class StatusIconContainer extends AlphaOptimizedLinearLayout {
 
     public void moveLeftRightSystemIcon(int ishide_notificationIcon){
 
-        Log.e("MoveLeftRightSystemIcon", "MoveLeftRightSystemIcon ......Testing ");
+        Log.e("MoveLeftRightSystemIcon", "MoveLeftRightSystemIcon ......Testing ....."+ishide_notificationIcon);
 
-       /* for (int i = 0; i < getChildCount(); i++) {
-            View child = getChildAt(i);
-            StatusIconState state = getViewStateFromChild(child);
-            state.xTranslation = width - state.xTranslation - child.getWidth();
-            state.xTranslation = getWidth() - state.xTranslation - child.getWidth();
-        }
-*/
+       if(ishide_notificationIcon==1){
+           //hide notificaton icon and move system icon right to left
+           if (!isLayoutRtl()) {
+               for (int i = 0; i < childCount; i++) {
+                   View child = getChildAt(i);
+                   StatusIconState state = getViewStateFromChild(child);
+                   state.xTranslation = width - state.xTranslation - child.getWidth();
+               }
+           }
+       }
+       else {
+           //show notification icon and move system icon left to right
+           if (isLayoutRtl()) {
+               for (int i = 0; i < childCount; i++) {
+                   View child = getChildAt(i);
+                   StatusIconState state = getViewStateFromChild(child);
+                   state.xTranslation = width - state.xTranslation - child.getWidth();
+               }
+           }
+       }
 
     }
 

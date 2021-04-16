@@ -64,7 +64,7 @@
                 android:layout_height="match_parent"
                 android:layout_width="match_parent"
                 android:clipChildren="false"
-            >
+                >
                 <ViewStub
                     android:id="@+id/operator_name"
                     android:layout_width="wrap_content"
@@ -80,15 +80,28 @@
                     android:paddingStart="@dimen/status_bar_left_clock_starting_padding"
                     android:paddingEnd="@dimen/status_bar_left_clock_end_padding"
                     android:gravity="center_vertical|start"
-                />
+                    />
 
                 <com.android.systemui.statusbar.AlphaOptimizedFrameLayout
                     android:id="@+id/notification_icon_area"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
+
                     android:layout_weight="1"
                     android:orientation="horizontal"
                     android:clipChildren="false"/>
+
+                <com.android.keyguard.AlphaOptimizedLinearLayout
+                    android:id="@+id/system_icon_area"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical|start"
+                    >
+
+                    <include layout="@layout/system_icons" />
+                </com.android.keyguard.AlphaOptimizedLinearLayout>
 
             </LinearLayout>
         </FrameLayout>
@@ -99,7 +112,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:gravity="center_horizontal|center_vertical"
-        />
+            />
 
         <com.android.systemui.statusbar.AlphaOptimizedFrameLayout
             android:id="@+id/centered_icon_area"
@@ -108,6 +121,7 @@
             android:orientation="horizontal"
             android:clipChildren="false"
             android:gravity="center_horizontal|center_vertical"/>
+
 
         <com.android.systemui.statusbar.LineageStatusBarItemHolder
             android:id="@+id/network_traffic_holder"
@@ -125,16 +139,17 @@
 
         </com.android.systemui.statusbar.LineageStatusBarItemHolder>
 
-        <com.android.keyguard.AlphaOptimizedLinearLayout android:id="@+id/system_icon_area"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="horizontal"
-            android:gravity="center_vertical|end"
-            >
+        <!--        <com.android.keyguard.AlphaOptimizedLinearLayout -->
+        <!--            android:id="@+id/system_icon_area"-->
+        <!--            android:layout_width="0dp"-->
+        <!--            android:layout_height="match_parent"-->
+        <!--            android:layout_weight="1"-->
+        <!--            android:orientation="horizontal"-->
+        <!--            android:gravity="center_vertical|end"-->
+        <!--            >-->
 
-            <include layout="@layout/system_icons" />
-        </com.android.keyguard.AlphaOptimizedLinearLayout>
+        <!--            <include layout="@layout/system_icons" />-->
+        <!--        </com.android.keyguard.AlphaOptimizedLinearLayout>-->
     </LinearLayout>
 
     <com.android.keyguard.AlphaOptimizedLinearLayout
@@ -152,7 +167,7 @@
             android:singleLine="true"
             android:gravity="center"
             android:visibility="gone"
-        />
+            />
     </com.android.keyguard.AlphaOptimizedLinearLayout>
 
     <ViewStub
@@ -160,6 +175,7 @@
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout="@layout/emergency_cryptkeeper_text"
-    />
+        />
 
 </com.android.systemui.statusbar.phone.PhoneStatusBarView>
+
