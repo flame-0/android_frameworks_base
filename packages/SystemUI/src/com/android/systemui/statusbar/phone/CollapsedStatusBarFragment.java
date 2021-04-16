@@ -222,7 +222,7 @@ public class CollapsedStatusBarFragment extends Fragment implements CommandQueue
         if(null==notificationIconArea){
             notificationIconArea = mStatusBar.findViewById(R.id.notification_icon_area);
         }
-        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT);
+        //FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT);
 
         if(ishide_notificationIcon==1){
             notificationIconArea.setVisibility(View.GONE);
