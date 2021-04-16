@@ -367,7 +367,7 @@ public class StatusIconContainer extends AlphaOptimizedLinearLayout {
             }
         }
 
-         Stole this from NotificationIconContainer. Not optimal but keeps the layout logic clean
+        // Stole this from NotificationIconContainer. Not optimal but keeps the layout logic clean
         if (isLayoutRtl()) {
             for (int i = 0; i < childCount; i++) {
                 View child = getChildAt(i);
