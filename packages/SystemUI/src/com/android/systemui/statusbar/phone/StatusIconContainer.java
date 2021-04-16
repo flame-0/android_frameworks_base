@@ -380,7 +380,7 @@ public class StatusIconContainer extends AlphaOptimizedLinearLayout {
     public void moveLeftRightSystemIcon(int ishide_notificationIcon){
 
         Log.e("MoveLeftRightSystemIcon", "MoveLeftRightSystemIcon ......Testing ....."+ishide_notificationIcon);
-
+        resetViewStates();
         mLayoutStates.clear();
         float width = getWidth();
         float translationX = width - getPaddingEnd();
@@ -468,6 +468,8 @@ public class StatusIconContainer extends AlphaOptimizedLinearLayout {
                }
            }
        }
+
+        applyIconStates();
 
     }
 
