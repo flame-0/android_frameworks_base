@@ -211,6 +211,8 @@ public class CollapsedStatusBarFragment extends Fragment implements CommandQueue
 
         // Default to showing until we know otherwise.
         showNotificationIconArea(false);
+
+        notificationIconArea.setVisibility(View.GONE);
     }
 
 
@@ -222,25 +224,23 @@ public class CollapsedStatusBarFragment extends Fragment implements CommandQueue
         if(null==notificationIconArea){
             notificationIconArea = mStatusBar.findViewById(R.id.notification_icon_area);
         }
-        if(null!=mNetworkTrafficHolder){
-            mNetworkTrafficHolder = mStatusBar.findViewById(R.id.network_traffic_holder);
-        }
-        //FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT);
+
+        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT);
 
         if(ishide_notificationIcon==1){
             notificationIconArea.setVisibility(View.GONE);
-            mNetworkTrafficHolder.setVisibility(View.GONE);
 
-//            params.gravity = Gravity.CENTER_VERTICAL|Gravity.START;
-//            mSystemIconArea.setLayoutParams(params);
+
+            params.gravity = Gravity.CENTER_VERTICAL|Gravity.START;
+            mSystemIconArea.setLayoutParams(params);
 
 
         }else {
             notificationIconArea.setVisibility(View.VISIBLE);
-            mNetworkTrafficHolder.setVisibility(View.VISIBLE);
 
-//            params.gravity = Gravity.CENTER_VERTICAL|Gravity.END;
-//            mSystemIconArea.setLayoutParams(params);
+
+            params.gravity = Gravity.CENTER_VERTICAL|Gravity.END;
+            mSystemIconArea.setLayoutParams(params);
 
         }
 
