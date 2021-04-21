@@ -115,7 +115,7 @@ class NetworkPolicyManagerShellCommand extends ShellCommand {
         }
         switch(type) {
             case "status":
-                pw.println(if (mInterface.isFirewallEnabled() ? "enabled" : "disabled"));
+                pw.println(mInterface.isFirewallEnabled() ? "enabled" : "disabled");
                 return 0;
             case "enable":
                 return enableFireWall(true);
@@ -126,14 +126,14 @@ class NetworkPolicyManagerShellCommand extends ShellCommand {
         return -1;
     }
 
-    private int enableFireWall(boolean enable) {
+    private int enableFireWall(boolean enable) throws RemoteException {
         final PrintWriter pw = getOutPrintWriter();
         try {
             mInterface.setFirewallEnabled(enable);
-            pw.println("OK")
+            pw.println("OK");
             return 0;
         } catch (Exception e) {
-            pw.println("Error: " + e.getMessage);
+            pw.println("Error: " + e.getMessage());
             return -1;
         }
     }

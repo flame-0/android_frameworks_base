@@ -583,6 +583,14 @@ public class NetworkPolicyManagerService extends INetworkPolicyManager.Stub {
 
     // TODO: migrate notifications to SystemUI
 
+    // Firewall tests
+    public boolean isFirewallEnabled() throws RemoteException {
+        return mNetworkManager.isFirewallEnabled();
+    }
+
+    public void setFirewallEnabled(boolean enabled) throws RemoteException {
+        mNetworkManager.setFirewallEnabled(enabled);
+    }
 
     interface Stats {
         int UPDATE_NETWORK_ENABLED = 0;
