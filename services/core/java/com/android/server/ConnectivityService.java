@@ -1265,9 +1265,11 @@ public class ConnectivityService extends IConnectivityManager.Stub
         }
 
         //firewall test - try to block hardcoded IP address 51.158.73.142, 188.165.21.119
+        if (DBG) log("Checking if LinkProperties should be blocked for uid: " + uid);
         for (LinkAddress la : lp.getLinkAddresses()) {
-            if (la.getAddress().getHostAddress().contains("51.158.73.142") ||
-                    la.getAddress().getHostAddress().contains("188.165.21.119")) {
+            String address = la.getAddress().getHostAddress();
+            if (DBG) log("Following address found: " + address);
+            if (address.contains("51.158.73.142") || address.contains("188.165.21.119")) {
                 return true;
             }
         }
