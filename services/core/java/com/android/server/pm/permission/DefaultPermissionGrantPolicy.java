@@ -769,8 +769,10 @@ public final class DefaultPermissionGrantPolicy {
                 STORAGE_PERMISSIONS);
 
         // Launcher
-        String launcherPackage = "foundation.e.blisslauncher";
-        grantPermissionsToSystemPackage(launcherPackage, userId, ALWAYS_LOCATION_PERMISSIONS, STORAGE_PERMISSIONS);
+        // Commented for testing purpose.
+        // TODO: Uncomment if necessary
+        // String launcherPackage = "foundation.e.blisslauncher";
+        // grantPermissionsToSystemPackage(launcherPackage, userId, ALWAYS_LOCATION_PERMISSIONS, STORAGE_PERMISSIONS);
         
 	// NlpMozillaBackend
 	String mozillaNlpBackendPackage = "org.microg.nlp.backend.ichnaea";
