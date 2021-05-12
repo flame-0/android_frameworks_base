@@ -386,6 +386,8 @@ public final class DefaultPermissionGrantPolicy {
     @SafeVarargs
     private final void grantPermissionsToSystemPackage(String packageName, int userId,
             boolean systemFixed, Set<String>... permissionGroups) {
+        Log.i(TAG, "Granting permission to: "+packageName);
+        Log.i(TAG, ""+packageName+" is system package: "+isSystemPackage(packageName));
         if (!isSystemPackage(packageName)) {
             return;
         }
@@ -692,8 +694,10 @@ public final class DefaultPermissionGrantPolicy {
         Intent homeIntent = new Intent(Intent.ACTION_MAIN)
                 .addCategory(Intent.CATEGORY_HOME)
                 .addCategory(Intent.CATEGORY_LAUNCHER_APP);
-        grantPermissionsToSystemPackage(
-                getDefaultSystemHandlerActivityPackage(homeIntent, userId), userId,
+        String homePackage = getDefaultSystemHandlerActivityPackage(homeIntent, userId);
+        Log.i(TAG, "Default home package: " + homePackage+" with userId: "+userId);
+
+        grantPermissionsToSystemPackage(homePackage, userId,
                 ALWAYS_LOCATION_PERMISSIONS);
 
         // Watches
