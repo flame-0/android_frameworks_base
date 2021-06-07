@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?><!--
   ~ Copyright (C) 2014 The Android Open Source Project
+  ~ Copyright (C) 2021 E FOUNDATION
+  ~ Copyright (C) 2021 ECORP SAS
   ~
   ~ Licensed under the Apache License, Version 2.0 (the "License");
   ~ you may not use this file except in compliance with the License.
@@ -27,6 +29,15 @@
         android:layout_height="match_parent"
         android:paddingEnd="@dimen/signal_cluster_battery_padding"
         android:gravity="center_vertical"
+        android:orientation="horizontal"/>
+
+    <com.android.systemui.statusbar.phone.StatusIconContainer android:id="@+id/statusIconsPlaceholder"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="match_parent"
+        android:paddingEnd="@dimen/signal_cluster_battery_padding"
+        android:gravity="center_vertical"
+        android:visibility="gone"
         android:orientation="horizontal"/>
 
     <com.android.systemui.BatteryMeterView android:id="@+id/battery"
