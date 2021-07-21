@@ -19,6 +19,6 @@
           android:color="#C8CED0"
           android:alpha="0.75" />
     <item android:state_checked="true"
-          android:color="?attr/colorControlActivated" />
+          android:color="#ff38D874" />
     <item android:color="#C8CED0" />
 </selector>
