@@ -2413,6 +2413,33 @@
                 android:description="@string/permdesc_requestPasswordComplexity"
                 android:protectionLevel="normal" />
 
+    <!-- ====================================================================== -->
+    <!-- Permissions for accessing user's tasks                                 -->
+    <!-- ====================================================================== -->
+    <eat-comment />
+
+    <!-- Dummy user-facing group for tasks -->
+    <permission-group android:name="android.permission-group.TASKS"
+        android:icon="@drawable/perm_group_tasks"
+        android:label="@string/permgrouplab_tasks"
+        android:description="@string/permgroupdesc_tasks"
+        android:request="@string/permgrouprequest_tasks"
+        android:priority="100" />
+
+    <!-- Allows an application to read tasks -->
+    <permission android:name="android.permission.READ_TASKS"
+        android:permissionGroup="android.permission-group.UNDEFINED"
+        android:protectionLevel="dangerous"
+        android:label="@string/permlab_readTasks"
+        android:description="@string/permdesc_readTasks" />
+
+    <!-- Allows an application to write tasks -->
+    <permission android:name="android.permission.WRITE_TASKS"
+        android:permissionGroup="android.permission-group.UNDEFINED"
+        android:protectionLevel="dangerous"
+        android:label="@string/permlab_writeTasks"
+        android:description="@string/permdesc_writeTasks" />
+
     <!-- ================================== -->
     <!-- Permissions to access other installed applications  -->
     <!-- ================================== -->
