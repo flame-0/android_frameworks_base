@@ -18,6 +18,7 @@ package android.os;
 
 import android.Manifest;
 import android.annotation.NonNull;
+import android.annotation.Nullable;
 import android.annotation.RequiresPermission;
 import android.annotation.SuppressAutoDoc;
 import android.annotation.SystemApi;
@@ -274,6 +275,13 @@ public class Build {
          */
         public static final String SECURITY_PATCH = SystemProperties.get(
                 "ro.build.version.security_patch", "");
+
+        /**
+         * The user-visible security patch level when the device overrides the security patch with
+         * PLATFORM_SECURITY_PATCH_OVERRIDE.
+         */
+        @Nullable public static final String SECURITY_PATCH_EOS = SystemProperties.get(
+                "ro.eos.version.security_patch", "");
 
         /**
          * The user-visible SDK version of the framework in its raw String
