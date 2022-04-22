@@ -133,6 +133,7 @@ public class GlobalScreenshot implements ViewTreeObserver.OnComputeInternalInset
      */
     static class SavedImageData {
         public Uri uri;
+        public Notification.Action viewAction;
         public Notification.Action shareAction;
         public Notification.Action editAction;
         public Notification.Action deleteAction;
@@ -161,6 +162,7 @@ public class GlobalScreenshot implements ViewTreeObserver.OnComputeInternalInset
     static final String ACTION_TYPE_DELETE = "Delete";
     static final String ACTION_TYPE_SHARE = "Share";
     static final String ACTION_TYPE_EDIT = "Edit";
+    static final String ACTION_TYPE_VIEW = "View";
     static final String EXTRA_SMART_ACTIONS_ENABLED = "android:smart_actions_enabled";
     static final String EXTRA_ACTION_INTENT = "android:screenshot_action_intent";
 
@@ -1080,7 +1082,7 @@ public class GlobalScreenshot implements ViewTreeObserver.OnComputeInternalInset
 
         mScreenshotPreview.setOnClickListener(v -> {
             try {
-                imageData.editAction.actionIntent.send();
+                imageData.viewAction.actionIntent.send();
                 mUiEventLogger.log(ScreenshotEvent.SCREENSHOT_PREVIEW_TAPPED);
                 dismissScreenshot("screenshot preview tapped", false);
                 mOnCompleteRunnable.run();
