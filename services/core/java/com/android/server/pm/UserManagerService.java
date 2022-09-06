@@ -3190,6 +3190,11 @@ public class UserManagerService extends IUserManager.Stub {
             }
         }
 
+        // Ignore errors from mVold.prepareUserStorage for emulator builds
+        if (Build.IS_EMULATOR) {
+            ignorePrepareStorageErrors = true;
+        }
+
         // Create the UserInfo object that gets passed around
         UserInfo userInfo = new UserInfo(id, name, iconPath, flags, userType);
         userInfo.serialNumber = serialNumber;
