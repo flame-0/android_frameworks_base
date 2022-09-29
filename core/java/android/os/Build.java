@@ -52,7 +52,9 @@ public class Build {
     public static final String ID = getString("ro.build.id");
 
     /** A build ID string meant for displaying to the user */
-    public static final String DISPLAY = getString("ro.build.display.id");
+    /* Whatsapp is detecting a custom ROMs when it detects the "debug" pattern.
+       Filtering it out makes Whatsapp quiet. */
+    public static final String DISPLAY = getString("ro.build.display.id").replaceAll("debug", "");
 
     /** The name of the overall product. */
     public static final String PRODUCT = getString("ro.product.name");
