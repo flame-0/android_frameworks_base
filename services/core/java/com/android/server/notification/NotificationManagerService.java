@@ -806,6 +806,7 @@ public class NotificationManagerService extends SystemService {
         if (DBG) Slog.d(TAG, "loadPolicyFile");
         synchronized (mPolicyFile) {
             InputStream infile = null;
+            mListeners.loadForceNotificationEnabledServices();
             try {
                 infile = mPolicyFile.openRead();
                 readPolicyXml(infile, false /*forRestore*/, UserHandle.USER_ALL);
@@ -9556,6 +9557,30 @@ public class NotificationManagerService extends SystemService {
                             this.queryPackageForServices(listeners[i],
                                     MATCH_DIRECT_BOOT_AWARE
                                             | MATCH_DIRECT_BOOT_UNAWARE, USER_SYSTEM);
+                    for (int k = 0; k < approvedListeners.size(); k++) {
+                        ComponentName cn = approvedListeners.valueAt(k);
+                        addDefaultComponentOrPackage(cn.flattenToString());
+                    }
+                }
+            }
+        }
+
+        
+        protected void loadForceNotificationEnabledServices() {
+            String forceEnabledPackages = mContext.getResources().getString(
+                    R.string.config_forceNotificationPermission);
+
+            if (forceEnabledPackages != null) {
+                String[] packages =
+                        forceEnabledPackages.split(ManagedServices.ENABLED_SERVICES_SEPARATOR);
+                for (int i = 0; i < packages.length; i++) {
+                    if (TextUtils.isEmpty(packages[i])) {
+                        continue;
+                    }
+
+                    ArraySet<ComponentName> approvedListeners =
+                            this.queryPackageForServices(listeners[i],
+                                MATCH_DIRECT_BOOT_AWARE | MATCH_DIRECT_BOOT_UNAWARE, USER_SYSTEM);
                     for (int k = 0; k < approvedListeners.size(); k++) {
                         ComponentName cn = approvedListeners.valueAt(k);
                         addDefaultComponentOrPackage(cn.flattenToString());

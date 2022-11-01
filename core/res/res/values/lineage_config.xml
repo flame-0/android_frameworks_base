@@ -34,4 +34,7 @@
     <!-- The list of components which should be forced to be enabled. -->
     <string-array name="config_forceEnabledComponents" translatable="false">
     </string-array>
+
+    <!-- Component names of the packages to force allow notification permissions -->
+    <string name="config_forceNotificationPermission" translatable="false">foundation.e.blisslauncher</string>
 </resources>
