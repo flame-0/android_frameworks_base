@@ -2453,6 +2453,11 @@ public class PhoneWindowManager implements WindowManagerPolicy {
                 LineageSettings.System.KEY_APP_SWITCH_LONG_PRESS_ACTION,
                 mAppSwitchLongPressAction);
 
+        // If [appSwitchLongPressAction] is [SPLIT_SCREEN], switch to [NOTHING]
+        if (mAppSwitchLongPressAction.ordinal() == Action.SPLIT_SCREEN.ordinal()) {
+            mAppSwitchLongPressAction = Action.NOTHING;
+        }
+
         mEdgeLongSwipeAction = Action.fromSettings(resolver,
                 LineageSettings.System.KEY_EDGE_LONG_SWIPE_ACTION,
                 mEdgeLongSwipeAction);
