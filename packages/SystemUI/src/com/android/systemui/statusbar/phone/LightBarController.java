@@ -83,8 +83,7 @@ public class LightBarController implements BatteryController.BatteryStateChangeC
      */
     private boolean mForceDarkForScrim;
 
-    private boolean mQsCustomizing = false;
-    private boolean mQsExpanded = false;
+    private boolean mQsCustomizing;
 
     private boolean mDirectReplying;
     private boolean mNavbarColorManagedByIme;
@@ -157,9 +156,9 @@ public class LightBarController implements BatteryController.BatteryStateChangeC
             mHasLightNavigationBar = isLight(appearance, navigationBarMode,
                     APPEARANCE_LIGHT_NAVIGATION_BARS);
             mNavigationLight = mHasLightNavigationBar
-                    && (mDirectReplying && mNavbarColorManagedByIme || !mForceDarkForScrim);
+                    && (mDirectReplying && mNavbarColorManagedByIme || !mForceDarkForScrim)
+                    && !mQsCustomizing;
             if (mNavigationLight != last) {
-                mQsExpanded = false;
                 updateNavigation();
             }
         }
@@ -182,19 +181,7 @@ public class LightBarController implements BatteryController.BatteryStateChangeC
     public void setQsCustomizing(boolean customizing) {
         if (mQsCustomizing == customizing) return;
         mQsCustomizing = customizing;
-        if (mQsCustomizing) {
-            setQsExpanded(true);
-        }
-    }
-
-    public void setQsExpanded(boolean expanded) {
-        if (mQsExpanded == expanded) return;
-        mQsExpanded = expanded;
-
-        if (mNavigationBarController != null
-                && mNavigationBarController.supportsIconTintForNavMode(mNavigationMode)) {
-            mNavigationBarController.setIconsDark(mQsExpanded, animateChange());
-        }
+        reevaluate();
     }
 
     /**
