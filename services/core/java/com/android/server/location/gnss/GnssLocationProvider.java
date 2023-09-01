@@ -1734,10 +1734,13 @@ public class GnssLocationProvider extends AbstractLocationProvider implements
         String setId = null;
         final Boolean isEmergency = mNIHandler.getInEmergency();
 
+        Log.d("SUPL_TEST", "isEmergency: " + isEmergency);
+
         // Unless we are in an emergency, do not provide sensitive subscriber information
         // to SUPL servers.
         if (!isEmergency) {
             mGnssNative.setAgpsSetId(type, "");
+            Log.d("SUPL_TEST", "Is not emergency");
             return;
         }
 
@@ -1761,6 +1764,8 @@ public class GnssLocationProvider extends AbstractLocationProvider implements
                 type = AGPS_SETID_TYPE_MSISDN;
             }
         }
+
+        Log.d("SUPL_TEST", "Is emergency and id is: " + setId);
 
         mGnssNative.setAgpsSetId(type, (setId == null) ? "" : setId);
     }
