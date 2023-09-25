@@ -68,7 +68,7 @@ public final class SafetyNetHooks {
             setBuildField("DEVICE", SPOOFED_DEVICE_PRODUCT);
             setBuildField("PRODUCT", SPOOFED_DEVICE_PRODUCT);
             setBuildField("FINGERPRINT", SPOOFED_FINGERPRINT);
-            setVersionField("DEVICE_INITIAL_SDK_INT", Build.VERSION_CODES.S);
+            setVersionField("DEVICE_INITIAL_SDK_INT", Build.VERSION_CODES.O_MR1);
         }
     }
 
