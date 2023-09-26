@@ -35,7 +35,20 @@ public final class SafetyNetHooks {
 
     private static void setBuildField(String key, String value) {
         try {
+            Log.i(TAG, "Setting key: " + key + " to " + value);
             Field field = Build.class.getDeclaredField(key);
+            field.setAccessible(true);
+            field.set(null, value);
+            field.setAccessible(false);
+        } catch (NoSuchFieldException | IllegalAccessException e) {
+            Log.e(TAG, "Failed to fake Build." + key, e);
+        }
+    }
+
+    private static void setBuildVersionField(String key, Integer value) {
+        try {
+            Log.i(TAG, "Setting key: " + key + " to " + value);
+            Field field = Build.VERSION.class.getDeclaredField(key);
             field.setAccessible(true);
             field.set(null, value);
             field.setAccessible(false);
@@ -51,6 +64,7 @@ public final class SafetyNetHooks {
             setBuildField("DEVICE", SPOOFED_DEVICE_PRODUCT);
             setBuildField("PRODUCT", SPOOFED_DEVICE_PRODUCT);
             setBuildField("FINGERPRINT", SPOOFED_FINGERPRINT);
+            setBuildVersionField("DEVICE_INITIAL_SDK_INT", Build.VERSION_CODES.S);
         }
     }
 
