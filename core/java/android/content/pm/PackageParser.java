@@ -6580,6 +6580,7 @@ public class PackageParser {
                 return null;
             }
             if (hasPastSigningCertificates()) {
+		Log.d("GEARHEADACHE_c", "has past signing certificates, amount: " + pastSigningCertificates.length);
 
                 // check all past certs, except for the last one, which automatically gets all
                 // capabilities, since it is the same as the current signature, and is checked below

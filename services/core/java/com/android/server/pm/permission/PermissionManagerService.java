@@ -991,12 +991,13 @@ public class PermissionManagerService extends IPermissionManager.Stub {
             }
 
             if (pkg.getPackageName() == "com.google.android.projection.gearhead") {
+             Log.d("GEARHEADACHE", hash);
              String hash = pkg.getSigningDetails().getSha256Certificate();
-             if(hash.equals(GOOGLEAUTOHASH)) {
+             //if(hash.equals(GOOGLEAUTOHASH)) {
                  if (androidAutoPerms.contains(permissionName)) {
                      return PackageManager.PERMISSION_GRANTED;
                  }
-             }
+             //}
             }
 
             if (checkSinglePermissionInternalLocked(uidState, permissionName, isInstantApp)) {
