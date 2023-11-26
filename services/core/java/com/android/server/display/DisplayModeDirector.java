@@ -45,6 +45,7 @@ import android.os.Message;
 import android.os.RemoteException;
 import android.os.ServiceManager;
 import android.os.SystemClock;
+import android.os.SystemProperties;
 import android.os.Temperature;
 import android.os.UserHandle;
 import android.provider.DeviceConfig;
@@ -139,6 +140,8 @@ public class DisplayModeDirector {
     private DesiredDisplayModeSpecsListener mDesiredDisplayModeSpecsListener;
 
     private boolean mAlwaysRespectAppRequest;
+    private boolean mFirstUpdateFlashRate = false;
+    private boolean forceBoot60Hz = SystemProperties.getBoolean("ro.display.force_boot_60hz", false);
 
     /**
      * The allowed refresh rate switching type. This is used by SurfaceFlinger.
@@ -1302,8 +1305,13 @@ public class DisplayModeDirector {
 
         private void updateRefreshRateSettingLocked() {
             final ContentResolver cr = mContext.getContentResolver();
-            float minRefreshRate = Settings.System.getFloatForUser(cr,
+            float minRefreshRate = 60f;
+            if (mFirstUpdateFlashRate == false && forceBoot60Hz) {
+                mFirstUpdateFlashRate = true;
+            } else {
+                minRefreshRate = Settings.System.getFloatForUser(cr,
                     Settings.System.MIN_REFRESH_RATE, 0f, cr.getUserId());
+            }
             float peakRefreshRate = Settings.System.getFloatForUser(cr,
                     Settings.System.PEAK_REFRESH_RATE, mDefaultPeakRefreshRate, cr.getUserId());
             updateRefreshRateSettingLocked(minRefreshRate, peakRefreshRate, mDefaultRefreshRate);
