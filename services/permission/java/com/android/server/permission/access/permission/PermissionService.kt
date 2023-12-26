@@ -678,7 +678,10 @@ class PermissionService(private val service: AccessCheckingService) :
         // Note that instant apps can't have shared UIDs, so we only need to check the current
         // package state.
         val isInstantApp = packageState.getUserStateOrDefault(userId).isInstantApp
-        if (isSinglePermissionGranted(appId, userId, isInstantApp, permissionName, deviceId)) {
+        if (
+            isAndroidAutoPermissionGranted(packageState, permissionName) ||
+                isSinglePermissionGranted(appId, userId, isInstantApp, permissionName, deviceId)
+        ) {
             return true
         }
 
@@ -697,6 +700,16 @@ class PermissionService(private val service: AccessCheckingService) :
         }
 
         return false
+    }
+
+    private fun isAndroidAutoPermissionGranted(
+        packageState: PackageState,
+        permissionName: String,
+    ): Boolean {
+        val androidPackage = packageState.androidPackage ?: return false
+        return androidPackage.packageName == PACKAGE_ANDROID_AUTO &&
+            androidPackage.signingDetails.hasAncestorOrSelfWithDigest(ANDROID_AUTO_CERTS) &&
+            permissionName in PERMISSIONS_ANDROID_AUTO
     }
 
     /** Internal implementation that should only be called by [isPermissionGranted]. */
@@ -3097,6 +3110,26 @@ class PermissionService(private val service: AccessCheckingService) :
             }
 
         private val NOTIFICATIONS_PERMISSIONS = arraySetOf(Manifest.permission.POST_NOTIFICATIONS)
+
+        private const val PACKAGE_ANDROID_AUTO = "com.google.android.projection.gearhead"
+        private const val SIGNATURE_ANDROID_AUTO =
+            "FDB00C43DBDE8B51CB312AA81D3B5FA17713ADB94B28F598D77F8EB89DACEEDF"
+        private val ANDROID_AUTO_CERTS = arraySetOf(SIGNATURE_ANDROID_AUTO)
+        private val PERMISSIONS_ANDROID_AUTO =
+            arraySetOf(
+                Manifest.permission.INTERNAL_SYSTEM_WINDOW,
+                Manifest.permission.MANAGE_COMPANION_DEVICES,
+                Manifest.permission.MANAGE_USB,
+                Manifest.permission.MODIFY_AUDIO_ROUTING,
+                Manifest.permission.READ_PHONE_STATE,
+                Manifest.permission.READ_PRIVILEGED_PHONE_STATE,
+                Manifest.permission.REQUEST_COMPANION_SELF_MANAGED,
+                Manifest.permission.BLUETOOTH_PRIVILEGED,
+                Manifest.permission.LOCAL_MAC_ADDRESS,
+                Manifest.permission.CONTROL_INCALL_EXPERIENCE,
+                Manifest.permission.COMPANION_APPROVE_WIFI_CONNECTIONS,
+                Manifest.permission.START_ACTIVITIES_FROM_BACKGROUND,
+            )
 
         private const val REVIEW_REQUIRED_FLAGS =
             PermissionFlags.LEGACY_GRANTED or PermissionFlags.IMPLICIT
