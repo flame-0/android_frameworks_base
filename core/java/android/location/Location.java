@@ -805,7 +805,7 @@ public class Location implements Parcelable {
      * @see LocationManager#addTestProvider
      */
     public boolean isMock() {
-        return false;
+        return (mFieldsMask & HAS_MOCK_PROVIDER_MASK) != 0;
     }
 
     /**
