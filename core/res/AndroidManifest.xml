@@ -8995,6 +8995,11 @@
     -->
     <permission android:name="android.permission.RESERVED_FOR_TESTING_SIGNATURE"
                 android:protectionLevel="signature"/>
+    
+    <!-- /e/OS addition: read fake location set by the user in AdvancedPrivacy. -->
+    <permission android:name="foundation.e.permission.READ_FAKE_LOCATION_SETTINGS"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="foundation.e.permission.READ_FAKE_LOCATION_SETTINGS" />
 
     <!-- @SystemApi
         @FlaggedApi("android.media.tv.flags.kids_mode_tvdb_sharing")
