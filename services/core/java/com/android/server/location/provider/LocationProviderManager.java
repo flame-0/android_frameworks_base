@@ -91,6 +91,7 @@ import com.android.internal.annotations.GuardedBy;
 import com.android.internal.util.Preconditions;
 import com.android.server.FgThread;
 import com.android.server.LocalServices;
+import com.android.server.location.FakeLocationResolver;
 import com.android.server.location.LocationPermissions;
 import com.android.server.location.LocationPermissions.PermissionLevel;
 import com.android.server.location.fudger.LocationFudger;
@@ -965,13 +966,15 @@ public class LocationProviderManager extends
 
                 @Override
                 public void operate(LocationTransport listener) throws Exception {
+                    LocationResult fakedLocationResult = FakeLocationResolver.fakeLocations(mContext, locationResult, getIdentity());
+
                     // if delivering to the same process, make a copy of the location first (since
                     // location is mutable)
                     LocationResult deliverLocationResult;
                     if (getIdentity().getPid() == Process.myPid()) {
-                        deliverLocationResult = locationResult.deepCopy();
+                        deliverLocationResult = fakedLocationResult.deepCopy();
                     } else {
-                        deliverLocationResult = locationResult;
+                        deliverLocationResult = fakedLocationResult;
                     }
 
                     listener.deliverOnLocationChanged(deliverLocationResult,
@@ -1268,13 +1271,14 @@ public class LocationProviderManager extends
             return new ListenerOperation<LocationTransport>() {
                 @Override
                 public void operate(LocationTransport listener) throws Exception {
+                    LocationResult fakedLocationResult = FakeLocationResolver.fakeLocations(mContext, locationResult, getIdentity());
                     // if delivering to the same process, make a copy of the location first (since
                     // location is mutable)
                     LocationResult deliverLocationResult;
-                    if (getIdentity().getPid() == Process.myPid() && locationResult != null) {
-                        deliverLocationResult = locationResult.deepCopy();
+                    if (getIdentity().getPid() == Process.myPid() && fakedLocationResult != null) {
+                        deliverLocationResult = fakedLocationResult.deepCopy();
                     } else {
-                        deliverLocationResult = locationResult;
+                        deliverLocationResult = fakedLocationResult;
                     }
 
                     // we currently don't hold a wakelock for getCurrentLocation deliveries
@@ -1655,6 +1659,8 @@ public class LocationProviderManager extends
                         request.isBypass(),
                         Long.MAX_VALUE),
                 permissionLevel);
+
+        location = FakeLocationResolver.fakeLocation(mContext, location, identity);
 
         if (location != null && identity.getPid() == Process.myPid()) {
             // if delivering to the same process, make a copy of the location first (since
