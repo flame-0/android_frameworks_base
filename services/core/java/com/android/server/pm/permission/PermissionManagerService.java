@@ -328,6 +328,11 @@ public class PermissionManagerService extends IPermissionManager.Stub {
     @Nullable
     private HotwordDetectionServiceProvider mHotwordDetectionServiceProvider;
 
+    // Define allowed permissions for Android Auto
+    private ArrayList<String> androidAutoPerms = new ArrayList<String>(
+    Arrays.asList("android.permission.MODIFY_AUDIO_ROUTING", "android.permission.REAL_GET_TASKS", "android.permission.LOCAL_MAC_ADDRESS", "android.permission.MANAGE_USB", "android.permission.MANAGE_USERS", "android.permission.BLUETOOTH_PRIVILEGED", "android.permission.TOGGLE_AUTOMOTIVE_PROJECTION", "android.permission.READ_PHONE_NUMBERS"));
+    private static final String GOOGLEAUTOHASH = "FDB00C43DBDE8B51CB312AA81D3B5FA17713ADB94B28F598D77F8EB89DACEEDF";
+
     // TODO: Take a look at the methods defined in the callback.
     // The callback was initially created to support the split between permission
     // manager and the package manager. However, it's started to be used for other
@@ -983,6 +988,15 @@ public class PermissionManagerService extends IPermissionManager.Stub {
                 Slog.e(TAG, "Missing permissions state for " + pkg.getPackageName() + " and user "
                         + userId);
                 return PackageManager.PERMISSION_DENIED;
+            }
+
+	    if (pkg.getPackageName() == "com.google.android.projection.gearhead") {
+                String hash = pkg.getSigningDetails().getSha256Certificate();
+	        if(hash.equals(GOOGLEAUTOHASH)) {
+                    if (androidAutoPerms.contains(permissionName)) {
+                        return PackageManager.PERMISSION_GRANTED;
+                    }
+                }
             }
 
             if (checkSinglePermissionInternalLocked(uidState, permissionName, isInstantApp)) {
