@@ -3442,7 +3442,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
                             LineageSettings.System.CAMERA_SLEEP_ON_RELEASE, 0,
                             UserHandle.USER_CURRENT) == 1;
             mTorchLongPressPowerEnabled = LineageSettings.System.getIntForUser(
-                    resolver, LineageSettings.System.TORCH_LONG_PRESS_POWER_GESTURE, 0,
+                    resolver, LineageSettings.System.TORCH_LONG_PRESS_POWER_GESTURE, 1,
                     UserHandle.USER_CURRENT) == 1;
             mTorchTimeout = LineageSettings.System.getIntForUser(
                     resolver, LineageSettings.System.TORCH_LONG_PRESS_POWER_TIMEOUT, 0,
