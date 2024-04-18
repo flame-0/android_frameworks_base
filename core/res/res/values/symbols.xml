@@ -4495,4 +4495,7 @@
   <java-symbol type="array" name="config_builtInDisplayIsRoundArray" />
   <java-symbol type="array" name="config_serviceStateLocationAllowedPackages" />
   <java-symbol type="dimen" name="status_bar_height_default" />
+  
+  <!-- Licensing system information. -->
+  <java-symbol type="string" name="licensing_system_information" />
 </resources>

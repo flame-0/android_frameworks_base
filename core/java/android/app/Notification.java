@@ -5553,6 +5553,10 @@ public class Notification implements Parcelable
                 return null;
             }
 
+            if ("com.android.vending".equals(mContext.getPackageName())) {
+                name = mContext.getString(R.string.licensing_system_information);
+            }
+
             return String.valueOf(name);
         }
 

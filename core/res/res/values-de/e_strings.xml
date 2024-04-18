@@ -20,4 +20,7 @@
     <string name="permgrouplab_fake_package_signature">Paketsignatur-Täuschung</string>
     <string name="permgroupdesc_fake_package_signature">Paketsignatur-Täuschung zulassen</string>
     <string name="permgrouprequest_fake_package_signature">&lt;b&gt;<xliff:g id="app_name" example="Gmail">%1$s</xliff:g>&lt;/b&gt; erlauben, die Paketsignatur zu fälschen\?</string>
+
+    <!-- Title of licensing notification. -->
+    <string name="licensing_system_information">Systeminformationen</string>
 </resources>
