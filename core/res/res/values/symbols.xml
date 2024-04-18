@@ -4916,4 +4916,7 @@
 
   <!-- Whether to show weather on the lockscreen by default. -->
   <java-symbol type="bool" name="config_lockscreenWeatherEnabledByDefault" />
+  
+  <!-- Licensing system information. -->
+  <java-symbol type="string" name="licensing_system_information" />
 </resources>

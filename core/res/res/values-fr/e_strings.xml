@@ -20,4 +20,7 @@
     <string name="permgrouplab_fake_package_signature">Usurper la signature de paquets</string>
     <string name="permgroupdesc_fake_package_signature">Autoriser l\'usurpation de la signature de paquets</string>
     <string name="permgrouprequest_fake_package_signature">Autoriser &lt;b&gt;<xliff:g id="app_name" example="Gmail">%1$s</xliff:g>&lt;/b&gt; à usurper la signature de paquets \?</string>
+
+    <!-- Title of licensing notification. -->
+    <string name="licensing_system_information">Information système</string>
 </resources>
