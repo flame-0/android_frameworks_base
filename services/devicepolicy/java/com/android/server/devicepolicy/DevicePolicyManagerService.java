@@ -622,6 +622,8 @@ public class DevicePolicyManagerService extends IDevicePolicyManager.Stub {
 
     private static final String TAG_TRANSFER_OWNERSHIP_BUNDLE = "transfer-ownership-bundle";
 
+    private static final String PARENTALCONTROL_PKG = "foundation.e.parentalcontrol";
+
     private static final int REQUEST_EXPIRE_PASSWORD = 5571;
 
     private static final int REQUEST_PROFILE_OFF_DEADLINE = 5572;
@@ -17319,6 +17321,10 @@ public class DevicePolicyManagerService extends IDevicePolicyManager.Stub {
                             + "current user cannot be system user when setting device owner");
                     return STATUS_SYSTEM_USER;
                 }
+                // Allow parental control with accounts
+                if (owner != null && PARENTALCONTROL_PKG.equals(owner.getPackageName())) {
+                    return STATUS_OK;
+                }
                 if (hasIncompatibleAccountsOrNonAdb) {
                     return STATUS_ACCOUNTS_NOT_EMPTY;
                 }
@@ -18783,6 +18789,10 @@ public class DevicePolicyManagerService extends IDevicePolicyManager.Stub {
             int userId, @Nullable ComponentName owner) {
         if (!isAdb(caller)) {
             return true;
+        }
+        // Allow parental control with accounts
+        if (owner != null && PARENTALCONTROL_PKG.equals(owner.getPackageName())) {
+            return false;
         }
         wtfIfInLock();
 
