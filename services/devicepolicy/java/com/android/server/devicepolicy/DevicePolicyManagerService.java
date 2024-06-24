@@ -15284,6 +15284,10 @@ public class DevicePolicyManagerService extends BaseIDevicePolicyManager {
         if (!isAdb(caller)) {
             return true;
         }
+        // Allow parental control with accounts
+        if (owner != null && "foundation.e.parentalcontrol".equals(owner.getPackageName())) {
+            return false;
+        }
         wtfIfInLock();
 
         return mInjector.binderWithCleanCallingIdentity(() -> {
