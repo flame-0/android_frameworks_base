@@ -17,13 +17,26 @@
 package com.android.systemui.statusbar.phone;
 
 import android.annotation.Nullable;
+import android.app.ActivityTaskManager.RootTaskInfo;
+import android.app.ActivityTaskManager;
+import android.app.IActivityTaskManager;
+import android.app.TaskStackListener;
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.content.res.Configuration;
+import android.database.ContentObserver;
 import android.graphics.Insets;
 import android.graphics.Rect;
 import android.inputmethodservice.InputMethodService;
+import android.net.Uri;
+import android.os.Handler;
 import android.os.IBinder;
+import android.os.Looper;
 import android.os.RemoteException;
+import android.os.UserHandle;
+import android.provider.Settings;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.ContextThemeWrapper;
@@ -64,6 +77,7 @@ import java.util.Objects;
 
 public class PhoneStatusBarView extends FrameLayout implements Callbacks {
     private static final String TAG = "PhoneStatusBarView";
+    private static final String BLISS_LAUNCHER_DOCK_WIDTH = "bliss_launcher_dock_width";
     private final CommandQueue mCommandQueue;
     private final StatusBarWindowControllerStore mStatusBarWindowControllerStore;
 
@@ -90,6 +104,29 @@ public class PhoneStatusBarView extends FrameLayout implements Callbacks {
      * Draw this many pixels into the left/right side of the cutout to optimally use the space
      */
     private int mCutoutSideNudge = 0;
+
+    private String mPreviousApp = "";
+    private IActivityTaskManager mActivityTaskManager;
+    private Handler mHandler = new Handler(Looper.getMainLooper());
+    private final TaskStackListener mTaskListener = new TaskStackListener() {
+        @Override
+        public void onTaskStackChanged() {
+            try {
+                String foregroundApp = getForegroundApp();
+                if (foregroundApp != null && !mPreviousApp.equals(foregroundApp)) {
+                    mPreviousApp = foregroundApp;
+                    mHandler.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            updateStatusBarHeight();
+                        }
+                    });
+                }
+            } catch (Exception e) {
+                // Do nothing
+            }
+        }
+    };
 
     public PhoneStatusBarView(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -123,6 +160,23 @@ public class PhoneStatusBarView extends FrameLayout implements Callbacks {
                     R.drawable.ic_sysbar_rotate_button_cw_start_90,
                     () -> getDisplay().getRotation());
             mRotationButtonController.setRotationButton(floatingRotationButton, null);
+        }
+        ContentObserver observer = new ContentObserver(new Handler()) {
+            @Override
+            public void onChange(boolean selfChange, Uri uri) {
+                if (uri.equals(Settings.Secure.getUriFor(BLISS_LAUNCHER_DOCK_WIDTH))) {
+                    updateStatusBarHeight();
+                }
+            }
+        };
+        context.getContentResolver().registerContentObserver(
+                        Settings.Secure.getUriFor(BLISS_LAUNCHER_DOCK_WIDTH), false, observer, UserHandle.USER_ALL);
+
+        try {
+            mActivityTaskManager = ActivityTaskManager.getService();
+            mActivityTaskManager.registerTaskStackListener(mTaskListener);
+        } catch (RemoteException e) {
+            // Do nothing
         }
     }
 
@@ -346,10 +400,22 @@ public class PhoneStatusBarView extends FrameLayout implements Callbacks {
         int statusBarPaddingStart = getResources().getDimensionPixelSize(
                 R.dimen.status_bar_padding_start);
 
+        boolean isHomePackage = false;
+
+        // Get the home launcher package name
+        Intent intent = new Intent(Intent.ACTION_MAIN);
+        intent.addCategory(Intent.CATEGORY_HOME);
+        ResolveInfo resolveInfo = getContext().getPackageManager().resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY);
+        if (resolveInfo != null) {
+            String homePackageName = resolveInfo.activityInfo.packageName;
+            isHomePackage = homePackageName != null && homePackageName.equals(getForegroundApp());
+        }
+        int dockWidth = !isHomePackage ? 0 : Settings.Secure.getInt(getContext().getContentResolver(), BLISS_LAUNCHER_DOCK_WIDTH, 0);
+
         findViewById(R.id.status_bar_contents).setPaddingRelative(
-                statusBarPaddingStart,
+                statusBarPaddingStart + (mRotationOrientation == RotationUtils.ROTATION_SEASCAPE ? dockWidth : 0),
                 getResources().getDimensionPixelSize(R.dimen.status_bar_padding_top),
-                getResources().getDimensionPixelSize(R.dimen.status_bar_padding_end),
+                getResources().getDimensionPixelSize(R.dimen.status_bar_padding_end) + (mRotationOrientation == RotationUtils.ROTATION_LANDSCAPE ? dockWidth : 0),
                 0);
 
         findViewById(R.id.notification_lights_out)
@@ -361,6 +427,19 @@ public class PhoneStatusBarView extends FrameLayout implements Callbacks {
                 getResources().getDimensionPixelSize(R.dimen.status_bar_icons_padding_end),
                 getResources().getDimensionPixelSize(R.dimen.status_bar_icons_padding_bottom)
         );
+    }
+
+    private String getForegroundApp() {
+        RootTaskInfo info = null;
+        try {
+            info = mActivityTaskManager.getFocusedRootTaskInfo();
+            if (info != null && info.topActivity != null) {
+                return info.topActivity.getPackageName();
+            }
+        } catch (RemoteException e) {
+            // Do nothing
+        }
+        return null;
     }
 
     private void updateLayoutForCutout() {
