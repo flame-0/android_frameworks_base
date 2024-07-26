@@ -10210,6 +10210,18 @@ public final class Settings {
         public static final String SCREENSAVER_DEFAULT_COMPONENT = "screensaver_default_component";
 
         /**
+         * Sentry user id
+         * @hide
+         */
+        public static final String SENTRY_USERID = "sentry_userid";
+
+        /**
+         * License ID for /e/ OS updates
+         * @hide
+         */
+        public static final String OTA_ANON_HASH = "ota_anon_hash";
+
+        /**
          * Whether complications are enabled to be shown over the screensaver by the user.
          *
          * @hide
