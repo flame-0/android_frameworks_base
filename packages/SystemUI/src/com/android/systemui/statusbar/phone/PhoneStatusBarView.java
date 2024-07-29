@@ -104,7 +104,7 @@ public class PhoneStatusBarView extends FrameLayout implements Callbacks {
      */
     private int mCutoutSideNudge = 0;
 
-    private String mPreviousApp;
+    private String mPreviousApp = "";
     private IActivityTaskManager mActivityTaskManager;
     private Handler mHandler = new Handler(Looper.getMainLooper());
     private final TaskStackListener mTaskListener = new TaskStackListener() {
@@ -112,7 +112,7 @@ public class PhoneStatusBarView extends FrameLayout implements Callbacks {
         public void onTaskStackChanged() {
             try {
                 String foregroundApp = getForegroundApp();
-                if (!foregroundApp.equals(mPreviousApp)) {
+                if (foregroundApp != null && !mPreviousApp.equals(foregroundApp)) {
                     mPreviousApp = foregroundApp;
                     mHandler.post(new Runnable() {
                         @Override
@@ -399,7 +399,7 @@ public class PhoneStatusBarView extends FrameLayout implements Callbacks {
         String homePackageName = "";
         if (resolveInfo != null) {
             homePackageName = resolveInfo.activityInfo.packageName;
-            isHomePackage = getForegroundApp().equals(homePackageName);
+            isHomePackage = homePackageName != null && homePackageName.equals(getForegroundApp());
         }
         int dockWidth = !isHomePackage ? 0 : Settings.Secure.getInt(getContext().getContentResolver(), BLISS_LAUNCHER_DOCK_WIDTH, 0);
 
