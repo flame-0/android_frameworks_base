@@ -353,9 +353,8 @@ public class PhoneStatusBarView extends FrameLayout implements Callbacks {
         Intent intent = new Intent(Intent.ACTION_MAIN);
         intent.addCategory(Intent.CATEGORY_HOME);
         ResolveInfo resolveInfo = getContext().getPackageManager().resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY);
-        String homePackageName = "";
         if (resolveInfo != null) {
-            homePackageName = resolveInfo.activityInfo.packageName;
+            String homePackageName = resolveInfo.activityInfo.packageName;
             isHomePackage = homePackageName != null && homePackageName.equals(getForegroundApp());
         }
         int dockWidth = !isHomePackage ? 0 : Settings.Secure.getInt(getContext().getContentResolver(), BLISS_LAUNCHER_DOCK_WIDTH, 0);
@@ -376,14 +375,13 @@ public class PhoneStatusBarView extends FrameLayout implements Callbacks {
         RootTaskInfo info = null;
         try {
             info = mActivityTaskManager.getFocusedRootTaskInfo();
+            if (info != null && info.topActivity != null) {
+                return info.topActivity.getPackageName();
+            }
         } catch (RemoteException e) {
             // Do nothing
         }
-        if (info == null || info.topActivity == null) {
-            return null;
-        }
-
-        return info.topActivity.getPackageName();
+        return null;
     }
 
     private void updateLayoutForCutout() {
