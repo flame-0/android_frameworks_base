@@ -2323,7 +2323,7 @@ public class PackageManagerService implements PackageSender, TestUtilityService 
             mShouldStopSystemPackagesByDefault = mContext.getResources()
                     .getBoolean(R.bool.config_stopSystemPackagesByDefault);
 
-            migrateDev();
+            mResetSignatures = RESET_ALL_PACKAGE_SIGNATURES_ON_BOOT;
 
             final int[] userIds = mUserManager.getUserIds();
             PackageParser2 packageParser = mInjector.getScanningCachingPackageParser();
@@ -2639,18 +2639,6 @@ public class PackageManagerService implements PackageSender, TestUtilityService 
         mServiceStartWithDelay = SystemClock.uptimeMillis() + (60 * 1000L);
 
         Slog.i(TAG, "Fix for b/169414761 is applied");
-    }
-
-    private void migrateDev() {
-        boolean isMigrated = SystemProperties.getInt("persist.build.ismigrated", 0) == 1;
-        if (!isMigrated) {
-            mResetSignatures = RESET_ALL_PACKAGE_SIGNATURES_ON_BOOT;
-            try {
-                SystemProperties.set("persist.build.ismigrated", "1");
-            } catch (IllegalArgumentException e) {
-                Slog.e(TAG, "Failed to set fingerprint property", e);
-            }
-        }
     }
 
     private void enableComponents(String[] components, boolean enable) {
