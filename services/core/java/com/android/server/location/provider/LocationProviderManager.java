@@ -966,16 +966,16 @@ public class LocationProviderManager extends
 
                 @Override
                 public void operate(LocationTransport listener) throws Exception {
-                    LocationResult fakedLocationResult = FakeLocationResolver.fakeLocations(mContext, locationResult, getIdentity());
-
                     // if delivering to the same process, make a copy of the location first (since
                     // location is mutable)
                     LocationResult deliverLocationResult;
                     if (getIdentity().getPid() == Process.myPid()) {
-                        deliverLocationResult = fakedLocationResult.deepCopy();
+                        deliverLocationResult = locationResult.deepCopy();
                     } else {
-                        deliverLocationResult = fakedLocationResult;
+                        deliverLocationResult = locationResult;
                     }
+
+                    deliverLocationResult = FakeLocationResolver.fakeLocations(mContext, deliverLocationResult, getIdentity());
 
                     listener.deliverOnLocationChanged(deliverLocationResult,
                             mUseWakeLock ? mWakeLockReleaser : null);
@@ -1271,15 +1271,16 @@ public class LocationProviderManager extends
             return new ListenerOperation<LocationTransport>() {
                 @Override
                 public void operate(LocationTransport listener) throws Exception {
-                    LocationResult fakedLocationResult = FakeLocationResolver.fakeLocations(mContext, locationResult, getIdentity());
                     // if delivering to the same process, make a copy of the location first (since
                     // location is mutable)
                     LocationResult deliverLocationResult;
-                    if (getIdentity().getPid() == Process.myPid() && fakedLocationResult != null) {
-                        deliverLocationResult = fakedLocationResult.deepCopy();
+                    if (getIdentity().getPid() == Process.myPid() && locationResult != null) {
+                        deliverLocationResult = locationResult.deepCopy();
                     } else {
-                        deliverLocationResult = fakedLocationResult;
+                        deliverLocationResult = locationResult;
                     }
+
+                    deliverLocationResult = FakeLocationResolver.fakeLocations(mContext, deliverLocationResult, getIdentity());
 
                     // we currently don't hold a wakelock for getCurrentLocation deliveries
                     listener.deliverOnLocationChanged(deliverLocationResult, null);
