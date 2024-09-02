@@ -19,17 +19,17 @@
     <color name="foreground_material_dark">@color/white</color>
     <color name="foreground_material_light">@color/black</color>
 
-    <color name="background_material_dark">@color/material_grey_850</color>
-    <color name="background_material_light">@color/material_grey_50</color>
-    <color name="background_floating_material_dark">@color/material_grey_800</color>
-    <color name="background_floating_material_light">@color/white</color>
+    <color name="background_material_dark">@color/e_background_dark</color>
+    <color name="background_material_light">@color/e_background_light</color>
+    <color name="background_floating_material_dark">@color/e_floating_background_dark</color>
+    <color name="background_floating_material_light">@color/e_floating_background_light</color>
 
-    <color name="primary_material_dark">@color/material_grey_900</color>
-    <color name="primary_material_light">@color/material_grey_100</color>
+    <color name="primary_material_dark">@color/e_action_bar_dark</color>
+    <color name="primary_material_light">@color/e_action_bar_light</color>
     <color name="primary_material_settings">@color/material_blue_grey_900</color>
     <color name="primary_material_settings_light">@color/material_grey_100</color>
-    <color name="primary_dark_material_dark">@color/black</color>
-    <color name="primary_dark_material_light">@color/material_grey_600</color>
+    <color name="primary_dark_material_dark">@color/e_action_bar_dark</color>
+    <color name="primary_dark_material_light">@color/e_action_bar_light</color>
     <color name="primary_dark_material_light_light_status_bar">@color/material_grey_300</color>
     <color name="primary_dark_material_settings">@color/material_blue_grey_950</color>
     <color name="primary_dark_material_settings_light">@color/material_grey_300</color>
@@ -39,13 +39,13 @@
     <color name="tertiary_material_settings">@color/material_blue_grey_700</color>
     <color name="quaternary_material_settings">@color/material_blue_grey_200</color>
 
-    <color name="accent_material_light">@color/material_deep_teal_500</color>
-    <color name="accent_material_dark">@color/material_deep_teal_200</color>
+    <color name="accent_material_light">@color/e_accent_light</color>
+    <color name="accent_material_dark">@color/e_accent_dark</color>
 
     <color name="button_material_dark">#ff5a595b</color>
     <color name="button_material_light">#ffd6d7d7</color>
-    <color name="error_color_material_dark">#ff7043</color><!-- deep orange 400 -->
-    <color name="error_color_material_light">#ff5722</color><!-- deep orange 500 -->
+    <color name="error_color_material_dark">#FB3846</color><!-- deep orange 400 -->
+    <color name="error_color_material_light">#FB3846</color><!-- deep orange 500 -->
 
     <color name="switch_thumb_normal_material_dark">#ffbdbdbd</color>
     <color name="switch_thumb_normal_material_light">#fff1f1f1</color>

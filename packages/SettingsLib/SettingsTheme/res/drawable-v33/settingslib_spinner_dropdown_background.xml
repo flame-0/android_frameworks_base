@@ -28,7 +28,7 @@
             <item>
                 <shape>
                     <corners android:radius="10dp"/>
-                    <solid android:color="@android:color/system_accent2_100"/>
+                    <solid android:color="@*android:color/e_floating_background"/>
                 </shape>
             </item>
         </layer-list>
