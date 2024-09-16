@@ -23,6 +23,7 @@ import android.content.Context;
 import android.content.pm.PackageManager;
 import android.hardware.oemlock.V1_0.IOemLock;
 import android.os.Binder;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.IBinder;
 import android.os.SystemProperties;
@@ -37,6 +38,8 @@ import com.android.server.SystemService;
 import com.android.server.pm.UserManagerInternal;
 import com.android.server.pm.UserManagerInternal.UserRestrictionsListener;
 import com.android.server.pm.UserRestrictionsUtils;
+
+import java.util.Locale;
 
 /**
  * Service for managing the OEM lock state of the device.
@@ -92,6 +95,7 @@ public class OemLockService extends SystemService {
         @Override
         public void onUserRestrictionsChanged(int userId, Bundle newRestrictions,
                 Bundle prevRestrictions) {
+            if (isSamsungDevice()) return;
             // The admin can prevent OEM unlock with the DISALLOW_FACTORY_RESET user restriction
             if (UserRestrictionsUtils.restrictionsChanged(prevRestrictions, newRestrictions,
                      UserManager.DISALLOW_FACTORY_RESET)) {
@@ -264,6 +268,10 @@ public class OemLockService extends SystemService {
             throw new SecurityException("Can't access OEM unlock state. Requires "
                     + "READ_OEM_UNLOCK_STATE or OEM_UNLOCK_STATE permission.");
         }
+    }
+
+    private boolean isSamsungDevice() {
+        return Build.MANUFACTURER.toLowerCase(Locale.US).contains("samsung");
     }
 
     private void enforceUserIsAdmin() {
