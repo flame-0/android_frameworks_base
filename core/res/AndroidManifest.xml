@@ -6583,6 +6583,11 @@
     <permission android:name="android.permission.MAKE_UID_VISIBLE"
                 android:protectionLevel="signature" />
 
+    <!-- /e/OS addition: read fake location set by the user in AdvancedPrivacy. -->
+    <permission android:name="foundation.e.permission.READ_FAKE_LOCATION_SETTINGS"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="foundation.e.permission.READ_FAKE_LOCATION_SETTINGS" />
+
     <!-- Attribution for Geofencing service. -->
     <attribution android:tag="GeofencingService" android:label="@string/geofencing_service"/>
     <!-- Attribution for Country Detector. -->
