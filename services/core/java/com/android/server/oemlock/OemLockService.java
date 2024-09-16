@@ -26,6 +26,7 @@ import android.annotation.Nullable;
 import android.app.ActivityManager;
 import android.content.Context;
 import android.os.Binder;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.IBinder;
 import android.os.SystemProperties;
@@ -40,6 +41,8 @@ import com.android.server.pdb.PersistentDataBlockManagerInternal;
 import com.android.server.pm.UserManagerInternal;
 import com.android.server.pm.UserManagerInternal.UserRestrictionsListener;
 import com.android.server.pm.UserRestrictionsUtils;
+
+import java.util.Locale;
 
 /**
  * Service for managing the OEM lock state of the device.
@@ -98,6 +101,7 @@ public class OemLockService extends SystemService {
         @Override
         public void onUserRestrictionsChanged(int userId, Bundle newRestrictions,
                 Bundle prevRestrictions) {
+            if (isSamsungDevice()) return;
             // The admin can prevent OEM unlock with the DISALLOW_FACTORY_RESET user restriction
             if (UserRestrictionsUtils.restrictionsChanged(prevRestrictions, newRestrictions,
                      UserManager.DISALLOW_FACTORY_RESET)) {
@@ -256,6 +260,10 @@ public class OemLockService extends SystemService {
     private boolean isOemUnlockAllowedByAdmin() {
         return !UserManager.get(mContext)
                 .hasUserRestriction(UserManager.DISALLOW_FACTORY_RESET, UserHandle.SYSTEM);
+    }
+
+    private boolean isSamsungDevice() {
+        return Build.MANUFACTURER.toLowerCase(Locale.US).contains("samsung");
     }
 
     private void enforceUserIsAdmin() {
