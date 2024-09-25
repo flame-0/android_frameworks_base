@@ -303,7 +303,6 @@ public abstract class KeyguardAbsKeyInputViewController<T extends KeyguardAbsKey
         mFalsingCollector.updateFalseConfidence(FalsingClassifier.Result.passed(0.6));
         getKeyguardSecurityCallback().userActivity();
         getKeyguardSecurityCallback().onUserInput();
-        mMessageAreaController.setMessage("");
         mUserActivityNotifier.notifyUserActivity();
     }
 
