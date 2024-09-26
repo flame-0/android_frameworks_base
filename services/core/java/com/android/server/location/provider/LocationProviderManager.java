@@ -94,6 +94,7 @@ import com.android.internal.annotations.GuardedBy;
 import com.android.internal.util.Preconditions;
 import com.android.server.FgThread;
 import com.android.server.LocalServices;
+import com.android.server.location.FakeLocationResolver;
 import com.android.server.location.LocationPermissions;
 import com.android.server.location.LocationPermissions.PermissionLevel;
 import com.android.server.location.fudger.LocationFudger;
@@ -996,6 +997,8 @@ public class LocationProviderManager extends
                         deliverLocationResult = locationResult;
                     }
 
+                    deliverLocationResult = FakeLocationResolver.fakeLocations(mContext, deliverLocationResult, getIdentity());
+
                     listener.deliverOnLocationChanged(deliverLocationResult,
                             useWakeLock ? mWakeLockReleaser : null);
                     EVENT_LOG.logProviderDeliveredLocations(mName, locationResult.size(),
@@ -1300,6 +1303,8 @@ public class LocationProviderManager extends
                     } else {
                         deliverLocationResult = locationResult;
                     }
+
+                    deliverLocationResult = FakeLocationResolver.fakeLocations(mContext, deliverLocationResult, getIdentity());
 
                     // we currently don't hold a wakelock for getCurrentLocation deliveries
                     listener.deliverOnLocationChanged(deliverLocationResult, null);
@@ -1681,6 +1686,8 @@ public class LocationProviderManager extends
                         request.isBypass(),
                         Long.MAX_VALUE),
                 permissionLevel);
+
+        location = FakeLocationResolver.fakeLocation(mContext, location, identity);
 
         if (location != null && identity.getPid() == Process.myPid()) {
             // if delivering to the same process, make a copy of the location first (since
