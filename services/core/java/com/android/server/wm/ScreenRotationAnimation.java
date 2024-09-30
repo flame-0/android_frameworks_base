@@ -273,7 +273,7 @@ class ScreenRotationAnimation {
             // disable dimming effect to get avoid of hdr content being dimmed during animation.
             t.setDimmingEnabled(mScreenshotLayer, !screenshotBuffer.containsHdrLayers());
             t.setLayer(mBackColorSurface, -1);
-            t.setColor(mBackColorSurface, new float[]{mStartLuma, mStartLuma, mStartLuma});
+            t.setColor(mBackColorSurface, new float[]{0.0f, 0.0f, 0.0f});
             t.setAlpha(mBackColorSurface, 1);
             t.setBuffer(mScreenshotLayer, hardwareBuffer);
             t.setColorSpace(mScreenshotLayer, screenshotBuffer.getColorSpace());
@@ -714,8 +714,8 @@ class ScreenRotationAnimation {
                     R.integer.config_screen_rotation_color_transition);
             final SurfaceAnimationRunner runner = mService.mSurfaceAnimationRunner;
             final float[] rgbTmpFloat = new float[3];
-            final int startColor = Color.rgb(mStartLuma, mStartLuma, mStartLuma);
-            final int endColor = Color.rgb(mEndLuma, mEndLuma, mEndLuma);
+            final int startColor = Color.rgb(0, 0, 0);
+            final int endColor = Color.rgb(0, 0, 0);
             final long duration = colorTransitionMs * (long) mService.getCurrentAnimatorScale();
             final ArgbEvaluator va = ArgbEvaluator.getInstance();
             runner.startAnimation(

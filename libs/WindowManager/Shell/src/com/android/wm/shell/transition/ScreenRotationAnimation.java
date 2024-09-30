@@ -186,7 +186,7 @@ class ScreenRotationAnimation {
                         .build();
 
                 t.setLayer(mBackColorSurface, -1);
-                t.setColor(mBackColorSurface, new float[]{mStartLuma, mStartLuma, mStartLuma});
+                t.setColor(mBackColorSurface, new float[]{0.0f, 0.0f, 0.0f});
                 t.show(mBackColorSurface);
             }
 
@@ -345,8 +345,8 @@ class ScreenRotationAnimation {
         int colorTransitionMs = mContext.getResources().getInteger(
                 R.integer.config_screen_rotation_color_transition);
         final float[] rgbTmpFloat = new float[3];
-        final int startColor = Color.rgb(mStartLuma, mStartLuma, mStartLuma);
-        final int endColor = Color.rgb(mEndLuma, mEndLuma, mEndLuma);
+        final int startColor = Color.rgb(0, 0, 0);
+        final int endColor = Color.rgb(0, 0, 0);
         final long duration = colorTransitionMs * (long) animationScale;
         final Transaction t = mTransactionPool.acquire();
 
