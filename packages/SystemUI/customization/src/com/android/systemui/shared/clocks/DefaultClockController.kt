@@ -170,9 +170,9 @@ class DefaultClockController(
                 if (seedColor != null) {
                     seedColor!!
                 } else if (isRegionDark) {
-                    resources.getColor(android.R.color.white)
+                    resources.getColor(android.R.color.system_accent1_100)
                 } else {
-                    resources.getColor(android.R.color.white)
+                    resources.getColor(android.R.color.system_accent2_600)
                 }
 
             if (currentColor == color) {
