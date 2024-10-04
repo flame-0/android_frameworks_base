@@ -16,7 +16,6 @@
 
 package com.android.settingslib.spa.framework.theme
 
-import android.R
 import android.content.Context
 import android.os.Build
 import androidx.annotation.VisibleForTesting
@@ -70,17 +69,17 @@ internal fun settingsColorScheme(isDarkTheme: Boolean): SettingsColorScheme {
 internal fun dynamicLightColorScheme(context: Context): SettingsColorScheme {
     val tonalPalette = dynamicTonalPalette(context)
     return SettingsColorScheme(
-        background = Color(0xFFFFFFFF),
-        categoryTitle = Color(0xFF0086ff),
-        surface = Color(0xffffffff),
-        surfaceHeader = Color(0xffffffff),
-        secondaryText = Color(0x99000000),
+        background = tonalPalette.neutral95,
+        categoryTitle = tonalPalette.primary40,
+        surface = tonalPalette.neutral99,
+        surfaceHeader = tonalPalette.neutral90,
+        secondaryText = tonalPalette.neutralVariant30,
         primaryContainer = tonalPalette.primary90,
         onPrimaryContainer = tonalPalette.neutral10,
-        spinnerHeaderContainer = Color(0xffffffff),
-        onSpinnerHeaderContainer = Color(0xde000000),
-        spinnerItemContainer = Color(0xffffffff),
-        onSpinnerItemContainer = Color(0xde000000),
+        spinnerHeaderContainer = tonalPalette.primary90,
+        onSpinnerHeaderContainer = tonalPalette.neutral10,
+        spinnerItemContainer = tonalPalette.secondary90,
+        onSpinnerItemContainer = tonalPalette.neutralVariant30,
     )
 }
 
@@ -97,17 +96,17 @@ internal fun dynamicLightColorScheme(context: Context): SettingsColorScheme {
 internal fun dynamicDarkColorScheme(context: Context): SettingsColorScheme {
     val tonalPalette = dynamicTonalPalette(context)
     return SettingsColorScheme(
-        background = Color(0xFF121212),
-        categoryTitle = Color(0xFF5db2ff),
-        surface = Color(0xff1e1e1e),
-        surfaceHeader = Color(0xff272727),
-        secondaryText = Color(0x99ffffff),
+        background = tonalPalette.neutral10,
+        categoryTitle = tonalPalette.primary90,
+        surface = tonalPalette.neutral20,
+        surfaceHeader = tonalPalette.neutral30,
+        secondaryText = tonalPalette.neutralVariant80,
         primaryContainer = tonalPalette.secondary90,
         onPrimaryContainer = tonalPalette.neutral10,
-        spinnerHeaderContainer = Color(0xff121212),
-        onSpinnerHeaderContainer = Color(0xdeffffff),
-        spinnerItemContainer = Color(0xff1e1e1e),
-        onSpinnerItemContainer = Color(0xdeffffff),
+        spinnerHeaderContainer = tonalPalette.primary90,
+        onSpinnerHeaderContainer = tonalPalette.neutral10,
+        spinnerItemContainer = tonalPalette.secondary90,
+        onSpinnerItemContainer = tonalPalette.neutralVariant30,
     )
 }
 
