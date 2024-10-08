@@ -696,12 +696,13 @@ public class ThemeOverlayController implements CoreStartable, Dumpable {
 
         if (mIsMonetEnabled) {
             mThemeStyle = fetchThemeStyleFromSetting();
-            createOverlays(mMainWallpaperColor);
-            mNeedsOverlayCreation = true;
-            if (DEBUG) {
-                Log.d(TAG, "fetched overlays. accent: " + mSecondaryOverlay
-                        + " neutral: " + mNeutralOverlay + " dynamic: " + mDynamicOverlay);
-            }
+        }
+
+        createOverlays(mMainWallpaperColor);
+        mNeedsOverlayCreation = true;
+        if (DEBUG) {
+            Log.d(TAG, "fetched overlays. accent: " + mSecondaryOverlay
+                    + " neutral: " + mNeutralOverlay + " dynamic: " + mDynamicOverlay);
         }
 
         updateThemeOverlays();
