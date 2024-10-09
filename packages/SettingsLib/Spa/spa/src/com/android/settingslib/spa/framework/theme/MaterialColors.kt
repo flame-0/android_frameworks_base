@@ -17,6 +17,7 @@
 package com.android.settingslib.spa.framework.theme
 
 import android.os.Build
+import android.content.Context
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
@@ -31,15 +32,38 @@ import androidx.compose.ui.platform.LocalContext
 internal fun materialColorScheme(isDarkTheme: Boolean): ColorScheme {
     val context = LocalContext.current
     return remember(isDarkTheme) {
-        when {
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-                if (isDarkTheme) dynamicDarkColorScheme(context)
-                else dynamicLightColorScheme(context)
-            }
-            isDarkTheme -> darkColorScheme()
-            else -> lightColorScheme()
-        }
+      customTheme(isDarkTheme, context)
     }
+}
+
+private fun customTheme(isDarkTheme: Boolean, context: Context): ColorScheme {
+  return if (isDarkTheme) {
+    dynamicDarkColorScheme(context)
+      .copy(
+        primary = Color(0xFF5DB2FF),
+        secondaryContainer = Color(0xFF1E1E1E),
+        onSecondaryContainer = Color(0xDEFFFFFF),
+        primaryContainer = Color(0xFF121212),
+        onPrimaryContainer = Color(0xDEFFFFFF),
+        surfaceContainer = Color(0xFF121212),
+        surfaceVariant = Color(0xFF272727),
+        surface = Color(0xFF272727),
+        surfaceContainerHigh = Color(0xFF1E1E1E),
+      )
+  } else {
+    dynamicLightColorScheme(context)
+      .copy(
+        primary = Color(0xFF0086FF),
+        secondaryContainer = Color(0xFFFFFFFF),
+        onSecondaryContainer = Color(0xDE000000),
+        primaryContainer = Color(0xFFFFFFFF),
+        onPrimaryContainer = Color(0xDE000000),
+        surfaceContainer = Color(0xFFFFFFFF),
+        surfaceVariant = Color(0xFFFFFFFF),
+        surface = Color(0xFFF1F0F3),
+        surfaceContainerHigh = Color(0xFFFFFFFF),
+      )
+  }
 }
 
 val ColorScheme.divider: Color
