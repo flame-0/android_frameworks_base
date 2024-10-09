@@ -39,8 +39,8 @@
     <color name="global_actions_grid_background">#F1F3F4</color>
 
     <!-- Colors for Power Menu Lite -->
-    <color name="global_actions_lite_background">@*android:color/primary_device_default_light</color>
-    <color name="global_actions_lite_button_background">@*android:color/surface_light</color>
+    <color name="global_actions_lite_background">@*android:color/e_floating_background</color>
+    <color name="global_actions_lite_button_background">@*android:color/e_floating_background_variant</color>
     <color name="global_actions_lite_button_background_focused">#666666</color>
     <color name="global_actions_lite_text">@*android:color/foreground_device_default_light</color>
     <color name="global_actions_lite_emergency_background">#F85D4D</color>
@@ -191,13 +191,13 @@
     <color name="media_paging_indicator">@color/material_dynamic_neutral_variant80</color>
 
     <!-- media output dialog-->
-    <color name="media_dialog_background" android:lstar="98">@color/material_dynamic_neutral90</color>
-    <color name="media_dialog_item_main_content">@color/material_dynamic_primary20</color>
-    <color name="media_dialog_item_background">@color/material_dynamic_secondary95</color>
-    <color name="media_dialog_connected_item_background">@color/material_dynamic_primary90</color>
-    <color name="media_dialog_seekbar_progress">@android:color/system_accent1_200</color>
-    <color name="media_dialog_button_background">@color/material_dynamic_primary40</color>
-    <color name="media_dialog_solid_button_text">@color/material_dynamic_neutral95</color>
+    <color name="media_dialog_background">@*android:color/e_floating_background</color>
+    <color name="media_dialog_item_main_content">@*android:color/e_primary_text_color</color>
+    <color name="media_dialog_item_background">@*android:color/e_qs_tile_inactive</color>
+    <color name="media_dialog_connected_item_background">@*android:color/e_qs_tile_inactive</color>
+    <color name="media_dialog_seekbar_progress">@*android:color/e_accent</color>
+    <color name="media_dialog_button_background">@*android:color/e_accent</color>
+    <color name="media_dialog_solid_button_text">@*android:color/e_background</color>
 
     <!-- controls -->
     <color name="control_primary_text">#E6FFFFFF</color>
@@ -244,7 +244,7 @@
     <color name="settingslib_track_on_color">@color/settingslib_track_on</color>
     <!-- Material next track off color-->
     <color name="settingslib_track_off_color">@color/settingslib_track_off</color>
-    <color name="connected_network_primary_color">#191C18</color>
+    <color name="connected_network_primary_color">@*android:color/e_primary_text_color</color>
     <color name="connected_network_secondary_color">#41493D</color>
 
     <color name="dream_overlay_camera_mic_off_dot_color">#FCBE03</color>

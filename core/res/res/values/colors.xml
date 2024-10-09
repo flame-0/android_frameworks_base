@@ -501,7 +501,7 @@
     <color name="system_surface_container_light">#EFEDF1</color>
     <color name="system_surface_container_high_light">#E9E7EC</color>
     <color name="system_surface_container_highest_light">#E3E2E6</color>
-    <color name="system_surface_bright_light">#FAF9FD</color>
+    <color name="system_surface_bright_light">@color/e_floating_background_light</color>
     <color name="system_surface_dim_light">#DBD9DD</color>
     <color name="system_surface_variant_light">#E1E2EC</color>
     <color name="system_on_surface_variant_light">#44474F</color>
@@ -557,7 +557,7 @@
     <color name="system_surface_container_dark">#1F1F23</color>
     <color name="system_surface_container_high_dark">#292A2D</color>
     <color name="system_surface_container_highest_dark">#343538</color>
-    <color name="system_surface_bright_dark">#38393C</color>
+    <color name="system_surface_bright_dark">@color/e_floating_background_dark</color>
     <color name="system_surface_dim_dark">#121316</color>
     <color name="system_surface_variant_dark">#44474F</color>
     <color name="system_on_surface_variant_dark">#C4C6D0</color>
