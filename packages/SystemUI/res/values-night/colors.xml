@@ -60,8 +60,6 @@
     <color name="global_actions_text">@color/GM2_grey_200</color>
 
     <!-- Colors for Power Menu Lite -->
-    <color name="global_actions_lite_background">@*android:color/primary_device_default_dark</color>
-    <color name="global_actions_lite_button_background">@*android:color/surface_dark</color>
     <color name="global_actions_lite_text">@*android:color/foreground_device_default_dark</color>
 
     <!-- The color of the text in the Global Actions menu -->
@@ -72,15 +70,6 @@
 
     <!-- Media -->
     <color name="media_divider">#85ffffff</color>
-
-    <!-- media output dialog-->
-    <color name="media_dialog_background">@color/material_dynamic_neutral10</color>
-    <color name="media_dialog_item_main_content">@color/material_dynamic_primary90</color>
-    <color name="media_dialog_item_background">@color/material_dynamic_neutral_variant20</color>
-    <color name="media_dialog_connected_item_background">@color/material_dynamic_secondary20</color>
-    <color name="media_dialog_seekbar_progress">@color/material_dynamic_secondary40</color>
-    <color name="media_dialog_button_background">@color/material_dynamic_primary70</color>
-    <color name="media_dialog_solid_button_text">@color/material_dynamic_secondary20</color>
 
     <!-- Biometric dialog colors -->
     <color name="biometric_dialog_gray">#ffcccccc</color>
@@ -103,8 +92,6 @@
     <color name="qs_user_switcher_selected_avatar_icon_color">#202124</color>
     <!-- Color of background circle of user avatars in quick settings user switcher -->
     <color name="qs_user_switcher_avatar_background">#3C4043</color>
-    <!-- Color of border for keyguard password input when focused -->
-    <color name="bouncer_password_focus_color">@*android:color/system_secondary_dark</color>
 
     <!-- Accessibility floating menu -->
     <color name="accessibility_floating_menu_background">#B3000000</color> <!-- 70% -->

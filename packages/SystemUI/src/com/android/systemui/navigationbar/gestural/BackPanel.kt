@@ -157,25 +157,9 @@ class BackPanel(context: Context, private val latencyTracker: LatencyTracker) : 
             resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
                 Configuration.UI_MODE_NIGHT_YES
 
-        arrowPaint.color =
-            Utils.getColorAttrDefaultColor(
-                context,
-                if (isDeviceInNightTheme) {
-                    com.android.internal.R.attr.materialColorOnSecondaryContainer
-                } else {
-                    com.android.internal.R.attr.materialColorOnSecondaryFixed
-                },
-            )
+        arrowPaint.color = Utils.getColorAttrDefaultColor(context, com.android.internal.R.attr.colorBackground)
 
-        arrowBackgroundPaint.color =
-            Utils.getColorAttrDefaultColor(
-                context,
-                if (isDeviceInNightTheme) {
-                    com.android.internal.R.attr.materialColorSecondaryContainer
-                } else {
-                    com.android.internal.R.attr.materialColorSecondaryFixedDim
-                },
-            )
+        arrowBackgroundPaint.color = Utils.getColorAttrDefaultColor(context, com.android.internal.R.attr.materialColorPrimary)
     }
 
     inner class AnimatedFloat(
