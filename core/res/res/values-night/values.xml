@@ -26,6 +26,9 @@
         <item name="colorControlNormal">?attr/textColorPrimary</item>
         <item name="alertDialogTheme">@style/Theme.DeviceDefault.Dialog.Alert</item>
         <item name="forceDarkAllowed">false</item>
+        <item name="colorAccentSecondary">@color/accent_device_default_dark</item>
+        <item name="colorSurface">#2F3034</item>
+        <item name="android:colorBackgroundFloating">@android:color/black</item>
     </style>
 
     <style name="Theme.DeviceDefault.SystemUI.Dialog" parent="Theme.DeviceDefault.Dialog" />
