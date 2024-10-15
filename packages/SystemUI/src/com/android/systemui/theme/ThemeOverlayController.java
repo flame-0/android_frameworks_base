@@ -909,9 +909,16 @@ public class ThemeOverlayController implements CoreStartable, Dumpable {
 
         if (mNeedsOverlayCreation) {
             mNeedsOverlayCreation = false;
-            fOverlays = new FabricatedOverlay[]{
+            // Create all overlays except dynamic overlay when monet is disabled. This in addition to our previous change fixes the quick settings theme
+            if (mIsMonetEnabled) {
+                fOverlays = new FabricatedOverlay[]{
                     mSecondaryOverlay, mNeutralOverlay, mDynamicOverlay
-            };
+                };
+            } else {
+                fOverlays = new FabricatedOverlay[]{
+                    mSecondaryOverlay, mNeutralOverlay
+                };
+            }
         }
 
         mThemeManager.applyCurrentUserOverlays(categoryToPackage, fOverlays, currentUser,
