@@ -25,6 +25,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.UserHandle
+import android.provider.MediaStore
 import com.android.systemui.res.R
 import com.android.systemui.screenshot.scroll.LongScreenshotActivity
 
@@ -83,7 +84,7 @@ object ActionIntentCreator {
      *   available.
      */
     fun createView(rawUri: Uri, context: Context): Intent {
-        return createEditOrView(rawUri, context, Intent(Intent.ACTION_VIEW))
+        return createEditOrView(rawUri, context, Intent(MediaStore.ACTION_REVIEW))
     }
 
     private fun createEditOrView(rawUri: Uri, context: Context, intent: Intent): Intent {
