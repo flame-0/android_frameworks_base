@@ -149,7 +149,7 @@ class DefaultClockController(
                 override fun onThemeChanged(theme: ThemeConfig) {
                     this@DefaultClockFaceController.theme = theme
 
-                    val color = theme.getDefaultColor(ctx)
+                    val color = resources.getColor(android.R.color.white)
                     if (currentColor == color) {
                         return
                     }
