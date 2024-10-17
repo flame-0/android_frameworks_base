@@ -169,10 +169,8 @@ class DefaultClockController(
             val color =
                 if (seedColor != null) {
                     seedColor!!
-                } else if (isRegionDark) {
-                    resources.getColor(android.R.color.system_accent1_100)
                 } else {
-                    resources.getColor(android.R.color.system_accent2_600)
+                    resources.getColor(android.R.color.white)
                 }
 
             if (currentColor == color) {
