@@ -20,4 +20,7 @@
     <color name="e_disabled_color">@color/e_disabled_color_dark</color>
     <color name="e_ripple_color">@color/e_ripple_color_dark</color>
     <color name="e_stroke_color">@color/e_stroke_color_dark</color>
+    <color name="e_qs_background">@color/e_qs_background_dark</color>
+    <color name="e_qs_tile_inactive">@color/e_qs_tile_inactive_dark</color>
+    <color name="e_notification_background">@color/e_notification_background_dark</color>
 </resources>

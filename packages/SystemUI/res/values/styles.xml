@@ -432,11 +432,12 @@
         <item name="shadeActive">?android:attr/colorAccent</item>
         <item name="onShadeActive">?android:attr/textColorPrimaryInverse</item>
         <item name="onShadeActiveVariant">?android:attr/textColorSecondaryInverse</item>
-        <item name="shadeInactive">@*android:color/surface_light</item>
+        <item name="shadeInactive">@*android:color/e_qs_tile_inactive_light</item>
         <item name="onShadeInactive">?android:attr/textColorPrimary</item>
         <item name="onShadeInactiveVariant">?android:attr/textColorSecondary</item>
         <item name="shadeDisabled">@*android:color/surface_light</item>
-        <item name="underSurface">@android:color/system_neutral1_100</item>
+        <item name="underSurface">@*android:color/e_qs_background_light</item>
+        <item name="underSurfaceVariant">@*android:color/e_qs_background_light</item>
         <item name="android:itemTextAppearance">@style/Control.MenuItem</item>
     </style>
 
@@ -856,10 +857,10 @@
     <style name="ScreenRecord.Switch">
         <item name="android:textAppearance">?android:attr/textAppearanceMedium</item>
         <item name="android:fontFamily">@*android:string/config_headlineFontFamily</item>
-        <item name="android:switchMinWidth">52dp</item>
+        <item name="android:switchMinWidth">48dp</item>
         <item name="android:minHeight">48dp</item>
-        <item name="android:track">@drawable/settingslib_switch_track</item>
-        <item name="android:thumb">@drawable/settingslib_switch_thumb</item>
+        <item name="android:track">@*android:drawable/e_switch_track</item>
+        <item name="android:thumb">@*android:drawable/e_switch_thumb</item>
     </style>
 
     <!-- Screenshots -->
@@ -1579,7 +1580,7 @@
     </style>
 
     <style name="Theme.PrivacyDialog" parent="@style/Theme.SystemUI.Dialog">
-        <item name="android:colorBackground">?androidprv:attr/materialColorSurfaceContainer</item>
+        <item name="android:colorBackground">@*android:color/e_floating_background</item>
     </style>
 
     <style name="Theme.SystemUI.Dialog.StickyKeys" parent="@style/Theme.SystemUI.Dialog">

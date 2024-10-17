@@ -17,6 +17,7 @@
 package com.android.settingslib.spa.widget.scaffold
 
 import androidx.appcompat.R
+import androidx.compose.foundation.background
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material3.DropdownMenu
@@ -30,7 +31,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+
+import com.android.settingslib.spa.framework.theme.SettingsTheme
 
 /**
  * Scope for the children of [MoreOptionsAction].
@@ -58,7 +62,7 @@ fun MoreOptionsAction(
     var expanded by rememberSaveable { mutableStateOf(false) }
     MoreOptionsActionButton { expanded = true }
     val onDismiss = { expanded = false }
-    DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
+    DropdownMenu(expanded = expanded, onDismissRequest = onDismiss, modifier = Modifier.background(SettingsTheme.colorScheme.spinnerItemContainer)) {
         val moreOptionsScope = remember(this) {
             object : MoreOptionsScope() {
                 override fun dismiss() {
