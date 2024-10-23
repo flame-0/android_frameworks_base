@@ -51,15 +51,23 @@
                 android:textAppearance="@style/TextAppearance.QS.Status.Build"
                 android:visibility="gone" />
 
-            <com.android.systemui.qs.PageIndicator
-                android:id="@+id/footer_page_indicator"
-                android:layout_width="wrap_content"
+            <FrameLayout
+                android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_gravity="center_vertical"
-                android:focusable="true"
-                android:importantForAccessibility="no"
-                android:tint="?attr/shadeActive"
-                android:visibility="gone" />
+                android:layout_weight="1"
+                android:gravity="center">
+
+                <!-- Footer Page Indicator centered -->
+                <com.android.systemui.qs.PageIndicator
+                    android:id="@+id/footer_page_indicator"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:focusable="true"
+                    android:importantForAccessibility="no"
+                    android:tint="?attr/shadeActive"
+                    android:visibility="gone" />
+            </FrameLayout>
 
             <FrameLayout
                 android:layout_width="0dp"
