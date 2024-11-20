@@ -39,7 +39,7 @@ object KeyguardBouncerConstants {
         const val NUM_PAD_BACKGROUND_PRESSED = com.android.internal.R.attr.materialColorPrimaryFixed
         const val NUM_PAD_PRESSED = com.android.internal.R.attr.materialColorOnPrimaryFixed
         const val NUM_PAD_KEY = com.android.internal.R.attr.materialColorOnSurface
-        const val NUM_PAD_BUTTON = com.android.internal.R.attr.materialColorOnSecondaryFixed
+        const val NUM_PAD_BUTTON = android.R.attr.colorBackground
         const val EMERGENCY_BUTTON = com.android.internal.R.attr.materialColorTertiaryFixed
     }
 }
