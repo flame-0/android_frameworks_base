@@ -338,18 +338,18 @@ public class KeyguardSimPinViewController
                 new int[] { android.R.attr.textColor });
         int color = array.getColor(0, Color.WHITE);
         array.recycle();
+        SubscriptionInfo info = mKeyguardUpdateMonitor.getSubscriptionInfoForSubId(mSubId);
+        if (info != null) {
+            color = info.getIconTint();
+        }
         if (count < 2) {
             msg = rez.getString(R.string.kg_sim_pin_instructions);
         } else {
-            SubscriptionInfo info = mKeyguardUpdateMonitor.getSubscriptionInfoForSubId(mSubId);
             CharSequence displayName = info != null ? info.getDisplayName() : ""; // don't crash
             if (!TextUtils.isEmpty(displayName)) {
                 msg = rez.getString(R.string.kg_sim_pin_instructions_multi, displayName);
             } else {
                 msg = rez.getString(R.string.kg_sim_pin_instructions);
-            }
-            if (info != null) {
-                color = info.getIconTint();
             }
         }
         if (isEsimLocked) {
