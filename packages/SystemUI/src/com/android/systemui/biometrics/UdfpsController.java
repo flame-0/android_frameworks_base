@@ -916,6 +916,13 @@ public class UdfpsController implements DozeReceiver, Dumpable {
         if (!isOptical()) {
             return;
         }
+
+        // Check if the fingerprint is still pressed before proceeding
+        if (mOnFingerDown) {
+            Log.v(TAG, "Fingerprint is still pressed; skipping unconfigureDisplay.");
+            return;
+        }
+
         if (DeviceEntryUdfpsRefactor.isEnabled()) {
             UdfpsTouchOverlay udfpsView = (UdfpsTouchOverlay) view;
             if (udfpsView.isDisplayConfigured()) {
