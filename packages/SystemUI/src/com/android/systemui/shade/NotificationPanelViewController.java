@@ -1593,13 +1593,6 @@ public final class NotificationPanelViewController implements Dumpable {
 
     @ClockSize
     private int computeDesiredClockSizeForSplitShade() {
-        // Media is not visible to the user on AOD.
-        boolean isMediaVisibleToUser =
-                mMediaDataManager.hasActiveMediaOrRecommendation() && !isOnAod();
-        if (isMediaVisibleToUser) {
-            // When media is visible, it overlaps with the large clock. Use small clock instead.
-            return SMALL;
-        }
         return LARGE;
     }
 
