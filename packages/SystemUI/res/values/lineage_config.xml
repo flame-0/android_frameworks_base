@@ -54,6 +54,11 @@
          before the screen has had chance to switch out of HBM mode -->
     <integer name="config_udfpsDimmingDisableDelay">0</integer>
 
+    <!-- Array of UDFPS node paths -->
+    <string-array name="config_udfpsSysfsNodePaths">
+        <item></item>
+    </string-array>
+
     <!-- Doze: does the double tap sensor need a proximity check? -->
     <bool name="doze_double_tap_proximity_check">false</bool>
 
