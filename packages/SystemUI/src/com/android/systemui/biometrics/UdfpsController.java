@@ -119,9 +119,13 @@ import kotlin.Unit;
 
 import kotlinx.coroutines.CoroutineScope;
 
+import java.io.FileWriter;
+import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.concurrent.Executor;
 
@@ -226,6 +230,35 @@ public class UdfpsController implements DozeReceiver, Dumpable {
     private boolean mOnFingerDown;
     private boolean mAttemptedToDismissKeyguard;
     private final Set<Callback> mCallbacks = new HashSet<>();
+
+    private final boolean mIsUdfpsNodeFeatureEnabled;
+    private final List<String> mUdfpsSysfsNodePaths;
+
+    private void updateUdfpsNodes(String value) {
+        if (!mIsUdfpsNodeFeatureEnabled) {
+            Log.d(TAG, "UDFPS node functionality is disabled via overlay.");
+            return;
+        }
+
+        if (mUdfpsSysfsNodePaths == null || mUdfpsSysfsNodePaths.isEmpty()) {
+            Log.e(TAG, "UDFPS node paths are not properly initialized.");
+            return;
+        }
+
+        for (String path : mUdfpsSysfsNodePaths) {
+            writeToUdfpsNode(path, value);
+        }
+    }
+
+    private void writeToUdfpsNode(String path, String value) {
+
+        try (FileWriter writer = new FileWriter(path)) {
+            writer.write(value);
+            Log.d(TAG, "Successfully set " + path + " to " + value);
+        } catch (IOException e) {
+            Log.e(TAG, "Failed to write to " + path, e);
+        }
+    }
 
     @VisibleForTesting
     public static final VibrationAttributes UDFPS_VIBRATION_ATTRIBUTES =
@@ -750,6 +783,18 @@ public class UdfpsController implements DozeReceiver, Dumpable {
         mDefaultUdfpsTouchOverlayViewModel = defaultUdfpsTouchOverlayViewModel;
         mPromptUdfpsTouchOverlayViewModel = promptUdfpsTouchOverlayViewModel;
 
+        mIsUdfpsNodeFeatureEnabled = mContext.getResources().getBoolean(
+            com.android.systemui.res.R.bool.config_enableUdfpsSysfsNodes
+        );
+        Log.d(TAG, "UDFPS sysfs node feature enabled: " + mIsUdfpsNodeFeatureEnabled);
+
+        mUdfpsSysfsNodePaths = Arrays.asList(
+            mContext.getResources().getStringArray(
+                com.android.systemui.res.R.array.config_udfpsSysfsNodePaths
+            )
+        );
+        Log.d(TAG, "Initialized UDFPS node paths: " + mUdfpsSysfsNodePaths);
+
         mDumpManager.registerDumpable(TAG, this);
 
         mOrientationListener = new BiometricDisplayListener(
@@ -1072,6 +1117,8 @@ public class UdfpsController implements DozeReceiver, Dumpable {
                 minor, major, orientation, time, gestureStart, isAod);
         Trace.endAsyncSection("UdfpsController.e2e.onPointerDown", 0);
 
+        updateUdfpsNodes("1");
+
         final View view = mOverlay.getTouchOverlay();
         if (view != null && isOptical()) {
             if (mIgnoreRefreshRate) {
@@ -1128,6 +1175,9 @@ public class UdfpsController implements DozeReceiver, Dumpable {
             }
         }
         mOnFingerDown = false;
+
+	updateUdfpsNodes("0");
+
         unconfigureDisplay(view);
         cancelAodSendFingerUpAction();
     }
