@@ -20,6 +20,7 @@ import android.app.INotificationManager;
 import android.app.Service;
 import android.content.Context;
 import android.service.dreams.IDreamManager;
+import android.util.Log;
 
 import androidx.annotation.Nullable;
 
@@ -265,6 +266,8 @@ import javax.inject.Named;
         })
 public abstract class SystemUIModule {
 
+private static final String TAG = "SystemUIModule";
+
     @Binds
     abstract BootCompleteCache bindBootCompleteCache(BootCompleteCacheImpl bootCompleteCache);
 
@@ -333,14 +336,24 @@ public abstract class SystemUIModule {
     @Provides
     static UdfpsDisplayModeProvider getUdfpsDisplayModeProvider(Context context) {
         String className = context.getString(R.string.config_udfpsDisplayModeProviderComponent);
+        Log.d(TAG, "Loading UdfpsDisplayModeProvider class: " + className);
+
         try {
             Class<?> clazz = context.getClassLoader().loadClass(className);
-            return (UdfpsDisplayModeProvider) clazz.getDeclaredConstructor(
-                    new Class[] { Context.class }).newInstance(context);
+            Log.d(TAG, "Class " + className + " loaded successfully.");
+
+            UdfpsDisplayModeProvider provider = (UdfpsDisplayModeProvider) clazz
+                    .getDeclaredConstructor(new Class[]{Context.class})
+                    .newInstance(context);
+
+            Log.d(TAG, "UdfpsDisplayModeProvider instance created successfully.");
+            return provider;
         } catch (Throwable t) {
+            Log.e(TAG, "Error loading UdfpsDisplayModeProvider " + className, t);
             throw new RuntimeException("Error loading UdfpsDisplayModeProvider " + className, t);
         }
     }
+
     @BindsOptionalOf
     abstract FingerprintInteractiveToAuthProvider optionalFingerprintInteractiveToAuthProvider();
 

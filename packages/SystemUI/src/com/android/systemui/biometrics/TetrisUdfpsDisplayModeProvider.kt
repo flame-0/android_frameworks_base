@@ -17,44 +17,40 @@
 package com.android.systemui.biometrics
 
 import android.content.Context
-import android.view.Surface
-
+import android.util.Log
 import java.io.File
 import java.io.IOException
-
 
 private const val TAG = "TetrisUdfpsDisplayModeProvider"
 
 private const val HBM_PATH = "/sys/devices/platform/soc/1401a000.dsi0/hbm"
 private const val UI_STATUS_PATH = "/sys/panel_feature/ui_status"
 
-
 class TetrisUdfpsDisplayModeProvider constructor(
     private val context: Context
-): UdfpsDisplayModeProvider {
+) : UdfpsDisplayModeProvider {
     override fun enable(onEnabled: Runnable?) {
-
+        Log.d(TAG, "Enabling display mode")
         setNodeValue(HBM_PATH, "1")
         setNodeValue(UI_STATUS_PATH, "1")
-
         onEnabled?.run()
+        Log.d(TAG, "Display mode enabled")
     }
 
     override fun disable(onDisabled: Runnable?) {
-
+        Log.d(TAG, "Disabling display mode")
         setNodeValue(HBM_PATH, "0")
         setNodeValue(UI_STATUS_PATH, "0")
-
         onDisabled?.run()
+        Log.d(TAG, "Display mode disabled")
     }
 
     private fun setNodeValue(nodePath: String, value: String) {
         try {
             File(nodePath).writeText(value)
-            logger.v(TAG, "setNodeValue | Wrote $value to $nodePath")
+            Log.v(TAG, "setNodeValue | Successfully wrote '$value' to $nodePath")
         } catch (e: IOException) {
-            logger.e(TAG, "setNodeValue | Failed to write $value to $nodePath", e)
+            Log.e(TAG, "setNodeValue | Failed to write '$value' to $nodePath", e)
         }
     }
-
 }
