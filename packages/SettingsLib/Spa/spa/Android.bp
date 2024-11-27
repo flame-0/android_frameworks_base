@@ -40,6 +40,7 @@ android_library {
         "com.google.android.material_material",
         "lottie_compose",
         "MPAndroidChart",
+        "elib",
     ],
     kotlincflags: [
         "-Xjvm-default=all",
