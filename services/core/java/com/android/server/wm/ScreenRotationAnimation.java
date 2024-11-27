@@ -714,8 +714,8 @@ class ScreenRotationAnimation {
                     R.integer.config_screen_rotation_color_transition);
             final SurfaceAnimationRunner runner = mService.mSurfaceAnimationRunner;
             final float[] rgbTmpFloat = new float[3];
-            final int startColor = Color.rgb(mStartLuma, mStartLuma, mStartLuma);
-            final int endColor = Color.rgb(mEndLuma, mEndLuma, mEndLuma);
+            final int startColor = Color.rgb(0, 0, 0);
+            final int endColor = Color.rgb(0, 0, 0);
             final long duration = colorTransitionMs * (long) mService.getCurrentAnimatorScale();
             final ArgbEvaluator va = ArgbEvaluator.getInstance();
             runner.startAnimation(
