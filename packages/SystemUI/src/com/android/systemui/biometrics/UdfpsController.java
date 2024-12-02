@@ -231,6 +231,7 @@ public class UdfpsController implements DozeReceiver, Dumpable {
 
     private final boolean mIsUdfpsNodeFeatureEnabled;
     private final List<String> mUdfpsSysfsNodePaths;
+    private Handler mHandler;
 
     private void updateUdfpsNodes(String value) {
         if (!mIsUdfpsNodeFeatureEnabled) {
@@ -836,6 +837,7 @@ public class UdfpsController implements DozeReceiver, Dumpable {
         mSessionTracker = sessionTracker;
         mDeviceEntryUdfpsTouchOverlayViewModel = deviceEntryUdfpsTouchOverlayViewModel;
         mDefaultUdfpsTouchOverlayViewModel = defaultUdfpsTouchOverlayViewModel;
+        mHandler = new Handler(Looper.getMainLooper());
 
         mIsUdfpsNodeFeatureEnabled = mContext.getResources().getBoolean(
             com.android.systemui.res.R.bool.config_enableUdfpsSysfsNodes
@@ -1108,6 +1110,9 @@ public class UdfpsController implements DozeReceiver, Dumpable {
         mFingerprintManager.onUdfpsUiEvent(FingerprintManager.UDFPS_UI_READY, requestId,
                 mSensorProps.sensorId);
         mLatencyTracker.onActionEnd(LatencyTracker.ACTION_UDFPS_ILLUMINATE);
+        mHandler.postDelayed(() -> {
+            updateUdfpsNodes("1");
+        }, 50);
     }
 
     private void onFingerDown(
@@ -1167,8 +1172,6 @@ public class UdfpsController implements DozeReceiver, Dumpable {
         mFingerprintManager.onPointerDown(requestId, mSensorProps.sensorId, pointerId, x, y,
                 minor, major, orientation, time, gestureStart, isAod);
         Trace.endAsyncSection("UdfpsController.e2e.onPointerDown", 0);
-
-        updateUdfpsNodes("1");
 
         final View view = mOverlay.getTouchOverlay();
         if (view != null && isOptical()) {
