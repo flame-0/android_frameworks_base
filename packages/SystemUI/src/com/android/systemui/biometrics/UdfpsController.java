@@ -966,7 +966,7 @@ public class UdfpsController implements DozeReceiver, Dumpable {
         }
 
         // Check if the fingerprint is still pressed before proceeding
-        if (mOnFingerDown) {
+        if (mIsUdfpsNodeFeatureEnabled && mOnFingerDown) {
             Log.v(TAG, "Fingerprint is still pressed; skipping unconfigureDisplay.");
             return;
         }
