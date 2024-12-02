@@ -249,13 +249,14 @@ public class UdfpsController implements DozeReceiver, Dumpable {
     }
 
     private void writeToUdfpsNode(String path, String value) {
-
-        try (FileWriter writer = new FileWriter(path)) {
-            writer.write(value);
-            Log.d(TAG, "Successfully set " + path + " to " + value);
-        } catch (IOException e) {
-            Log.e(TAG, "Failed to write to " + path, e);
-        }
+         mBiometricExecutor.execute(() -> {
+             try (FileWriter writer = new FileWriter(path)) {
+                  writer.write(value);
+                  Log.d(TAG, "Successfully set " + path + " to " + value);
+             } catch (IOException e) {
+                  Log.e(TAG, "Failed to write to " + path, e);
+             }
+         });
     }
 
     @VisibleForTesting
