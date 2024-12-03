@@ -6,4 +6,7 @@
 <resources>
     <!-- Whether the mobile signal icon pipeline should ignore IWlan status -->
     <bool name="config_mobileIconIgnoresIWlan">false</bool>
+
+    <!-- Boolean to enable/disable the UDFPS onPress node functionality -->
+    <bool name="config_enableUdfpsSysfsNodes">false</bool>
 </resources>
