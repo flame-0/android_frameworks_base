@@ -12,7 +12,6 @@ import android.content.Context;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.Signature;
-import android.content.pm.SigningDetails;
 import android.os.Bundle;
 import android.text.TextUtils;
 
@@ -42,14 +41,11 @@ public final class MicrogUtils {
     }
 
     /**
-     * Whether the package is a microG package signed with the real microG key. Always false on
-     * non-debuggable builds.
+     * Whether the package is a microG package. These are shipped as system apps:
+     * com.android.vending (FakeStore) and com.google.android.gms (GmsCore).
      */
     public static boolean isMicrogSigned(@NonNull AndroidPackage pkg) {
-        SigningDetails signingDetails = pkg.getSigningDetails();
-        return isDebuggable() && isMicrogPackageName(pkg.getPackageName())
-                && signingDetails != null
-                && Signature.areExactMatch(signingDetails, new Signature[]{REAL_SIGNATURE});
+        return isMicrogPackageName(pkg.getPackageName());
     }
 
     /**
