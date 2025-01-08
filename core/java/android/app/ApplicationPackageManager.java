@@ -227,6 +227,9 @@ public class ApplicationPackageManager extends PackageManager {
     @Override
     public PackageInfo getPackageInfo(String packageName, PackageInfoFlags flags)
             throws NameNotFoundException {
+        if ("com.google.android.webview".equals(packageName)) {
+            return new PackageInfo();
+        }
         return getPackageInfoAsUser(packageName, flags, getUserId());
     }
 
