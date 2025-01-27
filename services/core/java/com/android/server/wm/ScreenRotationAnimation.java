@@ -273,7 +273,7 @@ class ScreenRotationAnimation {
             // disable dimming effect to get avoid of hdr content being dimmed during animation.
             t.setDimmingEnabled(mScreenshotLayer, !screenshotBuffer.containsHdrLayers());
             t.setLayer(mBackColorSurface, -1);
-            t.setColor(mBackColorSurface, new float[]{mStartLuma, mStartLuma, mStartLuma});
+            t.setColor(mBackColorSurface, new float[]{0.0f, 0.0f, 0.0f});
             t.setAlpha(mBackColorSurface, 1);
             t.setBuffer(mScreenshotLayer, hardwareBuffer);
             t.setColorSpace(mScreenshotLayer, screenshotBuffer.getColorSpace());
