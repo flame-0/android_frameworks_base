@@ -22,7 +22,7 @@ import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
 import android.widget.Toast;
 
-public class DeviceInfoTileService extends TileService {
+public class DeviceInfoTile extends TileService {
     @Override
     public void onClick() {
         super.onClick();
