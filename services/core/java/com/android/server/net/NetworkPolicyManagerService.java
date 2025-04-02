@@ -3120,6 +3120,13 @@ public class NetworkPolicyManagerService extends INetworkPolicyManager.Stub {
                 allowNetworkAccessForPackages(packageNames);
             }
         }
+
+        // There is nothing to migrate if coming from pre-12, from nothing, or from a restore.
+        final boolean isMigratingFromAtLeastAndroid12 = version >= VERSION_SUPPORTED_CARRIER_USAGE;
+        if (!forRestore && lineageVersion < LINEAGE_VERSION_REINSTATED_POLICY_REJECT_ALL
+                && isMigratingFromAtLeastAndroid12) {
+            migrateToPolicyRejectAll();
+                }
     }
 
     /**
