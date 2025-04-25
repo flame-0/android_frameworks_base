@@ -53,7 +53,7 @@ import java.util.HashMap;
 @SystemApi
 public class SystemProperties {
     private static final String TAG = "SystemProperties";
-    private static final boolean TRACK_KEY_ACCESS = false;
+    private static final boolean TRACK_KEY_ACCESS = true;
 
     /**
      * Android O removed the property name length limit, but com.amazon.kindle 7.8.1.5
@@ -76,6 +76,8 @@ public class SystemProperties {
 
     private static void onKeyAccess(String key) {
         if (!TRACK_KEY_ACCESS) return;
+
+        Log.i(TAG, "jklee key=" + key);
 
         if (key != null && key.startsWith("ro.")) {
             synchronized (sRoReads) {
