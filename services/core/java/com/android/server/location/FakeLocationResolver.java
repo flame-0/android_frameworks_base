@@ -27,6 +27,7 @@ import android.location.LocationResult;
 import android.location.LocationManager;
 import android.location.util.identity.CallerIdentity;
 import android.net.Uri;
+import android.os.Binder;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.util.Log;
@@ -117,7 +118,7 @@ public class FakeLocationResolver {
         }
 
         final String fakeProvider = (provider != null) ? provider : FAKE_LOCATION_PROVIDER;
-        return buildFakeLocationObject(latLon, provider);
+        return buildFakeLocationObject(latLon, fakeProvider);
     }
 
     public static boolean deliverFakeLocationQuickly(
@@ -155,12 +156,12 @@ public class FakeLocationResolver {
     }
 
     private static @Nullable FakeLocation getFakeLocation(@NonNull Context context, @NonNull String packageName, int uid) {
+        // getContentResolver requires that
+        // binder.getCallingUId() and context.getOpPackageName() are coherent.
+        final long ident = Binder.clearCallingIdentity();
         try {
             final Bundle extra = new Bundle();
             extra.putInt(PARAM_UID, uid);
-            // getContentResolver requires that
-            // binder.getCallingUId() and context.getOpPackageName() are coherent.
-            // which may require Binder.clearCallingIdentity() calls.
             final Bundle result = context.getContentResolver().call(
                     Uri.parse(FAKE_LOCATIONS_URI),
                     "",
@@ -173,6 +174,8 @@ public class FakeLocationResolver {
             }
         } catch(Exception e) {
             Log.w(TAG, "Can't getFakeLocation", e);
+        } finally {
+            Binder.restoreCallingIdentity(ident);
         }
         return null;
     }

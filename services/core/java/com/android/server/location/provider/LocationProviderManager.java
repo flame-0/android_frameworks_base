@@ -1752,16 +1752,7 @@ public class LocationProviderManager extends
             return null;
         }
 
-        Location fakeLocation = null;
-        synchronized (mMultiplexerLock) {
-            final long ident = Binder.clearCallingIdentity();
-            try {
-                fakeLocation = FakeLocationResolver.buildFakeLocation(mContext, identity, null);
-            } finally {
-                Binder.restoreCallingIdentity(ident);
-            }
-        }
-
+        Location fakeLocation = FakeLocationResolver.buildFakeLocation(mContext, identity, null);
         Location location = null;
         if (fakeLocation != null) {
             location = fakeLocation;
@@ -1926,6 +1917,15 @@ public class LocationProviderManager extends
                     .build();
         }
 
+        if (FakeLocationResolver.deliverFakeLocationQuickly(
+                mContext,
+                identity,
+                new GetCurrentLocationTransport(callback),
+                request.getProvider()
+        )) {
+            return CancellationSignal.createTransport();
+        }
+
         GetCurrentLocationListenerRegistration registration =
                 new GetCurrentLocationListenerRegistration(
                         request,
@@ -1937,17 +1937,10 @@ public class LocationProviderManager extends
             Preconditions.checkState(mState != STATE_STOPPED);
             final long ident = Binder.clearCallingIdentity();
             try {
-                if (!FakeLocationResolver.deliverFakeLocationQuickly(
-                        mContext,
-                        identity,
-                        new GetCurrentLocationTransport(callback),
-                        request.getProvider()
-                )) {
-                    putRegistration(callback.asBinder(), registration);
-                    if (!registration.isActive()) {
-                        // if the registration never activated, fail it immediately
-                        registration.deliverNull();
-                    }
+                putRegistration(callback.asBinder(), registration);
+                if (!registration.isActive()) {
+                    // if the registration never activated, fail it immediately
+                    registration.deliverNull();
                 }
             } finally {
                 Binder.restoreCallingIdentity(ident);
@@ -1988,6 +1981,15 @@ public class LocationProviderManager extends
 
     public void registerLocationRequest(LocationRequest request, CallerIdentity identity,
             @PermissionLevel int permissionLevel, ILocationListener listener) {
+        if (FakeLocationResolver.deliverFakeLocationQuickly(
+                mContext,
+                identity,
+                new LocationListenerTransport(listener),
+                request.getProvider()
+        )) {
+            return;
+        }
+
         LocationListenerRegistration registration = new LocationListenerRegistration(
                 request,
                 identity,
@@ -1998,14 +2000,7 @@ public class LocationProviderManager extends
             Preconditions.checkState(mState != STATE_STOPPED);
             final long ident = Binder.clearCallingIdentity();
             try {
-                if (!FakeLocationResolver.deliverFakeLocationQuickly(
-                        mContext,
-                        identity,
-                        new LocationListenerTransport(listener),
-                        request.getProvider()
-                )) {
-                    putRegistration(listener.asBinder(), registration);
-                }
+                putRegistration(listener.asBinder(), registration);
             } finally {
                 Binder.restoreCallingIdentity(ident);
             }
@@ -2014,6 +2009,15 @@ public class LocationProviderManager extends
 
     public void registerLocationRequest(LocationRequest request, CallerIdentity callerIdentity,
             @PermissionLevel int permissionLevel, PendingIntent pendingIntent) {
+        if (FakeLocationResolver.deliverFakeLocationQuickly(
+                mContext,
+                callerIdentity,
+                new LocationPendingIntentTransport(mContext, pendingIntent),
+                request.getProvider()
+        )) {
+            return;
+        }
+
         LocationPendingIntentRegistration registration = new LocationPendingIntentRegistration(
                 request,
                 callerIdentity,
@@ -2024,14 +2028,7 @@ public class LocationProviderManager extends
             Preconditions.checkState(mState != STATE_STOPPED);
             final long identity = Binder.clearCallingIdentity();
             try {
-                if (!FakeLocationResolver.deliverFakeLocationQuickly(
-                        mContext,
-                        callerIdentity,
-                        new LocationPendingIntentTransport(mContext, pendingIntent),
-                        request.getProvider()
-                )) {
-                    putRegistration(pendingIntent, registration);
-                }
+                putRegistration(pendingIntent, registration);
             } finally {
                 Binder.restoreCallingIdentity(identity);
             }
