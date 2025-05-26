@@ -944,13 +944,9 @@ public class ThemeOverlayController implements CoreStartable, Dumpable {
 
         if (mNeedsOverlayCreation) {
             mNeedsOverlayCreation = false;
-            fOverlays = new FabricatedOverlay[isBlackMode ? 2 : 3];
-            int c = 0;
-            fOverlays[c++] = mSecondaryOverlay;
-            if (!isBlackMode) {
-                fOverlays[c++] = mNeutralOverlay;
-            }
-            fOverlays[c++] = mDynamicOverlay;
+            fOverlays = new FabricatedOverlay[] {
+                mSecondaryOverlay, mNeutralOverlay
+            };
         }
 
         mThemeManager.applyCurrentUserOverlays(categoryToPackage, fOverlays, currentUser,
