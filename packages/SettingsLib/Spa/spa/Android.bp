@@ -37,6 +37,7 @@ android_library {
         "androidx.window_window",
         "com.google.android.material_material",
         "lottie_compose",
+        "elib",
     ],
     kotlincflags: [
         "-Xjvm-default=all",
