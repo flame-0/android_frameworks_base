@@ -146,9 +146,7 @@ internal fun InternalSwitchPreference(
         SettingsSwitch(
             checked = checked,
             changeable = { changeable },
-            // The onCheckedChange is handled on the whole SwitchPreference.
-            // DO NOT set it on SettingsSwitch.
-            onCheckedChange = null,
+            onCheckedChange = onChangeWithLog,
             interactionSource = interactionSource,
         )
     }
