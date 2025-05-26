@@ -346,17 +346,13 @@ class PrivacyDialogV2(
     @ColorInt
     private fun getForegroundColor(active: Boolean) =
         Utils.getColorAttrDefaultColor(
-            context,
-            if (active) com.android.internal.R.attr.materialColorOnPrimaryFixed
-            else com.android.internal.R.attr.materialColorOnSurface
+            context, com.android.internal.R.attr.colorBackground
         )
 
     @ColorInt
     private fun getBackgroundColor(active: Boolean) =
         Utils.getColorAttrDefaultColor(
-            context,
-            if (active) com.android.internal.R.attr.materialColorPrimaryFixed
-            else com.android.internal.R.attr.materialColorSurfaceContainerHigh
+            context, com.android.internal.R.attr.materialColorPrimary
         )
 
     private fun getMutableDrawable(@DrawableRes resId: Int) = context.getDrawable(resId)!!.mutate()

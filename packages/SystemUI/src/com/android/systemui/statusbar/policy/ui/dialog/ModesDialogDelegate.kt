@@ -32,6 +32,7 @@ import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import com.android.compose.PlatformButton
+import com.android.compose.PlatformTextButton
 import com.android.compose.PlatformOutlinedButton
 import com.android.compose.theme.PlatformTheme
 import com.android.internal.annotations.VisibleForTesting
@@ -118,7 +119,7 @@ constructor(
                 },
                 content = { ModeTileGrid(viewModel.get()) },
                 neutralButton = {
-                    PlatformOutlinedButton(onClick = { openSettings(dialog) }) {
+                    PlatformTextButton(onClick = { openSettings(dialog) }) {
                         Text(stringResource(R.string.zen_modes_dialog_settings))
                     }
                 },
