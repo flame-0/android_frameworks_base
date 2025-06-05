@@ -188,7 +188,7 @@ public class LocationProviderManager extends
                 AbstractLocationProvider.State newState);
     }
 
-    protected interface LocationTransport {
+    public interface LocationTransport {
 
         void deliverOnLocationChanged(LocationResult locationResult,
                 @Nullable IRemoteCallback onCompleteCallback) throws Exception;
@@ -1752,13 +1752,19 @@ public class LocationProviderManager extends
             return null;
         }
 
-        Location location = getPermittedLocation(
-                getLastLocationUnsafe(
-                        identity.getUserId(),
-                        permissionLevel,
-                        request.isBypass(),
-                        Long.MAX_VALUE),
-                permissionLevel);
+        Location fakeLocation = FakeLocationResolver.buildFakeLocation(mContext, identity, null);
+        Location location = null;
+        if (fakeLocation != null) {
+            location = fakeLocation;
+        } else {
+            location = getPermittedLocation(
+                    getLastLocationUnsafe(
+                            identity.getUserId(),
+                            permissionLevel,
+                            request.isBypass(),
+                            Long.MAX_VALUE),
+                    permissionLevel);
+        }
 
         if (location != null) {
             // lastly - note app ops
@@ -1766,8 +1772,6 @@ public class LocationProviderManager extends
                     identity)) {
                 return null;
             }
-
-            location = FakeLocationResolver.fakeLocation(mContext, location, identity);
 
             // if delivering to the same process, make a copy of the location first (since
             // location is mutable)
@@ -1913,6 +1917,15 @@ public class LocationProviderManager extends
                     .build();
         }
 
+        if (FakeLocationResolver.deliverFakeLocationQuickly(
+                mContext,
+                identity,
+                new GetCurrentLocationTransport(callback),
+                request.getProvider()
+        )) {
+            return CancellationSignal.createTransport();
+        }
+
         GetCurrentLocationListenerRegistration registration =
                 new GetCurrentLocationListenerRegistration(
                         request,
@@ -1968,6 +1981,15 @@ public class LocationProviderManager extends
 
     public void registerLocationRequest(LocationRequest request, CallerIdentity identity,
             @PermissionLevel int permissionLevel, ILocationListener listener) {
+        if (FakeLocationResolver.deliverFakeLocationQuickly(
+                mContext,
+                identity,
+                new LocationListenerTransport(listener),
+                request.getProvider()
+        )) {
+            return;
+        }
+
         LocationListenerRegistration registration = new LocationListenerRegistration(
                 request,
                 identity,
@@ -1987,6 +2009,15 @@ public class LocationProviderManager extends
 
     public void registerLocationRequest(LocationRequest request, CallerIdentity callerIdentity,
             @PermissionLevel int permissionLevel, PendingIntent pendingIntent) {
+        if (FakeLocationResolver.deliverFakeLocationQuickly(
+                mContext,
+                callerIdentity,
+                new LocationPendingIntentTransport(mContext, pendingIntent),
+                request.getProvider()
+        )) {
+            return;
+        }
+
         LocationPendingIntentRegistration registration = new LocationPendingIntentRegistration(
                 request,
                 callerIdentity,

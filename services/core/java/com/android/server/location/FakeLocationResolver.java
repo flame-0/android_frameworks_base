@@ -17,18 +17,27 @@
 
 package com.android.server.location;
 
+import static com.android.internal.util.ConcurrentUtils.DIRECT_EXECUTOR;
+
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.content.Context;
 import android.location.Location;
 import android.location.LocationResult;
+import android.location.LocationManager;
 import android.location.util.identity.CallerIdentity;
 import android.net.Uri;
+import android.os.Binder;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.util.Log;
+
+import com.android.server.FgThread;
+import com.android.server.location.provider.LocationProviderManager;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Executor;
 
 public class FakeLocationResolver {
     public static final String TAG = "FakeLocationResolver";
@@ -38,6 +47,8 @@ public class FakeLocationResolver {
     private static final String PARAM_UID = "uid";
     private static final String PARAM_LATITUDE = "latitude";
     private static final String PARAM_LONGITUDE = "longitude";
+
+    private static final String FAKE_LOCATION_PROVIDER = LocationManager.FUSED_PROVIDER;
 
     public static @Nullable LocationResult fakeLocations(
             @NonNull Context context,
@@ -82,7 +93,54 @@ public class FakeLocationResolver {
             return false;
         }
         final FakeLocation latLon = getFakeLocation(context, packageName, uid);
-        if (latLon == null) return false;
+        if (latLon == null) {
+            return false;
+        }
+
+        return true;
+    }
+
+    public static @Nullable Location buildFakeLocation(
+            @NonNull Context context,
+            @NonNull CallerIdentity identity,
+            @Nullable String provider
+    ){
+        final int uid = identity.getUid();
+        final String packageName = identity.getPackageName();
+        if (packageName == null || uid < 0) {
+            Log.w(TAG, "FakeLocationResolver::buildFakeLocation invalid parameters");
+            return null;
+        }
+
+        final FakeLocation latLon = getFakeLocation(context, packageName, uid);
+        if (latLon == null) {
+            return null;
+        }
+
+        final String fakeProvider = (provider != null) ? provider : FAKE_LOCATION_PROVIDER;
+        return buildFakeLocationObject(latLon, fakeProvider);
+    }
+
+    public static boolean deliverFakeLocationQuickly(
+            @NonNull Context context,
+            @NonNull CallerIdentity identity,
+            @NonNull LocationProviderManager.LocationTransport transport,
+            @Nullable String provider
+    ) {
+        Location fakeLocation = buildFakeLocation(context, identity, provider);
+        if (fakeLocation == null) {
+            return false;
+        }
+
+        // Take the same executor as in all LocationRegistration constructor
+        Executor executor = identity.isMyProcess() ? FgThread.getExecutor() : DIRECT_EXECUTOR;
+        executor.execute(() -> {
+            try {
+                transport.deliverOnLocationChanged(LocationResult.wrap(fakeLocation), null);
+            } catch (Exception e) {
+                Log.e(TAG, "FakeLocationResolver::deliverFakeLocationQuickly can't deliver fakelocation to "  + identity.getPackageName());
+            }
+        });
 
         return true;
     }
@@ -98,6 +156,9 @@ public class FakeLocationResolver {
     }
 
     private static @Nullable FakeLocation getFakeLocation(@NonNull Context context, @NonNull String packageName, int uid) {
+        // getContentResolver requires that
+        // binder.getCallingUId() and context.getOpPackageName() are coherent.
+        final long ident = Binder.clearCallingIdentity();
         try {
             final Bundle extra = new Bundle();
             extra.putInt(PARAM_UID, uid);
@@ -113,6 +174,8 @@ public class FakeLocationResolver {
             }
         } catch(Exception e) {
             Log.w(TAG, "Can't getFakeLocation", e);
+        } finally {
+            Binder.restoreCallingIdentity(ident);
         }
         return null;
     }
@@ -133,6 +196,29 @@ public class FakeLocationResolver {
         fakedLocation.setLongitude(latLon.longitude);
         fakedLocation.setAltitude(3.0);
         fakedLocation.setSpeed(0.01f);
+
+        return fakedLocation;
+    }
+
+    private static @NonNull Location buildFakeLocationObject(
+            @NonNull FakeLocation latLon,
+            @NonNull String provider
+    ) {
+        Location fakedLocation = new Location(provider);
+        fakedLocation.setLatitude(latLon.latitude);
+        fakedLocation.setLongitude(latLon.longitude);
+
+        // Set default value for all the other required fields.
+        fakedLocation.setAccuracy(3f);
+        fakedLocation.setAltitude(3.0);
+        fakedLocation.setBearing(1f);
+        fakedLocation.setSpeed(0.01f);
+        fakedLocation.setTime(System.currentTimeMillis());
+        fakedLocation.setElapsedRealtimeNanos(SystemClock.elapsedRealtimeNanos());
+
+        fakedLocation.setBearingAccuracyDegrees(0.1f);
+        fakedLocation.setVerticalAccuracyMeters(0.1f);
+        fakedLocation.setSpeedAccuracyMetersPerSecond(0.01f);
 
         return fakedLocation;
     }
