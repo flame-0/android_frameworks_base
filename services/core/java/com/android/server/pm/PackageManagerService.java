@@ -4208,6 +4208,18 @@ public class PackageManagerService implements PackageSender, TestUtilityService 
         PackageManagerServiceUtils.enforceSystemOrRoot(
                 "Only the system can claim the system is ready");
 
+        for (int userId : UserManagerService.getInstance().getUserIds()) {
+            if(getActiveLauncherPackageName(userId) == null){
+                setActiveLauncherPackage("com.android.launcher3",userId,successful -> {
+                    if (successful) {
+                         Log.d(TAG,"default launcher set success for userId " + userId);
+                    }else{
+                         Log.d(TAG,"default launcher set fail for userId " + userId);
+                    }
+                });
+            }
+        }
+
         final ContentResolver resolver = mContext.getContentResolver();
         if (mReleaseOnSystemReady != null) {
             for (int i = mReleaseOnSystemReady.size() - 1; i >= 0; --i) {
@@ -4372,6 +4384,8 @@ public class PackageManagerService implements PackageSender, TestUtilityService 
 
         // Prune unused static shared libraries which have been cached a period of time
         schedulePruneUnusedStaticSharedLibraries(false /* delay */);
+
+        new AppStateController(this,mContext,mHandler);
 
         DexUseManagerLocal dexUseManager = DexOptHelper.getDexUseManagerLocal();
         if (dexUseManager != null) {
