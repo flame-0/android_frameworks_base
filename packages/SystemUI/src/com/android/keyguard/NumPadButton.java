@@ -17,6 +17,7 @@ package com.android.keyguard;
 
 import static com.android.systemui.bouncer.shared.constants.KeyguardBouncerConstants.ColorId.NUM_PAD_BUTTON;
 import static com.android.systemui.bouncer.shared.constants.KeyguardBouncerConstants.ColorId.NUM_PAD_KEY;
+import static com.android.systemui.bouncer.shared.constants.KeyguardBouncerConstants.ColorId.NUM_PAD_ICON;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
@@ -101,7 +102,7 @@ public class NumPadButton extends AlphaOptimizedImageButton implements NumPadAni
         if (mAnimator != null) mAnimator.reloadColors(getContext());
 
         int textColorResId = mIsTransparentMode ? NUM_PAD_KEY : NUM_PAD_BUTTON;
-        int imageColor = Utils.getColorAttrDefaultColor(getContext(), textColorResId);
+        int imageColor = Utils.getColorAttrDefaultColor(getContext(), NUM_PAD_ICON);
         ((VectorDrawable) getDrawable()).setTintList(ColorStateList.valueOf(imageColor));
     }
 
