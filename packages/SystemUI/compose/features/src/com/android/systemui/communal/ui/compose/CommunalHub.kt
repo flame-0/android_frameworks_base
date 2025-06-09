@@ -988,7 +988,7 @@ private fun EmptyStateCta(contentPadding: PaddingValues, viewModel: BaseCommunal
                 text = titleForEmptyStateCTA,
                 style = MaterialTheme.typography.displaySmall,
                 textAlign = TextAlign.Center,
-                color = colors.primary,
+                color = colors.onSurface,
                 modifier =
                     Modifier.focusable().semantics(mergeDescendants = true) {
                         contentDescription = titleForEmptyStateCTA
@@ -1059,7 +1059,7 @@ private fun Toolbar(
     ) {
         val addWidgetText = stringResource(R.string.hub_mode_add_widget_button_text)
         ToolbarButton(
-            isPrimary = !removeEnabled,
+            isPrimary = true,
             modifier = Modifier.align(Alignment.CenterStart),
             onClick = onOpenWidgetPicker,
         ) {
@@ -1102,7 +1102,7 @@ private fun Toolbar(
         }
 
         ToolbarButton(
-            isPrimary = !removeEnabled,
+            isPrimary = true,
             modifier = Modifier.align(Alignment.CenterEnd),
             onClick = onEditDone,
         ) {
@@ -1254,7 +1254,7 @@ private fun CtaTileInViewModeContent(
         colors =
             CardDefaults.cardColors(
                 containerColor = colors.primary,
-                contentColor = colors.onPrimary,
+                contentColor = colors.surface,
             ),
         shape = RoundedCornerShape(68.adjustedDp, 34.adjustedDp, 68.adjustedDp, 34.adjustedDp),
     ) {
@@ -1294,7 +1294,7 @@ private fun CtaTileInViewModeContent(
                     OutlinedButton(
                         modifier = Modifier.fillMaxHeight().weight(1F),
                         colors = ButtonDefaults.buttonColors(contentColor = colors.onPrimary),
-                        border = BorderStroke(width = 1.0.dp, color = colors.primaryContainer),
+                        border = BorderStroke(width = 1.0.dp, color = colors.primary),
                         onClick = viewModel::onDismissCtaTile,
                         contentPadding = PaddingValues(0.dp, 0.dp, 0.dp, 0.dp),
                     ) {
@@ -1307,8 +1307,8 @@ private fun CtaTileInViewModeContent(
                         modifier = Modifier.fillMaxHeight().weight(1F),
                         colors =
                             ButtonDefaults.buttonColors(
-                                containerColor = colors.primaryContainer,
-                                contentColor = colors.onPrimaryContainer,
+                                containerColor = colors.surface,
+                                contentColor = colors.primary,
                             ),
                         onClick = viewModel::onOpenWidgetEditor,
                         contentPadding = PaddingValues(0.dp, 0.dp, 0.dp, 0.dp),

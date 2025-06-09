@@ -79,7 +79,7 @@ constructor(
                     }
                     with(lockSection) {
                         LockIcon(
-                            overrideColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            overrideColor = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.element(Communal.Elements.LockIcon),
                         )
                     }
