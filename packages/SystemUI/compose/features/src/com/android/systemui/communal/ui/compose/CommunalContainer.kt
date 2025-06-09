@@ -239,9 +239,9 @@ fun SceneScope.CommunalScene(
                 )
     ) {
         when (backgroundType) {
-            CommunalBackgroundType.STATIC -> DefaultBackground(colors = colors)
-            CommunalBackgroundType.STATIC_GRADIENT -> StaticLinearGradient()
-            CommunalBackgroundType.ANIMATED -> AnimatedLinearGradient()
+            CommunalBackgroundType.STATIC -> BackgroundTopScrim()
+            CommunalBackgroundType.STATIC_GRADIENT -> BackgroundTopScrim()
+            CommunalBackgroundType.ANIMATED -> BackgroundTopScrim()
             CommunalBackgroundType.NONE -> BackgroundTopScrim()
         }
 
@@ -297,8 +297,8 @@ private fun BoxScope.AnimatedLinearGradient() {
 @Composable
 private fun BoxScope.BackgroundTopScrim() {
     val darkTheme = isSystemInDarkTheme()
-    val scrimOnTopColor = if (darkTheme) Color.Black else Color.White
-    Box(Modifier.matchParentSize().alpha(0.34f).background(scrimOnTopColor))
+    val scrimOnTopColor = MaterialTheme.colorScheme.surface
+    Box(Modifier.matchParentSize().background(scrimOnTopColor))
 }
 
 /** The duration to use for the gradient background animation. */
