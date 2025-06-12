@@ -195,7 +195,7 @@ constructor(
             PlatformTheme {
                 Box(
                     modifier =
-                        Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceDim)
+                        Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)
                 ) {
                     CommunalHub(
                         viewModel = communalViewModel,

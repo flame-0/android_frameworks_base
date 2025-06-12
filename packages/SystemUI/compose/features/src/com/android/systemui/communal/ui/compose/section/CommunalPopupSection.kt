@@ -135,7 +135,7 @@ constructor(
                                         )
                                 )
                         )
-                        .background(colors.secondary, RoundedCornerShape(50.dp)),
+                        .background(colors.primary, RoundedCornerShape(50.dp)),
                 onClick = onClick,
             ) {
                 Row(
@@ -160,14 +160,14 @@ constructor(
                     Icon(
                         imageVector = Icons.Outlined.Widgets,
                         contentDescription = null,
-                        tint = colors.onSecondary,
+                        tint = colors.surface,
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(modifier = Modifier.size(8.dp))
                     Text(
                         text = stringResource(R.string.button_to_configure_widgets_text),
                         style = MaterialTheme.typography.titleSmall,
-                        color = colors.onSecondary
+                        color = colors.surface
                     )
                 }
             }
