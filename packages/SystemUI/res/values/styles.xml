@@ -989,7 +989,7 @@
     </style>
 
     <style name="FloatingOverlay" parent="@android:style/Theme.DeviceDefault.DayNight">
-        <item name="overlayButtonTextColor">?android:attr/textColorPrimary</item>
+        <item name="overlayButtonTextColor">@*android:color/e_background</item>
     </style>
 
     <style name="EditTextActivityButton" parent="@android:style/Widget.DeviceDefault.Button.Colored">
