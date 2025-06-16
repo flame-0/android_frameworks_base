@@ -23,6 +23,7 @@ import static com.android.systemui.shared.statusbar.phone.BarTransitions.MODE_LI
 import static com.android.systemui.shared.statusbar.phone.BarTransitions.MODE_TRANSPARENT;
 
 import android.content.Context;
+import android.content.res.Configuration;
 import android.graphics.Rect;
 import android.util.Log;
 import android.view.Display;
@@ -136,8 +137,11 @@ public class LightBarControllerImpl implements
     private final NavigationModeController.ModeChangedListener mNavigationModeListener =
             (mode) -> mNavigationMode = mode;
 
+    private Context mContext;
+
     @AssistedInject
     public LightBarControllerImpl(
+            Context ctx,
             @Assisted int displayId,
             @Assisted CoroutineScope coroutineScope,
             @Assisted DarkIconDispatcher darkIconDispatcher,
@@ -147,6 +151,7 @@ public class LightBarControllerImpl implements
             DumpManager dumpManager,
             @Main CoroutineContext mainContext,
             BiometricUnlockController biometricUnlockController) {
+        mContext = ctx;
         mDisplayId = displayId;
         mCoroutineScope = coroutineScope;
         mStatusBarIconController = (SysuiDarkIconDispatcher) darkIconDispatcher;
@@ -244,7 +249,7 @@ public class LightBarControllerImpl implements
             final boolean ignoreScrimForce = mDirectReplying && mNavbarColorManagedByIme;
             final boolean darkForScrim = mForceDarkForScrim && !ignoreScrimForce;
             final boolean lightForScrim = mForceLightForScrim && !ignoreScrimForce;
-            final boolean darkForQs = (mQsCustomizing || mQsExpanded) && !mBouncerVisible;
+            final boolean darkForQs = isNightMode() && (!mQsCustomizing && !mQsExpanded) && mBouncerVisible;
             final boolean darkForTop = darkForQs || mGlobalActionsVisible;
             mNavigationLight =
                     ((mHasLightNavigationBar && !darkForScrim) || lightForScrim) && !darkForTop;
@@ -276,6 +281,11 @@ public class LightBarControllerImpl implements
         mNavbarColorManagedByIme = navbarColorManagedByIme;
     }
 
+    private boolean isNightMode() {
+        return (mContext.getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+    }
+    
     @Override
     public void onNavigationBarModeChanged(int newBarMode) {
         mHasLightNavigationBar = isLight(mAppearance, newBarMode, APPEARANCE_LIGHT_NAVIGATION_BARS);
