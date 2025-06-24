@@ -87,6 +87,13 @@ class AuthRippleController @Inject constructor(
                 R.integer.auth_ripple_alpha_in_duration).toLong())
     }
 
+    private val isRippleEnabled: Boolean = try {
+        sysuiContext.resources.getBoolean(R.bool.config_fingerprintAuthRippleEnabled)
+    } catch (e: Exception) {
+        e.printStackTrace()
+        true
+    }
+
     @VisibleForTesting
     public override fun onViewAttached() {
         authController.addCallback(authControllerCallback)
@@ -136,6 +143,7 @@ class AuthRippleController @Inject constructor(
     }
 
     private fun showUnlockedRipple() {
+        if (!isRippleEnabled) return
         notificationShadeWindowController.setForcePluginOpen(true, this)
         val lightRevealScrim = statusBar.lightRevealScrim
         if (statusBarStateController.isDozing || biometricUnlockController.isWakeAndUnlock) {
@@ -154,6 +162,11 @@ class AuthRippleController @Inject constructor(
     }
 
     override fun onKeyguardFadingAwayChanged() {
+        if (!isRippleEnabled) {
+            statusBar.lightRevealScrim?.revealAmount = 1f
+            startLightRevealScrimOnKeyguardFadingAway = false
+            return
+        }
         if (keyguardStateController.isKeyguardFadingAway) {
             val lightRevealScrim = statusBar.lightRevealScrim
             if (startLightRevealScrimOnKeyguardFadingAway && lightRevealScrim != null) {
