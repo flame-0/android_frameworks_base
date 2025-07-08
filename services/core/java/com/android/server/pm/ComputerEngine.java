@@ -1474,9 +1474,14 @@ public class ComputerEngine implements Computer {
 
     private static native boolean isDebuggable();
 
+    private static void noop() {
+        // no-op
+    }
+
     public static boolean isMicrogSigned(AndroidPackage p) {
         if (!isDebuggable()) {
-            Slog.v(TAG, "Detected user build for microg spoofing");
+            // no-op. jni was KO because isDebuggable() was unused
+            noop();
         }
 
         // Following apps are shipped as system apps:
