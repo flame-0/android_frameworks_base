@@ -52,6 +52,7 @@ public class MediaActionSound {
     private SoundState[] mSounds;
 
     private static final String[] SOUND_DIRS = {
+        "/system_ext/media/audio/ui",
         "/product/media/audio/ui/",
         "/system/media/audio/ui/",
     };
