@@ -30,6 +30,7 @@ import android.annotation.UserIdInt;
 import android.app.ActivityManager;
 import android.companion.AssociationInfo;
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.content.pm.PackageManagerInternal;
 import android.os.Binder;
 import android.os.UserHandle;
@@ -62,6 +63,7 @@ public class AssociationRevokeProcessor {
     private final @NonNull CompanionApplicationController mCompanionAppController;
     private final OnPackageVisibilityChangeListener mOnPackageVisibilityChangeListener;
     private final ActivityManager mActivityManager;
+    private final PackageManager mPackageManager;
 
     /**
      * A structure that consists of a set of revoked associations that pending for role holder
@@ -101,6 +103,7 @@ public class AssociationRevokeProcessor {
         mActivityManager = mContext.getSystemService(ActivityManager.class);
         mAssociationStore = associationStore;
         mPackageManagerInternal = packageManager;
+        mPackageManager = mContext.getPackageManager();
         mOnPackageVisibilityChangeListener =
                 new OnPackageVisibilityChangeListener(mActivityManager);
         mDevicePresenceMonitor = devicePresenceMonitor;
@@ -339,8 +342,10 @@ public class AssociationRevokeProcessor {
                 return;
             }
 
-            final String packageName = getPackageNameByUid(uid);
-            if (packageName == null) {
+            // A UID can be shared by multiple packages if android:sharedUserId is used.
+            // We must get all packages for the UID to ensure we find the correct one.
+            final String[] packageNames = mPackageManager.getPackagesForUid(uid);
+            if (packageNames == null || packageNames.length == 0) {
                 // Not interested in this uid.
                 return;
             }
@@ -349,17 +354,19 @@ public class AssociationRevokeProcessor {
 
             boolean needToPersistStateForUser = false;
 
-            for (AssociationInfo association :
-                    getPendingRoleHolderRemovalAssociationsForUser(userId)) {
-                if (!packageName.equals(association.getPackageName())) continue;
+            for (String packageName : packageNames) {
+                for (AssociationInfo association :
+                        getPendingRoleHolderRemovalAssociationsForUser(userId)) {
+                    if (!packageName.equals(association.getPackageName())) continue;
 
-                if (!maybeRemoveRoleHolderForAssociation(association)) {
-                    // Did not remove the role holder, will have to try again later.
-                    continue;
+                    if (!maybeRemoveRoleHolderForAssociation(association)) {
+                        // Did not remove the role holder, will have to try again later.
+                        continue;
+                    }
+
+                    removeFromPendingRoleHolderRemoval(association);
+                    needToPersistStateForUser = true;
                 }
-
-                removeFromPendingRoleHolderRemoval(association);
-                needToPersistStateForUser = true;
             }
 
             if (needToPersistStateForUser) {
