@@ -2625,7 +2625,7 @@ public class InputManagerService extends IInputManager.Stub
 
             Intent intent = new Intent("lineageos.intent.action.PEN_INSERTED_STATE_CHANGED");
             intent.putExtra("state", penInserted);
-            intent.setPackage("org.lineageos.settings.device");
+            intent.setPackage("org.lineageos.settings");
 
 	    if (DEBUG) {
                 Slog.d(TAG, "Dispatching pen state intent: "
