@@ -99,6 +99,10 @@ class DomainVerifier private constructor(
             packageName,
             PackageManager.PackageInfoFlags.of(0)
         )
+
+        val blockReasons = DomainVerificationUtils.getUidBlockedReasons(packageUid)
+        Log.i(TAG, "blockReasons=$blockReasons")
+
         // Fail if no blocked reason is set or for any reason other than APP_BACKGROUND and NONE
         if (DomainVerificationUtils.getUidBlockedReasons(packageUid)
             ?.and(BLOCKED_REASON_APP_BACKGROUND.inv())?.and(BLOCKED_REASON_NONE.inv()) != 0) {
