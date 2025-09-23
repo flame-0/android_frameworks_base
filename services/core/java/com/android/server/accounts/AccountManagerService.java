@@ -1032,7 +1032,7 @@ public class AccountManagerService
                 +", sending broadcast of " + AccountManager.ACTION_VISIBLE_ACCOUNTS_CHANGED);
         Intent intent = new Intent(AccountManager.ACTION_VISIBLE_ACCOUNTS_CHANGED);
         intent.setPackage(packageName);
-        intent.setFlags(Intent.FLAG_RECEIVER_REGISTERED_ONLY);
+        intent.setFlags(Intent.FLAG_RECEIVER_REGISTERED_ONLY | Intent.FLAG_INCLUDE_STOPPED_PACKAGES);
         mContext.sendBroadcastAsUser(intent, new UserHandle(accounts.userId));
     }
 
@@ -1059,7 +1059,7 @@ public class AccountManagerService
     // Returns a list of packages listening to ACTION_ACCOUNT_REMOVED able to see the account.
     private List<String> getAccountRemovedReceivers(Account account, UserAccounts accounts) {
         Intent intent = new Intent(AccountManager.ACTION_ACCOUNT_REMOVED);
-        intent.setFlags(Intent.FLAG_RECEIVER_INCLUDE_BACKGROUND);
+        intent.setFlags(Intent.FLAG_RECEIVER_INCLUDE_BACKGROUND | Intent.FLAG_INCLUDE_STOPPED_PACKAGES);
         List<ResolveInfo> receivers =
             mPackageManager.queryBroadcastReceiversAsUser(intent, 0, accounts.userId);
         List<String> result = new ArrayList<>();
@@ -1087,7 +1087,7 @@ public class AccountManagerService
         }
 
         Intent intent = new Intent(AccountManager.ACTION_ACCOUNT_REMOVED);
-        intent.setFlags(Intent.FLAG_RECEIVER_INCLUDE_BACKGROUND);
+        intent.setFlags(Intent.FLAG_RECEIVER_INCLUDE_BACKGROUND | Intent.FLAG_INCLUDE_STOPPED_PACKAGES);
         intent.setPackage(packageName);
         List<ResolveInfo> receivers =
             mPackageManager.queryBroadcastReceiversAsUser(intent, 0, accounts.userId);
@@ -1119,7 +1119,7 @@ public class AccountManagerService
                 + useCase + " for userId=" + userId + ", sending broadcast of "
                 + AccountManager.ACTION_ACCOUNT_REMOVED);
         Intent intent = new Intent(AccountManager.ACTION_ACCOUNT_REMOVED);
-        intent.setFlags(Intent.FLAG_RECEIVER_INCLUDE_BACKGROUND);
+        intent.setFlags(Intent.FLAG_RECEIVER_INCLUDE_BACKGROUND | Intent.FLAG_INCLUDE_STOPPED_PACKAGES);
         intent.setPackage(packageName);
         intent.putExtra(AccountManager.KEY_ACCOUNT_NAME, account.name);
         intent.putExtra(AccountManager.KEY_ACCOUNT_TYPE, account.type);
