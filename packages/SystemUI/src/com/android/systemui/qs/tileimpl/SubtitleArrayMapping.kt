@@ -51,6 +51,7 @@ object SubtitleArrayMapping {
         subtitleIdsMap["color_correction"] = R.array.tile_states_color_correction
         subtitleIdsMap["dream"] = R.array.tile_states_dream
         subtitleIdsMap["font_scaling"] = R.array.tile_states_font_scaling
+        subtitleIdsMap["device_info"] = R.array.tile_device_info
     }
 
     /** Get the subtitle resource id of the given tile */
