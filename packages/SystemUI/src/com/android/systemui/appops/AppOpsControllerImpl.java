@@ -319,7 +319,7 @@ public class AppOpsControllerImpl extends BroadcastReceiver implements AppOpsCon
             if (item == null && active) {
                 item = new AppOpItem(code, uid, packageName, mClock.elapsedRealtime());
                 if (isOpMicrophone(code)) {
-                    item.setDisabled(isAllRecordingPausedLocked(uid));
+                    item.setDisabled(isAnyRecordingPausedLocked(uid));
                 } else if (isOpCamera(code)) {
                     item.setDisabled(mCameraDisabled);
                 }
@@ -521,21 +521,18 @@ public class AppOpsControllerImpl extends BroadcastReceiver implements AppOpsCon
 
     }
 
-    // TODO(b/365843152) remove AudioRecordingConfiguration listening
-    private boolean isAllRecordingPausedLocked(int uid) {
+    private boolean isAnyRecordingPausedLocked(int uid) {
         if (mMicMuted) {
             return true;
         }
         List<AudioRecordingConfiguration> configs = mRecordingsByUid.get(uid);
         if (configs == null) return false;
-        // If we are aware of AudioRecordConfigs, suppress the indicator if all of them are known
-        // to be silenced.
         int configsNum = configs.size();
         for (int i = 0; i < configsNum; i++) {
             AudioRecordingConfiguration config = configs.get(i);
-            if (!config.isClientSilenced()) return false;
+            if (config.isClientSilenced()) return true;
         }
-        return true;
+        return false;
     }
 
     private void updateSensorDisabledStatus() {
@@ -546,7 +543,7 @@ public class AppOpsControllerImpl extends BroadcastReceiver implements AppOpsCon
 
                 boolean paused = false;
                 if (isOpMicrophone(item.getCode())) {
-                    paused = isAllRecordingPausedLocked(item.getUid());
+                    paused = isAnyRecordingPausedLocked(item.getUid());
                 } else if (isOpCamera(item.getCode())) {
                     paused = mCameraDisabled;
                 }
