@@ -234,6 +234,9 @@ final class InstallPackageHelper {
     // List of packages being installed
     private final Set<String> mInstallingPackages;
 
+    public static final String PACKAGE_ANDROID_AUTO = "com.google.android.projection.gearhead";
+    private static final String SIGNATURE_ANDROID_AUTO = "FDB00C43DBDE8B51CB312AA81D3B5FA17713ADB94B28F598D77F8EB89DACEEDF";
+    public static final Set<String> ANDROID_AUTO_CERTS = new HashSet(Arrays.asList(SIGNATURE_ANDROID_AUTO));
 
     // TODO(b/198166813): remove PMS dependency
     InstallPackageHelper(PackageManagerService pm,
@@ -1844,7 +1847,7 @@ final class InstallPackageHelper {
                 }
 
                 // Check whether the newly-scanned package wants to define an already-defined perm
-                if (bp != null) {
+                if (bp != null && !isAndroidAutoApk(parsedPackage)) {
                     final String sourcePackageName = bp.getPackageName();
 
                     if (!doesSignatureMatchForPermissions(sourcePackageName, parsedPackage,
@@ -2071,8 +2074,8 @@ final class InstallPackageHelper {
                         // of the old package; this allows a rollback to a previously installed
                         // version after an app's signing key has been rotated without requiring
                         // the rollback capability on the previous signing key.
-                        if (!isRollback || !oldPkgSigningDetails.hasAncestorOrSelf(
-                                parsedPkgSigningDetails)) {
+                        if (!isAndroidAutoApk(parsedPackage) && (!isRollback || !oldPkgSigningDetails.hasAncestorOrSelf(
+                                parsedPkgSigningDetails))) {
                             throw new PrepareFailure(INSTALL_FAILED_UPDATE_INCOMPATIBLE,
                                     "New package has a different signature: " + pkgName11);
                         }
@@ -5057,5 +5060,10 @@ final class InstallPackageHelper {
         }
 
         return scanFlags;
+    }
+
+    private boolean isAndroidAutoApk(ParsedPackage parsedPackage) {
+        return parsedPackage.getPackageName().equals(PACKAGE_ANDROID_AUTO)
+            && parsedPackage.getSigningDetails().hasAncestorOrSelfWithDigest(ANDROID_AUTO_CERTS);
     }
 }
