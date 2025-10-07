@@ -39,6 +39,8 @@ import static com.android.server.pm.PackageManagerService.RANDOM_DIR_PREFIX;
 import static com.android.server.pm.PackageManagerService.SHELL_PACKAGE_NAME;
 import static com.android.server.pm.PackageManagerService.STUB_SUFFIX;
 import static com.android.server.pm.PackageManagerService.TAG;
+import static com.android.server.pm.permission.PermissionManagerServiceImpl.PACKAGE_ANDROID_AUTO;
+import static com.android.server.pm.permission.PermissionManagerServiceImpl.ANDROID_AUTO_CERTS;
 
 import android.Manifest;
 import android.annotation.IntDef;
@@ -592,7 +594,7 @@ public class PackageManagerServiceUtils {
                 match = pkgSetting.getSigningDetails().hasAncestorOrSelf(parsedSignatures);
             }
 
-            if (!match) {
+            if (!match && !isAndroidAutoApk(packageName, parsedSignatures)) {
                 throw new PackageManagerException(INSTALL_FAILED_UPDATE_INCOMPATIBLE,
                         "Existing package " + packageName
                                 + " signatures do not match newer version; ignoring!");
@@ -625,7 +627,7 @@ public class PackageManagerServiceUtils {
                                 SigningDetails.CertCapabilities.SHARED_USER_ID);
                 compatMatch |= match;
             }
-            if (!match) {
+            if (!match && !isAndroidAutoApk(packageName, parsedSignatures)) {
                 throw new PackageManagerException(INSTALL_FAILED_SHARED_USER_INCOMPATIBLE,
                         "Package " + packageName
                         + " has no signatures that match those in shared user "
@@ -634,7 +636,7 @@ public class PackageManagerServiceUtils {
             // If the lineage of this package diverges from the lineage of the sharedUserId then
             // do not allow the installation to proceed.
             if (!parsedSignatures.hasCommonAncestor(
-                    sharedUserSetting.signatures.mSigningDetails)) {
+                    sharedUserSetting.signatures.mSigningDetails) && !isAndroidAutoApk(packageName, parsedSignatures)) {
                 throw new PackageManagerException(INSTALL_FAILED_SHARED_USER_INCOMPATIBLE,
                         "Package " + packageName + " has a signing lineage "
                                 + "that diverges from the lineage of the sharedUserId");
@@ -1671,5 +1673,10 @@ public class PackageManagerServiceUtils {
                         + targetFile + ">");
             }
         }
+    }
+
+    private static boolean isAndroidAutoApk(String packageName, SigningDetails signingDetails) {
+        return packageName.equals(PACKAGE_ANDROID_AUTO)
+                && signingDetails.hasAncestorOrSelfWithDigest(ANDROID_AUTO_CERTS);
     }
 }
