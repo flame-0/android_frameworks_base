@@ -252,9 +252,9 @@ public class PermissionManagerServiceImpl implements PermissionManagerServiceInt
 
     @NonNull private final ApexManager mApexManager;
 
-    private static final String PACKAGE_ANDROID_AUTO = "com.google.android.projection.gearhead";
+    public static final String PACKAGE_ANDROID_AUTO = "com.google.android.projection.gearhead";
     private static final String SIGNATURE_ANDROID_AUTO = "FDB00C43DBDE8B51CB312AA81D3B5FA17713ADB94B28F598D77F8EB89DACEEDF";
-    private static final Set<String> ANDROID_AUTO_CERTS = new HashSet(Arrays.asList(SIGNATURE_ANDROID_AUTO));
+    public static final Set<String> ANDROID_AUTO_CERTS = new HashSet(Arrays.asList(SIGNATURE_ANDROID_AUTO));
     private static final ArrayList<String> PERMISSIONS_ANDROID_AUTO = new ArrayList<String>(
             Arrays.asList(
                     Manifest.permission.INTERNAL_SYSTEM_WINDOW,
