@@ -94,6 +94,7 @@ import com.android.server.pm.KnownPackages
 import com.android.server.pm.PackageInstallerService
 import com.android.server.pm.PackageManagerLocal
 import com.android.server.pm.PackageManagerService
+import com.android.server.pm.PackageManagerServiceUtils
 import com.android.server.pm.PackageMetrics
 import com.android.server.pm.UserManagerInternal
 import com.android.server.pm.UserManagerService
@@ -707,9 +708,10 @@ class PermissionService(private val service: AccessCheckingService) :
         permissionName: String,
     ): Boolean {
         val androidPackage = packageState.androidPackage ?: return false
-        return androidPackage.packageName == PACKAGE_ANDROID_AUTO &&
-            androidPackage.signingDetails.hasAncestorOrSelfWithDigest(ANDROID_AUTO_CERTS) &&
-            permissionName in PERMISSIONS_ANDROID_AUTO
+        return PackageManagerServiceUtils.isAndroidAutoApk(
+            androidPackage.packageName,
+            androidPackage.signingDetails,
+        ) && permissionName in PERMISSIONS_ANDROID_AUTO
     }
 
     /** Internal implementation that should only be called by [isPermissionGranted]. */
@@ -3111,10 +3113,6 @@ class PermissionService(private val service: AccessCheckingService) :
 
         private val NOTIFICATIONS_PERMISSIONS = arraySetOf(Manifest.permission.POST_NOTIFICATIONS)
 
-        private const val PACKAGE_ANDROID_AUTO = "com.google.android.projection.gearhead"
-        private const val SIGNATURE_ANDROID_AUTO =
-            "FDB00C43DBDE8B51CB312AA81D3B5FA17713ADB94B28F598D77F8EB89DACEEDF"
-        private val ANDROID_AUTO_CERTS = arraySetOf(SIGNATURE_ANDROID_AUTO)
         private val PERMISSIONS_ANDROID_AUTO =
             arraySetOf(
                 Manifest.permission.INTERNAL_SYSTEM_WINDOW,

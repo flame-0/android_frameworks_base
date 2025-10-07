@@ -1972,7 +1972,7 @@ final class InstallPackageHelper {
                 }
 
                 // Check whether the newly-scanned package wants to define an already-defined perm
-                if (bp != null) {
+                if (bp != null && !isAndroidAutoApk(parsedPackage)) {
                     final String sourcePackageName = bp.getPackageName();
 
                     if (!doesSignatureMatchForPermissions(sourcePackageName, parsedPackage,
@@ -2199,8 +2199,9 @@ final class InstallPackageHelper {
                         // of the old package; this allows a rollback to a previously installed
                         // version after an app's signing key has been rotated without requiring
                         // the rollback capability on the previous signing key.
-                        if (!isRollback || !oldPkgSigningDetails.hasAncestorOrSelf(
-                                parsedPkgSigningDetails)) {
+                        if (!isAndroidAutoApk(parsedPackage) && (!isRollback
+                                || !oldPkgSigningDetails.hasAncestorOrSelf(
+                                parsedPkgSigningDetails))) {
                             throw new PrepareFailure(INSTALL_FAILED_UPDATE_INCOMPATIBLE,
                                     "New package has a different signature: " + pkgName11);
                         }
@@ -5284,5 +5285,10 @@ final class InstallPackageHelper {
         }
 
         return scanFlags;
+    }
+
+    private static boolean isAndroidAutoApk(ParsedPackage parsedPackage) {
+        return PackageManagerServiceUtils.isAndroidAutoApk(
+                parsedPackage.getPackageName(), parsedPackage.getSigningDetails());
     }
 }
