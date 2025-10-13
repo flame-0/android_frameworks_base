@@ -1943,7 +1943,7 @@ class PermissionService(private val service: AccessCheckingService) :
         }
     }
 
-    override fun resetRuntimePermissions(androidPackage: AndroidPackage, userId: Int) {
+    override fun resetRuntimePermissions(androidPackage: AndroidPackage, userId: Int, restorePregrants: Boolean) {
         service.mutateState {
             with(policy) { resetRuntimePermissions(androidPackage.packageName, userId) }
             with(devicePolicy) { resetRuntimePermissions(androidPackage.packageName, userId) }
