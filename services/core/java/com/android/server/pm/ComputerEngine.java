@@ -5252,8 +5252,19 @@ public class ComputerEngine implements Computer {
                 initiatingPackageName = null;
             }
         } else {
-            // Always set initiating package as the installer package
-            initiatingPackageName = installerPackageName;
+            if (Objects.equals(installSource.mInitiatingPackageName,
+                    installSource.mInstallerPackageName)) {
+                // The installer and initiator will often be the same, and when they are
+                // we can skip doing the same check again.
+                initiatingPackageName = installerPackageName;
+            } else {
+                initiatingPackageName = installSource.mInitiatingPackageName;
+                final PackageStateInternal ps = mSettings.getPackage(initiatingPackageName);
+                if (ps == null
+                        || shouldFilterApplicationIncludingUninstalled(ps, callingUid, userId)) {
+                    initiatingPackageName = null;
+                }
+            }
         }
 
         originatingPackageName = installSource.mOriginatingPackageName;
