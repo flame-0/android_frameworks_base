@@ -100,7 +100,7 @@ public final class InstallSourceInfo implements Parcelable {
      */
     @Nullable
     public String getInitiatingPackageName() {
-        return mInitiatingPackageName;
+        return mInstallingPackageName;
     }
 
     /**
