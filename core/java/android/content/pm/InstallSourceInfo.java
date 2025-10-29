@@ -100,7 +100,12 @@ public final class InstallSourceInfo implements Parcelable {
      */
     @Nullable
     public String getInitiatingPackageName() {
-        return mInitiatingPackageName;
+        /* Always return initiating package as the installer package.
+           Some 3rd party apps are checking which package has initiated the installation
+           of the app.
+           From now on, we just consider that the initiating package returned
+           to the user is always the installer package. */
+        return mInstallingPackageName;
     }
 
     /**
