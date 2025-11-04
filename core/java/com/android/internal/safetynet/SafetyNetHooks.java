@@ -27,9 +27,9 @@ public final class SafetyNetHooks {
 
     private static final String TAG = "SafetyNetHooks";
     private static final String GMS_PACKAGE_NAME = "com.google.android.gms";
-    private static final String SPOOFED_MODEL = "Pixel 2";
-    private static final String SPOOFED_DEVICE_PRODUCT = "walleye";
-    private static final String SPOOFED_FINGERPRINT = "google/walleye/walleye:8.1.0/OPM1.171019.011/4448085:user/release-keys";
+    private static final String SPOOFED_MODEL = "FP3";
+    private static final String SPOOFED_DEVICE_PRODUCT = "FP3";
+    private static final String SPOOFED_FINGERPRINT = "Fairphone/FP3/FP3:13/6.A.035.5/gms-921df471:user/release-keys";
 
     private static volatile boolean sIsGms = false;
 
