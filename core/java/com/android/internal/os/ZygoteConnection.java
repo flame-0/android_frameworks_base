@@ -267,6 +267,9 @@ class ZygoteConnection {
                             // in child
                             zygoteServer.setForkChild();
 
+                            Log.i("jklee", "child process");
+                            Log.i("jklee", "child process name:" + parsedArgs.mNiceName);
+
                             zygoteServer.closeServerSocket();
                             IoUtils.closeQuietly(serverPipeFd);
                             serverPipeFd = null;
@@ -276,6 +279,8 @@ class ZygoteConnection {
                         } else {
                             // In the parent. A pid < 0 indicates a failure and will be handled in
                             // handleParentProc.
+                            Log.i("jklee", "parent process");
+                            Log.i("jklee", "parent process name:" + parsedArgs.mNiceName);
                             IoUtils.closeQuietly(childPipeFd);
                             childPipeFd = null;
                             handleParentProc(pid, serverPipeFd);
@@ -525,6 +530,8 @@ class ZygoteConnection {
         closeSocket();
 
         Zygote.setAppProcessName(parsedArgs, TAG);
+
+        Log.i("jklee", "nice_name:" + parsedArgs.mNiceName + " package_name:" + parsedArgs.mPackageName);
 
         // End of the postFork event.
         Trace.traceEnd(Trace.TRACE_TAG_ACTIVITY_MANAGER);

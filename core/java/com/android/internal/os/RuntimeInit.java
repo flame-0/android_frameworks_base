@@ -52,7 +52,7 @@ import java.util.logging.LogManager;
  */
 public class RuntimeInit {
     final static String TAG = "AndroidRuntime";
-    final static boolean DEBUG = false;
+    final static boolean DEBUG = true;
 
     /** true if commonInit() has been called */
     @UnsupportedAppUsage

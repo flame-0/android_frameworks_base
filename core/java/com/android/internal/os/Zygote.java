@@ -351,6 +351,8 @@ public final class Zygote {
             boolean bindMountAppDataDirs, boolean bindMountAppStorageDirs) {
         ZygoteHooks.preFork();
 
+        
+        Log.i("jklee", "nativeForkAndSpecialize:" + niceName);
         int pid = nativeForkAndSpecialize(
                 uid, gid, gids, runtimeFlags, rlimits, mountExternal, seInfo, niceName, fdsToClose,
                 fdsToIgnore, startChildZygote, instructionSet, appDataDir, isTopApp,
@@ -358,6 +360,7 @@ public final class Zygote {
                 bindMountAppStorageDirs);
         if (pid == 0) {
             // Note that this event ends at the end of handleChildProc,
+            Log.i("jklee", "pid = 0, niceName=" + niceName);
             Trace.traceBegin(Trace.TRACE_TAG_ACTIVITY_MANAGER, "PostFork");
 
             // If no GIDs were specified, don't make any permissions changes based on groups.
@@ -653,6 +656,7 @@ public final class Zygote {
             throw new IllegalStateException("Unable to create USAP pipe.", errnoEx);
         }
 
+        Log.i("jklee", "nativeForkApp");
         int pid = nativeForkApp(readFD.getInt$(), writeFD.getInt$(),
                                 sessionSocketRawFDs, /*argsKnown=*/ false, isPriorityFork);
         if (pid == 0) {
