@@ -26,6 +26,7 @@
 #include <linux/fs.h>
 #include <sys/types.h>
 #include <dirent.h>
+#include <dlfcn.h>
 
 #include <algorithm>
 #include <array>
@@ -33,6 +34,7 @@
 #include <functional>
 #include <iterator>
 #include <list>
+#include <mutex>
 #include <optional>
 #include <sstream>
 #include <string>
@@ -116,6 +118,60 @@ using Action = android_mallopt_gwp_asan_options_t::Action;
 typedef const std::function<void(std::string)>& fail_fn_t;
 
 static pid_t gSystemServerPid = 0;
+
+using InjectInitFn = void (*)(JavaVM*, const std::string&, bool, bool);
+static std::mutex gInjectMutex;
+static void* gInjectHandle = nullptr;
+static InjectInitFn gInjectInitFn = nullptr;
+static bool gTriedLoadInject = false;
+
+static InjectInitFn LoadInjectIfNeededLocked() {
+    if (gTriedLoadInject) {
+        return gInjectInitFn;
+    }
+
+    gTriedLoadInject = true;
+    gInjectHandle = dlopen("libinject.so", RTLD_NOW | RTLD_LOCAL);
+    if (gInjectHandle == nullptr) {
+        const char* error = dlerror();
+        ALOGW("Failed to dlopen libinject.so: %s", error == nullptr ? "unknown" : error);
+        return nullptr;
+    }
+
+    gInjectInitFn = reinterpret_cast<InjectInitFn>(dlsym(gInjectHandle, "init"));
+    if (gInjectInitFn == nullptr) {
+        const char* error = dlerror();
+        ALOGW("Failed to locate init() in libinject.so: %s", error == nullptr ? "unknown" : error);
+    }
+
+    return gInjectInitFn;
+}
+
+static void MaybeInitInject(JNIEnv* env, const char* gms_dir,
+                            bool is_gms_unstable, bool is_vending) {
+    if (gms_dir == nullptr) {
+        return;
+    }
+
+    InjectInitFn init_fn;
+    {
+        std::lock_guard<std::mutex> lock(gInjectMutex);
+        init_fn = LoadInjectIfNeededLocked();
+    }
+
+    if (init_fn == nullptr) {
+        ALOGW("nativeInitInject requested but libinject could not be loaded");
+        return;
+    }
+
+    JavaVM* vm = nullptr;
+    if (env->GetJavaVM(&vm) != JNI_OK || vm == nullptr) {
+        ALOGW("Unable to obtain JavaVM for libinject initialization");
+        return;
+    }
+
+    init_fn(vm, std::string(gms_dir), is_gms_unstable, is_vending);
+}
 
 static constexpr const char* kVoldAppDataIsolation = "persist.sys.vold_app_data_isolation_enabled";
 static const char kZygoteClassName[] = "com/android/internal/os/Zygote";
@@ -2606,6 +2662,24 @@ static void com_android_internal_os_Zygote_nativeInitNativeState(JNIEnv* env, jc
   }
 }
 
+static void com_android_internal_os_Zygote_nativeInitInject(JNIEnv* env, jclass,
+                                                            jstring gms_dir,
+                                                            jboolean is_gms_unstable,
+                                                            jboolean is_vending) {
+  if (gms_dir == nullptr) {
+    ALOGW("nativeInitInject called with null gmsDir");
+    return;
+  }
+
+  ScopedUtfChars scoped_dir(env, gms_dir);
+  if (scoped_dir.c_str() == nullptr) {
+    return;
+  }
+
+  MaybeInitInject(env, scoped_dir.c_str(), is_gms_unstable == JNI_TRUE,
+                  is_vending == JNI_TRUE);
+}
+
 /**
  * @param env  Managed runtime environment
  * @return  A managed array of raw file descriptors for the read ends of the USAP reporting
@@ -2844,6 +2918,8 @@ static const JNINativeMethod gMethods[] = {
          (void*)com_android_internal_os_Zygote_nativeSpecializeAppProcess},
         {"nativeInitNativeState", "(Z)V",
          (void*)com_android_internal_os_Zygote_nativeInitNativeState},
+        {"nativeInitInject", "(Ljava/lang/String;ZZ)V",
+         (void*)com_android_internal_os_Zygote_nativeInitInject},
         {"nativeGetUsapPipeFDs", "()[I",
          (void*)com_android_internal_os_Zygote_nativeGetUsapPipeFDs},
         // @CriticalNative

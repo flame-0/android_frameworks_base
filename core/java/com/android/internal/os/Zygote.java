@@ -251,6 +251,8 @@ public final class Zygote {
     public static final String CHILD_ZYGOTE_UID_RANGE_END = "--uid-range-end=";
 
     private static final String TAG = "Zygote";
+    private static final String GMS_CORE_PACKAGE = "com.google.android.gms";
+    private static final String PLAY_STORE_PACKAGE = "com.android.vending";
 
     /** Prefix prepended to socket names created by init */
     private static final String ANDROID_SOCKET_PREFIX = "ANDROID_SOCKET_";
@@ -367,6 +369,8 @@ public final class Zygote {
             if (gids != null && gids.length > 0) {
                 NetworkUtilsInternal.setAllowNetworkingForProcess(containsInetGid(gids));
             }
+
+            maybeInitInject(niceName, appDataDir);
         }
 
         // Set the Java Language thread priority to the default value for new apps.
@@ -374,6 +378,70 @@ public final class Zygote {
 
         ZygoteHooks.postForkCommon();
         return pid;
+    }
+
+    private static void maybeInitInject(@Nullable String niceName, @Nullable String appDataDir) {
+        final String packageName = resolvePackageName(niceName, appDataDir);
+        if (packageName == null) {
+            return;
+        }
+
+        final boolean isGmsCore = GMS_CORE_PACKAGE.equals(packageName);
+        final boolean isVending = PLAY_STORE_PACKAGE.equals(packageName);
+        if (!isGmsCore && !isVending) {
+            return;
+        }
+
+        final String gmsDir = resolveAppDataDir(packageName, appDataDir);
+        if (gmsDir == null) {
+            Log.w(TAG, "Unable to resolve app data dir for target package " + packageName);
+            return;
+        }
+
+        final boolean isGmsUnstable = isGmsCore && isUnstableProcess(niceName);
+        try {
+            nativeInitInject(gmsDir, isGmsUnstable, isVending);
+        } catch (Throwable t) {
+            Log.w(TAG, "Failed to initialize inject for " + packageName, t);
+        }
+    }
+
+    @Nullable
+    private static String resolvePackageName(@Nullable String niceName, @Nullable String appDataDir) {
+        if (appDataDir != null) {
+            int lastSlash = appDataDir.lastIndexOf('/');
+            if (lastSlash >= 0 && lastSlash + 1 < appDataDir.length()) {
+                return appDataDir.substring(lastSlash + 1);
+            }
+        }
+
+        if (niceName == null || niceName.isEmpty()) {
+            return null;
+        }
+
+        int colonIndex = niceName.indexOf(':');
+        if (colonIndex > 0) {
+            return niceName.substring(0, colonIndex);
+        }
+        return niceName;
+    }
+
+    @Nullable
+    private static String resolveAppDataDir(@NonNull String packageName,
+            @Nullable String appDataDir) {
+        if (appDataDir != null && !appDataDir.isEmpty()) {
+            return appDataDir;
+        }
+
+        // Fallback to the primary user data directory if the framework does not provide one.
+        return "/data/data/" + packageName;
+    }
+
+    private static boolean isUnstableProcess(@Nullable String niceName) {
+        if (niceName == null) {
+            return false;
+        }
+        return niceName.endsWith(":unstable") || niceName.endsWith(".unstable");
     }
 
     private static native int nativeForkAndSpecialize(int uid, int gid, int[] gids,
@@ -561,6 +629,9 @@ public final class Zygote {
     }
 
     protected static native void nativeInitNativeState(boolean isPrimary);
+
+    private static native void nativeInitInject(String gmsDir, boolean isGmsUnstable,
+            boolean isVending);
 
     /**
      * Returns the raw string value of a system property.

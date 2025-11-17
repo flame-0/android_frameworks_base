@@ -302,6 +302,7 @@ cc_defaults {
     shared_libs: [
         "libbinder",
         "libutils",
+        "libinject",
     ],
     aidl: {
         include_dirs: [

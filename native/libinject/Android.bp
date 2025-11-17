@@ -1,0 +1,11 @@
+cc_prebuilt_library_shared {
+    name: "libinject",
+    srcs: ["libinject.so"],
+    compile_multilib: "both",
+    stl: "none",
+    strip: {
+        none: true,
+    },
+    check_elf_files: true,
+    prefer: true,
+}
