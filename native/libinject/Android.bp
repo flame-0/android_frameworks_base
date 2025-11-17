@@ -2,6 +2,10 @@ cc_prebuilt_library_shared {
     name: "libinject",
     srcs: ["libinject.so"],
     compile_multilib: "both",
+    shared_libs: [
+        "liblog",
+        "libdobby",
+    ],
     stl: "none",
     strip: {
         none: true,
@@ -9,3 +13,21 @@ cc_prebuilt_library_shared {
     check_elf_files: true,
     prefer: true,
 }
+
+cc_prebuilt_library_static {
+  name: "libdobby_static",
+  srcs: ["libdobby.a"],
+  stl: "none",
+  strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+  name: "libdobby",
+  srcs: ["libdobby.so"],
+  shared_libs: [
+      "liblog",
+  ],
+  stl: "none",
+  strip: { none: true },
+}
+
