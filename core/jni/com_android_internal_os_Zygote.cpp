@@ -2666,6 +2666,7 @@ static void com_android_internal_os_Zygote_nativeInitInject(JNIEnv* env, jclass,
                                                             jstring gms_dir,
                                                             jboolean is_gms_unstable,
                                                             jboolean is_vending) {
+  ALOGI("jklee nativeInitInject");
   if (gms_dir == nullptr) {
     ALOGW("nativeInitInject called with null gmsDir");
     return;

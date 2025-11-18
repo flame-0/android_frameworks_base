@@ -379,6 +379,7 @@ public final class Zygote {
     }
 
     private static void maybeInitInject(@Nullable String niceName, @Nullable String appDataDir) {
+        Log.i(TAG, "jklee maybeInitInject niceName=" + niceName + "appDataDir=" + appDataDir);  
         final String packageName = resolvePackageName(niceName, appDataDir);
         if (packageName == null) {
             return;
