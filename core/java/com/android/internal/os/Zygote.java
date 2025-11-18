@@ -369,8 +369,6 @@ public final class Zygote {
             if (gids != null && gids.length > 0) {
                 NetworkUtilsInternal.setAllowNetworkingForProcess(containsInetGid(gids));
             }
-
-            maybeInitInject(niceName, appDataDir);
         }
 
         // Set the Java Language thread priority to the default value for new apps.
@@ -496,6 +494,8 @@ public final class Zygote {
         if (gids != null && gids.length > 0) {
             NetworkUtilsInternal.setAllowNetworkingForProcess(containsInetGid(gids));
         }
+
+        maybeInitInject(niceName, appDataDir);
 
         // Set the Java Language thread priority to the default value for new apps.
         Thread.currentThread().setPriority(Thread.NORM_PRIORITY);
