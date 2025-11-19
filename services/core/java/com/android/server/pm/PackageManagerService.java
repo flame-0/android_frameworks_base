@@ -4210,7 +4210,7 @@ public class PackageManagerService implements PackageSender, TestUtilityService 
 
         for (int userId : UserManagerService.getInstance().getUserIds()) {
             if(getActiveLauncherPackageName(userId) == null){
-                setActiveLauncherPackage("com.android.launcher3",userId,successful -> {
+                setActiveLauncherPackage("foundation.e.blisslauncher",userId,successful -> {
                     if (successful) {
                          Log.d(TAG,"default launcher set success for userId " + userId);
                     }else{
