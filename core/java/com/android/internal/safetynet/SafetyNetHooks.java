@@ -27,9 +27,9 @@ public final class SafetyNetHooks {
 
     private static final String TAG = "SafetyNetHooks";
     private static final String GMS_PACKAGE_NAME = "com.google.android.gms";
-    private static final String SPOOFED_MODEL = "FP4";
-    private static final String SPOOFED_DEVICE_PRODUCT = "FP4";
-    private static final String SPOOFED_FINGERPRINT = "Fairphone/FP4eea/FP4:13/TKQ1.230127.002/TP31:user/release-keys";
+    private static final String SPOOFED_MODEL = "hammerhead";
+    private static final String SPOOFED_DEVICE_PRODUCT = "hammerhead";
+    private static final String SPOOFED_FINGERPRINT = "google/hammerhead/hammerhead:6.0.1/MOB30I/2763776:user/release-keys";
 
     private static volatile boolean sIsGms = false;
 
