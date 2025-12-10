@@ -103,19 +103,23 @@ public final class EntryPoint {
         }
 
         try {
-            Field creatorsField = findField(Parcel.class, "mCreators");
-            creatorsField.setAccessible(true);
-            Map<?, ?> mCreators = (Map<?, ?>) creatorsField.get(null);
-            if (mCreators != null) mCreators.clear();
+            Field creatorsField = findFieldIfExists(Parcel.class, "mCreators");
+            if (creatorsField != null) {
+                creatorsField.setAccessible(true);
+                Map<?, ?> mCreators = (Map<?, ?>) creatorsField.get(null);
+                if (mCreators != null) mCreators.clear();
+            }
         } catch (Exception e) {
             Log.e(TAG, "Couldn't clear Parcel mCreators: " + e);
         }
 
         try {
-            Field creatorsField = findField(Parcel.class, "sPairedCreators");
-            creatorsField.setAccessible(true);
-            Map<?, ?> sPairedCreators = (Map<?, ?>) creatorsField.get(null);
-            if (sPairedCreators != null) sPairedCreators.clear();
+            Field creatorsField = findFieldIfExists(Parcel.class, "sPairedCreators");
+            if (creatorsField != null) {
+                creatorsField.setAccessible(true);
+                Map<?, ?> sPairedCreators = (Map<?, ?>) creatorsField.get(null);
+                if (sPairedCreators != null) sPairedCreators.clear();
+            }
         } catch (Exception e) {
             Log.e(TAG, "Couldn't clear Parcel sPairedCreators: " + e);
         }
@@ -130,6 +134,17 @@ public final class EntryPoint {
             }
         }
         throw new NoSuchFieldException("Field '" + fieldName + "' not found in class hierarchy of " + Objects.requireNonNull(currentClass).getName());
+    }
+
+    private static Field findFieldIfExists(Class<?> currentClass, String fieldName) {
+        while (currentClass != null && !currentClass.equals(Object.class)) {
+            try {
+                return currentClass.getDeclaredField(fieldName);
+            } catch (NoSuchFieldException ignored) {
+                currentClass = currentClass.getSuperclass();
+            }
+        }
+        return null;
     }
 
     private static Field getBuildField(String name) {
