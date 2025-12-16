@@ -23,7 +23,9 @@ import android.app.PendingIntent
 import android.app.StatusBarManager
 import android.content.Context
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.content.res.Configuration
+import android.graphics.Color
 import android.graphics.Insets
 import android.os.Bundle
 import android.os.Trace
@@ -176,6 +178,7 @@ constructor(
     private var cutout: DisplayCutout? = null
     private var lastInsets: WindowInsets? = null
     private var nextAlarmIntent: PendingIntent? = null
+    private var textColorPrimary = Color.TRANSPARENT
 
     private val showBatteryEstimate = MutableStateFlow(false)
 
@@ -333,11 +336,39 @@ constructor(
             }
 
             override fun onThemeChanged() {
-                clock.setTextAppearance(R.style.TextAppearance_QS_Status)
-                date.setTextAppearance(R.style.TextAppearance_QS_Status)
-                mShadeCarrierGroup.updateTextAppearance(R.style.TextAppearance_QS_Status)
+                updateShadeHeaderColors()
+            }
+
+            override fun onUiModeChanged() {
+                updateShadeHeaderColors()
             }
         }
+
+    fun updateShadeHeaderColors() {
+        clock.setTextAppearance(R.style.TextAppearance_QS_Status)
+        date.setTextAppearance(R.style.TextAppearance_QS_Status)
+        mShadeCarrierGroup.updateTextAppearance(R.style.TextAppearance_QS_Status)
+        updateIconManagerColors()
+        updateResources()
+    }
+
+    private fun updateIconManagerColors() {
+        val fgColor =
+            Utils.getColorAttrDefaultColor(context, android.R.attr.textColorPrimary)
+        val bgColor =
+            Utils.getColorAttrDefaultColor(context, android.R.attr.textColorPrimaryInverse)
+
+        iconManager.setTint(fgColor, bgColor)
+
+        if (!NewStatusBarIcons.isEnabled) {
+            batteryIcon.isVisible = true
+            batteryIcon.updateColors(
+                fgColor, // foreground
+                bgColor, // background
+                fgColor  // single tone (default)
+            )
+        }
+    }
 
     private val nextAlarmCallback =
         NextAlarmController.NextAlarmChangeCallback { nextAlarm ->
@@ -347,26 +378,13 @@ constructor(
     override fun onInit() {
         variableDateViewControllerFactory.create(date as VariableDateView).init()
 
-        val fgColor =
-            Utils.getColorAttrDefaultColor(header.context, android.R.attr.textColorPrimary)
-        val bgColor =
-            Utils.getColorAttrDefaultColor(header.context, android.R.attr.textColorPrimaryInverse)
-
         iconManager = tintedIconManagerFactory.create(iconContainer, StatusBarLocation.QS)
-        iconManager.setTint(fgColor, bgColor)
+        updateIconManagerColors()
 
         if (!NewStatusBarIcons.isEnabled) {
             batteryMeterViewController.init()
-
             // battery settings same as in QS icons
             batteryMeterViewController.ignoreTunerUpdates()
-
-            batteryIcon.isVisible = true
-            batteryIcon.updateColors(
-                fgColor /* foreground */,
-                bgColor /* background */,
-                fgColor, /* single tone (current default) */
-            )
         } else {
             // Configure the compose battery view
             val batteryComposeView =
@@ -423,6 +441,7 @@ constructor(
         systemIconsHoverContainer.setOnHoverListener(
             statusOverlayHoverListenerFactory.createListener(systemIconsHoverContainer)
         )
+        updateResources()
     }
 
     override fun onViewDetached() {
@@ -632,6 +651,24 @@ constructor(
         header.setPadding(padding, header.paddingTop, padding, header.paddingBottom)
         updateQQSPaddings()
         qsBatteryModeController.updateResources()
+
+        val fillColor = Utils.getColorAttrDefaultColor(context, android.R.attr.textColorPrimary)
+        val inverseColor = Utils.getColorAttrDefaultColor(context, android.R.attr.textColorPrimaryInverse)
+        iconManager.setTint(fillColor, inverseColor)
+        val textColor = Utils.getColorAttrDefaultColor(context, android.R.attr.textColorPrimary)
+        val colorStateList = Utils.getColorAttr(context, android.R.attr.textColorPrimary)
+        if (textColor != textColorPrimary) {
+            val textColorSecondary = Utils.getColorAttrDefaultColor(context,
+                    android.R.attr.textColorSecondary)
+            textColorPrimary = textColor
+            if (iconManager != null) {
+                iconManager.setTint(textColor, inverseColor)
+            }
+            clock.setTextColor(textColorPrimary)
+            date.setTextColor(textColorPrimary)
+            mShadeCarrierGroup.updateColors(textColorPrimary, colorStateList)
+            batteryIcon.updateColors(textColorPrimary, textColorSecondary, textColorPrimary)
+        }
     }
 
     private fun updateQQSPaddings() {

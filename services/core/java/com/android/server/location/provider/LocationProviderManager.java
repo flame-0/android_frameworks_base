@@ -103,6 +103,7 @@ import com.android.internal.util.Preconditions;
 import com.android.server.FgThread;
 import com.android.server.IoThread;
 import com.android.server.LocalServices;
+import com.android.server.location.FakeLocationResolver;
 import com.android.server.location.LocationPermissions;
 import com.android.server.location.LocationPermissions.PermissionLevel;
 import com.android.server.location.fudger.LocationFudger;
@@ -193,7 +194,7 @@ public class LocationProviderManager extends
                 AbstractLocationProvider.State newState);
     }
 
-    protected interface LocationTransport {
+    public interface LocationTransport {
 
         void deliverOnLocationChanged(LocationResult locationResult,
                 @Nullable IRemoteCallback onCompleteCallback) throws Exception;
@@ -1027,6 +1028,8 @@ public class LocationProviderManager extends
                         deliverLocationResult = locationResult;
                     }
 
+                    deliverLocationResult = FakeLocationResolver.fakeLocations(mContext, deliverLocationResult, getIdentity());
+
                     listener.deliverOnLocationChanged(deliverLocationResult,
                             useWakeLock ? mWakeLockReleaser : null);
                     EVENT_LOG.logProviderDeliveredLocations(mName, locationResult.size(),
@@ -1373,6 +1376,8 @@ public class LocationProviderManager extends
                     } else {
                         deliverLocationResult = locationResult;
                     }
+
+                    deliverLocationResult = FakeLocationResolver.fakeLocations(mContext, deliverLocationResult, getIdentity());
 
                     // we currently don't hold a wakelock for getCurrentLocation deliveries
                     listener.deliverOnLocationChanged(deliverLocationResult, null);
@@ -1817,13 +1822,19 @@ public class LocationProviderManager extends
             return null;
         }
 
-        Location location = getPermittedLocation(
-                getLastLocationUnsafe(
-                        identity.getUserId(),
-                        permissionLevel,
-                        request.isBypass(),
-                        Long.MAX_VALUE),
-                permissionLevel);
+        Location fakeLocation = FakeLocationResolver.buildFakeLocation(mContext, identity, null);
+        Location location = null;
+        if (fakeLocation != null) {
+            location = fakeLocation;
+        } else {
+            location = getPermittedLocation(
+                    getLastLocationUnsafe(
+                            identity.getUserId(),
+                            permissionLevel,
+                            request.isBypass(),
+                            Long.MAX_VALUE),
+                    permissionLevel);
+        }
 
         if (location != null) {
             // lastly - note app ops
@@ -1985,6 +1996,15 @@ public class LocationProviderManager extends
                     .build();
         }
 
+        if (FakeLocationResolver.deliverFakeLocationQuickly(
+                mContext,
+                identity,
+                new GetCurrentLocationTransport(callback),
+                request.getProvider()
+        )) {
+            return CancellationSignal.createTransport();
+        }
+
         GetCurrentLocationListenerRegistration registration =
                 new GetCurrentLocationListenerRegistration(
                         request,
@@ -2040,6 +2060,15 @@ public class LocationProviderManager extends
 
     public void registerLocationRequest(LocationRequest request, CallerIdentity identity,
             @PermissionLevel int permissionLevel, ILocationListener listener) {
+        if (FakeLocationResolver.deliverFakeLocationQuickly(
+                mContext,
+                identity,
+                new LocationListenerTransport(listener),
+                request.getProvider()
+        )) {
+            return;
+        }
+
         LocationListenerRegistration registration = new LocationListenerRegistration(
                 request,
                 identity,
@@ -2059,6 +2088,15 @@ public class LocationProviderManager extends
 
     public void registerLocationRequest(LocationRequest request, CallerIdentity callerIdentity,
             @PermissionLevel int permissionLevel, PendingIntent pendingIntent) {
+        if (FakeLocationResolver.deliverFakeLocationQuickly(
+                mContext,
+                callerIdentity,
+                new LocationPendingIntentTransport(mContext, pendingIntent),
+                request.getProvider()
+        )) {
+            return;
+        }
+
         LocationPendingIntentRegistration registration = new LocationPendingIntentRegistration(
                 request,
                 callerIdentity,

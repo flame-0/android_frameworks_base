@@ -27,6 +27,7 @@ import android.content.pm.PackageManager
 import android.content.pm.PackageManager.NameNotFoundException
 import android.net.Uri
 import android.os.UserHandle
+import android.provider.MediaStore
 import com.android.systemui.dagger.SysUISingleton
 import com.android.systemui.dagger.qualifiers.Application
 import com.android.systemui.dagger.qualifiers.Background
@@ -109,7 +110,7 @@ constructor(
      *   available.
      */
     suspend fun createView(rawUri: Uri): Intent {
-        return createEditOrView(rawUri, Intent(Intent.ACTION_VIEW))
+        return createEditOrView(rawUri, Intent(MediaStore.ACTION_REVIEW))
     }
 
     suspend fun createEditOrView(rawUri: Uri, intent: Intent): Intent {

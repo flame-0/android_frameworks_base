@@ -57,6 +57,10 @@
           <item>4095,0</item>
     </string-array>
 
+    <!-- Array of UDFPS node paths -->
+    <string-array name="config_udfpsSysfsNodePaths">
+    </string-array>
+
     <!-- Doze: does the double tap sensor need a proximity check? -->
     <bool name="doze_double_tap_proximity_check">false</bool>
 

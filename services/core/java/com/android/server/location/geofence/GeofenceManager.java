@@ -42,6 +42,7 @@ import android.util.ArraySet;
 import com.android.internal.annotations.GuardedBy;
 import com.android.server.FgThread;
 import com.android.server.PendingIntentUtils;
+import com.android.server.location.FakeLocationResolver;
 import com.android.server.location.LocationPermissions;
 import com.android.server.location.injector.Injector;
 import com.android.server.location.injector.LocationPermissionsHelper;
@@ -351,6 +352,9 @@ public class GeofenceManager extends
 
         CallerIdentity identity = CallerIdentity.fromBinder(mContext, packageName,
                 attributionTag, AppOpsManager.toReceiverId(pendingIntent));
+        if (FakeLocationResolver.hasFakeLocation(mContext, identity)) {
+            return;
+        }
 
         final long ident = Binder.clearCallingIdentity();
         try {
