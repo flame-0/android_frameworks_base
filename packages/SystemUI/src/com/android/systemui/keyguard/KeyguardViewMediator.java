@@ -235,6 +235,7 @@ public class KeyguardViewMediator implements CoreStartable, Dumpable,
     private static final int NOTIFY_STARTED_GOING_TO_SLEEP = 17;
     private static final int SYSTEM_READY = 18;
     private static final int CANCEL_KEYGUARD_EXIT_ANIM = 19;
+    private static final int USER_SWITCH_COMPLETE = 23;
 
     private final List<LockNowCallback> mLockNowCallbacks = new ArrayList<>();
 
@@ -392,6 +393,8 @@ public class KeyguardViewMediator implements CoreStartable, Dumpable,
 
     private boolean mDeviceInteractive;
     private boolean mGoingToSleep;
+
+    private final Object mDismissToken = new Object();
 
     // last known state of the cellular connection
     private String mPhoneState = TelephonyManager.EXTRA_STATE_IDLE;
@@ -555,6 +558,35 @@ public class KeyguardViewMediator implements CoreStartable, Dumpable,
                     mDreamOverlayShowing = mDreamOverlayStateController.isOverlayActive();
                 }
             };
+
+    @VisibleForTesting
+    protected UserTracker.Callback mUserChangedCallback = new UserTracker.Callback() {
+
+        @Override
+        public void onUserChanged(int newUser, Context userContext) {
+            mHandler.sendMessage(mHandler.obtainMessage(USER_SWITCH_COMPLETE,
+                    newUser, 0));
+        }
+    };
+
+    /**
+     * Handle {@link #USER_SWITCH_COMPLETE}
+     */
+    @VisibleForTesting
+    void handleUserSwitchComplete(int userId) {
+        Log.d(TAG, String.format("onUserSwitchComplete %d", userId));
+        if (userId != KeyguardUpdateMonitor.getCurrentUser()) {
+            Log.i(TAG, "Ignoring user switch complete, new user change");
+            return;
+        }
+        // Calling dismiss on a secure user will show the bouncer
+        // We are calling dismiss with a delay as there are race conditions in some scenarios
+        // caused by async layout listeners
+        if (!mLockPatternUtils.isSecure(userId)) {
+            mHandler.postDelayed(() -> dismiss(null /* callback */, null /* message */),
+                    mDismissToken, 500);
+        }
+    }
 
     KeyguardUpdateMonitorCallback mUpdateCallback = new KeyguardUpdateMonitorCallback() {
 
@@ -1361,6 +1393,7 @@ public class KeyguardViewMediator implements CoreStartable, Dumpable,
                 com.android.internal.R.anim.lock_screen_behind_enter);
 
         mWorkLockController = new WorkLockActivityController(mContext, mUserTracker);
+        mUserTracker.addCallback(mUserChangedCallback, mContext.getMainExecutor());
     }
 
     @Override
@@ -1439,6 +1472,7 @@ public class KeyguardViewMediator implements CoreStartable, Dumpable,
         // explicitly DO NOT want to call
         // mKeyguardViewControllerLazy.get().setKeyguardGoingAwayState(false)
         // here, since that will mess with the device lock state.
+        mKeyguardStateController.notifyKeyguardGoingAway(false);
         mUpdateMonitor.dispatchKeyguardGoingAway(false);
 
         notifyStartedGoingToSleep();
@@ -1956,7 +1990,7 @@ public class KeyguardViewMediator implements CoreStartable, Dumpable,
             }
             Log.d(TAG, "LockNowCallback required for user: " + callback.mUserId);
         }
- 
+
         // if another app is disabling us, don't show
         if (!mExternallyEnabled
             && !mUpdateMonitor.isUserInLockdown(KeyguardUpdateMonitor.getCurrentUser())) {
@@ -2126,7 +2160,8 @@ public class KeyguardViewMediator implements CoreStartable, Dumpable,
      * Send message to keyguard telling it to hide itself
      * @see #handleHide()
      */
-    private void hideLocked() {
+    @VisibleForTesting
+    void hideLocked() {
         Trace.beginSection("KeyguardViewMediator#hideLocked");
         if (DEBUG) Log.d(TAG, "hideLocked");
         Message msg = mHandler.obtainMessage(HIDE);
@@ -2197,6 +2232,7 @@ public class KeyguardViewMediator implements CoreStartable, Dumpable,
             if (newUserId != KeyguardUpdateMonitor.getCurrentUser()) {
                 Log.d(TAG, String.format("setCurrentUser %d", newUserId));
                 KeyguardUpdateMonitor.setCurrentUser(newUserId);
+                mHandler.removeCallbacksAndMessages(mDismissToken);
                 mHandler.removeMessages(DISMISS);
                 mHandler.removeMessages(HIDE);
                 mHandler.removeMessages(START_KEYGUARD_EXIT_ANIM);
@@ -2364,6 +2400,9 @@ public class KeyguardViewMediator implements CoreStartable, Dumpable,
                     break;
                 case SYSTEM_READY:
                     handleSystemReady();
+                    break;
+                case USER_SWITCH_COMPLETE:
+                    handleUserSwitchComplete(msg.arg1);
                     break;
             }
         }
@@ -3683,8 +3722,8 @@ public class KeyguardViewMediator implements CoreStartable, Dumpable,
             if (mUserId != currentUserId) {
                 Log.e(TAG, "Not executing OnHideAnimationFinished.run() due to userId mismatch. "
                         + "Requested: " + mUserId + ", current: " + currentUserId);
-                resetStateLocked();
                 mShadeController.get().instantCollapseShade();
+                resetStateLocked();
                 return;
             }
 

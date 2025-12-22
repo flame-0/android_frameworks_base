@@ -267,8 +267,8 @@ public class IntentForwarderActivityTest {
                 Intent.ACTION_VIEW, Intent.CATEGORY_BROWSABLE);
         IntentForwarderWrapperActivity activity = mActivityRule.launchActivity(intent);
 
-        ArgumentCaptor<Intent> intentCaptor = ArgumentCaptor.forClass(Intent.class);
         InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+        ArgumentCaptor<Intent> intentCaptor = ArgumentCaptor.forClass(Intent.class);
         verify(mIPm, times(2)).canForwardTo(
                 intentCaptor.capture(), nullable(String.class), anyInt(), anyInt());
         List<Intent> capturedIntents = intentCaptor.getAllValues();

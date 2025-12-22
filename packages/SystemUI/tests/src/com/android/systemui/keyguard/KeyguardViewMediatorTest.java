@@ -28,6 +28,7 @@ import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.atLeast;
 import static org.mockito.Mockito.eq;
 import static org.mockito.Mockito.mock;
@@ -57,6 +58,7 @@ import com.android.internal.widget.LockPatternUtils;
 import com.android.keyguard.KeyguardDisplayManager;
 import com.android.keyguard.KeyguardSecurityView;
 import com.android.keyguard.KeyguardUpdateMonitor;
+import com.android.keyguard.KeyguardUpdateMonitorCallback;
 import com.android.keyguard.mediator.ScreenOnCoordinator;
 import com.android.systemui.DejankUtils;
 import com.android.systemui.SysuiTestCase;
@@ -189,8 +191,7 @@ public class KeyguardViewMediatorTest extends SysuiTestCase {
 
         // Setup keyguard
         mViewMediator.onSystemReady();
-        TestableLooper.get(this).processAllMessages();
-        mUiBgExecutor.runAllReady();
+        processAllMessagesAndBgExecutorMessages();
         mViewMediator.setShowingLocked(true);
 
         // Request keyguard going away
@@ -207,8 +208,7 @@ public class KeyguardViewMediatorTest extends SysuiTestCase {
         IRemoteAnimationFinishedCallback callback = mock(IRemoteAnimationFinishedCallback.class);
         mViewMediator.startKeyguardExitAnimation(TRANSIT_OLD_KEYGUARD_GOING_AWAY, apps, wallpapers,
                 null, callback);
-        TestableLooper.get(this).processAllMessages();
-        mUiBgExecutor.runAllReady();
+        processAllMessagesAndBgExecutorMessages();
 
         // Followed by a request to dismiss the keyguard completely
         mViewMediator.mViewMediatorCallback.keyguardDonePending(true, insecureUserId);
@@ -218,8 +218,7 @@ public class KeyguardViewMediatorTest extends SysuiTestCase {
         int nextUserId = 500;
         setCurrentUser(nextUserId, /* isSecure= */true);
 
-        TestableLooper.get(this).processAllMessages();
-        mUiBgExecutor.runAllReady();
+        processAllMessagesAndBgExecutorMessages();
 
         // This simulates the race condition in DejankUtils.postAfterTraversal()
         mPostAfterTraversalRunnable.run();
@@ -426,6 +425,9 @@ public class KeyguardViewMediatorTest extends SysuiTestCase {
     @Test
     @TestableLooper.RunWithLooper(setAsMainLooper = true)
     public void testCancelKeyguardExitAnimation_noPendingLock_keyguardWillNotBeShowing() {
+        when(mPowerManager.isInteractive()).thenReturn(true);
+
+        setCurrentUser(0, false);
         startMockKeyguardExitAnimation();
         cancelMockKeyguardExitAnimation();
 
@@ -478,11 +480,20 @@ public class KeyguardViewMediatorTest extends SysuiTestCase {
     }
 
     /**
+     * Interactions with the ActivityTaskManagerService and others are posted to an executor that
+     * doesn't use the testable looper. Use this method to ensure those are run as well.
+     */
+    private void processAllMessagesAndBgExecutorMessages() {
+        TestableLooper.get(this).processAllMessages();
+        mUiBgExecutor.runAllReady();
+    }
+
+    /**
      * Configures mocks appropriately, then starts the keyguard exit animation.
      */
     private void startMockKeyguardExitAnimation() {
         mViewMediator.onSystemReady();
-        TestableLooper.get(this).processAllMessages();
+        processAllMessagesAndBgExecutorMessages();
 
         mViewMediator.setShowingLocked(true);
 
@@ -495,9 +506,11 @@ public class KeyguardViewMediatorTest extends SysuiTestCase {
         IRemoteAnimationFinishedCallback callback = mock(IRemoteAnimationFinishedCallback.class);
 
         when(mKeyguardStateController.isKeyguardGoingAway()).thenReturn(true);
+        mViewMediator.hideLocked();
+        processAllMessagesAndBgExecutorMessages();
         mViewMediator.startKeyguardExitAnimation(TRANSIT_OLD_KEYGUARD_GOING_AWAY, apps, wallpapers,
                 null, callback);
-        TestableLooper.get(this).processAllMessages();
+        processAllMessagesAndBgExecutorMessages();
     }
 
     /**
@@ -506,7 +519,7 @@ public class KeyguardViewMediatorTest extends SysuiTestCase {
     private void cancelMockKeyguardExitAnimation() {
         when(mKeyguardStateController.isKeyguardGoingAway()).thenReturn(false);
         mViewMediator.cancelKeyguardExitAnimation();
-        TestableLooper.get(this).processAllMessages();
+        processAllMessagesAndBgExecutorMessages();
     }
 
     @Test
@@ -635,7 +648,6 @@ public class KeyguardViewMediatorTest extends SysuiTestCase {
 
         onHideAnimationFinished.getValue().run();
 
-
         // This is executed when the user is incorrect
         verify(mShadeController).instantCollapseShade();
     }
@@ -686,9 +698,9 @@ public class KeyguardViewMediatorTest extends SysuiTestCase {
     }
 
     private void setCurrentUser(int userId, boolean isSecure) {
+        when(mUserTracker.getUserId()).thenReturn(userId);
         when(mLockPatternUtils.isSecure(userId)).thenReturn(isSecure);
         mViewMediator.setCurrentUser(userId);
-        TestableLooper.get(this).processAllMessages();
-        mUiBgExecutor.runAllReady();
+        processAllMessagesAndBgExecutorMessages();
     }
 }
