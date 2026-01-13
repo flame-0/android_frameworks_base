@@ -498,6 +498,7 @@
                   android:process=":screenshot"
                   android:exported="false"
                   android:label="@string/screenshot_scroll_label"
+                  android:excludeFromRecents="true"
                   android:finishOnTaskLaunch="true" />
 
         <service android:name=".screenshot.proxy.ScreenshotProxyService"
