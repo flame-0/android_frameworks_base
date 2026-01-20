@@ -17,10 +17,10 @@
 
 <resources>
     <!-- Material next state on color-->
-    <color name="settingslib_state_on_color">@android:color/system_accent1_700</color>
+    <color name="settingslib_state_on_color">@*android:color/e_action_bar_dark</color>
 
     <!-- Material next state off color-->
-    <color name="settingslib_state_off_color">@android:color/system_accent1_700</color>
+    <color name="settingslib_state_off_color">@*android:color/e_action_bar_dark</color>
 
     <!-- Material next thumb disable color-->
     <color name="settingslib_thumb_disabled_color">@color/settingslib_thumb_off_color</color>
@@ -43,14 +43,14 @@
     <!--Deprecated. After sdk 35 don't use it. using materialColorOnSurfaceVariant-->
     <color name="settingslib_text_color_secondary_device_default">@android:color/system_on_surface_variant_dark</color>
 
-    <color name="settingslib_materialColorPrimary">@android:color/system_primary_dark</color>
+    <color name="settingslib_materialColorPrimary">@*android:color/e_accent_dark</color>
     <color name="settingslib_materialColorOnPrimary">@android:color/system_on_primary_dark</color>
-    <color name="settingslib_materialColorPrimaryContainer">@android:color/system_primary_container_dark</color>
-    <color name="settingslib_materialColorOnPrimaryContainer">@android:color/system_on_primary_container_dark</color>
+    <color name="settingslib_materialColorPrimaryContainer">@*android:color/e_background_dark</color>
+    <color name="settingslib_materialColorOnPrimaryContainer">@*android:color/e_primary_text_color_dark</color>
     <color name="settingslib_materialColorPrimaryInverse">@android:color/system_primary_light</color>
     <color name="settingslib_materialColorSecondary">@android:color/system_secondary_dark</color>
     <color name="settingslib_materialColorOnSecondary">@android:color/system_on_secondary_dark</color>
-    <color name="settingslib_materialColorSecondaryContainer">@android:color/system_secondary_container_dark</color>
+    <color name="settingslib_materialColorSecondaryContainer">@*android:color/e_floating_background_dark</color>
     <color name="settingslib_materialColorOnSecondaryContainer">@android:color/system_on_secondary_container_dark</color>
     <color name="settingslib_materialColorTertiary">@android:color/system_tertiary_dark</color>
     <color name="settingslib_materialColorOnTertiary">@android:color/system_on_tertiary_dark</color>
@@ -72,7 +72,7 @@
     <color name="settingslib_materialColorOnSurfaceInverse">@android:color/system_on_surface_light</color>
     <color name="settingslib_materialColorSurfaceBright">@android:color/system_surface_bright_dark</color>
     <color name="settingslib_materialColorSurfaceDim">@android:color/system_surface_dim_dark</color>
-    <color name="settingslib_materialColorSurfaceContainer">@android:color/system_surface_container_dark</color>
+    <color name="settingslib_materialColorSurfaceContainer">@*android:color/e_background_dark</color>
     <color name="settingslib_materialColorSurfaceContainerLow">@android:color/system_surface_container_low_dark</color>
     <color name="settingslib_materialColorSurfaceContainerLowest">@android:color/system_surface_container_lowest_dark</color>
     <color name="settingslib_materialColorSurfaceContainerHigh">@android:color/system_surface_container_high_dark</color>
