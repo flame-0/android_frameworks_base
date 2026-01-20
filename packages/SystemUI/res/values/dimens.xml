@@ -1892,7 +1892,7 @@
     <!-- Size of switch thumb -->
     <dimen name="settingslib_switch_thumb_size">20dp</dimen>
     <!-- Width of switch track -->
-    <dimen name="settingslib_switch_track_width">52dp</dimen>
+    <dimen name="settingslib_switch_track_width">48dp</dimen>
     <!-- Height of switch track -->
     <dimen name="settingslib_switch_track_height">28dp</dimen>
     <!-- Radius of switch track -->

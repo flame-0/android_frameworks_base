@@ -1628,9 +1628,9 @@ public class ScrimController implements ViewTreeObserver.OnPreDrawListener, Dump
                 com.android.internal.R.attr.colorSurfaceHeader).getDefaultColor();
         int accent = mContext.getColor(
                 com.android.internal.R.color.materialColorPrimary);
-        mColors.setMainColor(background);
+        mColors.setMainColor(surfaceBackground);
         mColors.setSecondaryColor(accent);
-        final boolean isBackgroundLight = !ContrastColorUtil.isColorDark(background);
+        final boolean isBackgroundLight = !ContrastColorUtil.isColorDark(surfaceBackground);
         mColors.setSupportsDarkText(isBackgroundLight);
 
         int surface = mContext.getColor(

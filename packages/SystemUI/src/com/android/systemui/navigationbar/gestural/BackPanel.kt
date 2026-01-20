@@ -12,6 +12,7 @@ import androidx.dynamicanimation.animation.FloatPropertyCompat
 import androidx.dynamicanimation.animation.SpringAnimation
 import androidx.dynamicanimation.animation.SpringForce
 import com.android.internal.util.LatencyTracker
+import com.android.settingslib.Utils
 import com.android.systemui.navigationbar.gestural.BackPanelController.DelayedOnAnimationEndListener
 
 private const val TAG = "BackPanel"
@@ -156,23 +157,10 @@ class BackPanel(context: Context, private val latencyTracker: LatencyTracker) : 
             resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
                 Configuration.UI_MODE_NIGHT_YES
 
-        arrowPaint.color =
-            context.getColor(
-                if (isDeviceInNightTheme) {
-                    com.android.internal.R.color.materialColorOnSecondaryContainer
-                } else {
-                    com.android.internal.R.color.materialColorOnSecondaryFixed
-                }
-            )
+        arrowPaint.color = Utils.getColorAttrDefaultColor(context, com.android.internal.R.attr.colorBackground)
 
-        arrowBackgroundPaint.color =
-            context.getColor(
-                if (isDeviceInNightTheme) {
-                    com.android.internal.R.color.materialColorSecondaryContainer
-                } else {
-                    com.android.internal.R.color.materialColorSecondaryFixedDim
-                }
-            )
+        arrowBackgroundPaint.color = Utils.getColorAttrDefaultColor(context, com.android.internal.R.attr.colorAccent)
+
     }
 
     inner class AnimatedFloat(
