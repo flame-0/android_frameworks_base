@@ -66,8 +66,8 @@ data class ThemeConfig(
     fun getDefaultColor(context: Context): Int {
         return when {
             seedColor != null -> seedColor!!
-            isDarkTheme -> context.resources.getColor(android.R.color.system_accent1_100)
-            else -> context.resources.getColor(android.R.color.system_accent2_600)
+            isDarkTheme -> context.resources.getColor(android.R.color.white)
+            else -> context.resources.getColor(android.R.color.white)
         }
     }
 }

@@ -17,7 +17,7 @@
 
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_enabled="false"
-          android:color="@android:color/system_accent1_900"
+          android:color="@*android:color/e_primary_text_color"
           android:alpha="?android:attr/disabledAlpha" />
-    <item android:color="@android:color/system_accent1_900"/>
+    <item android:color="@*android:color/e_primary_text_color"/>
 </selector>

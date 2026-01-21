@@ -20,7 +20,7 @@
         android:color="?android:attr/colorControlHighlight">
     <item>
         <shape>
-            <solid android:color="@androidprv:color/materialColorSurfaceContainerHigh" />
+            <solid android:color="@*android:color/e_notification_background" />
         </shape>
     </item>
     <item>

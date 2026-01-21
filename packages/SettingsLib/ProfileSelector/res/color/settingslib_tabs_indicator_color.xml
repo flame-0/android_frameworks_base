@@ -15,5 +15,5 @@
      limitations under the License.
 -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:color="@color/settingslib_colorAccentPrimary" />
+    <item android:color="@*android:color/e_accent" />
 </selector>

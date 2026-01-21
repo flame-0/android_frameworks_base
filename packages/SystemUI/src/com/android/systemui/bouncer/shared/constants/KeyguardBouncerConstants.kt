@@ -115,7 +115,7 @@ object PinBouncerConstants {
         val bgPressed = c(old = NUM_PAD_BACKGROUND_PRESSED, colors.materialColorPrimaryContainer)
         @JvmField
         val actionWithAutoConfirm = c(old = NUM_PAD_KEY, new = colors.materialColorOnSurface)
-        @JvmField val action = c(old = NUM_PAD_BUTTON, new = colors.materialColorOnSecondary)
+        @JvmField val action = c(old = NUM_PAD_BACKGROUND, new = colors.materialColorOnSecondary)
         @JvmField
         val actionBg = c(old = colors.materialColorSecondaryFixedDim, colors.materialColorSecondary)
     }

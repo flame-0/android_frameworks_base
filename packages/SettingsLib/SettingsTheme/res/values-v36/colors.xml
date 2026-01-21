@@ -17,10 +17,10 @@
 
 <resources>
     <!-- Material next state on color-->
-    <color name="settingslib_state_on_color">@color/settingslib_materialColorPrimaryContainer</color>
+    <color name="settingslib_state_on_color">@*android:color/e_qs_background_light</color>
 
     <!-- Material next state off color-->
-    <color name="settingslib_state_off_color">@color/settingslib_materialColorPrimaryContainer</color>
+    <color name="settingslib_state_off_color">@*android:color/e_qs_background_light</color>
 
     <!-- Material next thumb disable color-->
     <color name="settingslib_thumb_disabled_color">@color/settingslib_materialColorOutline</color>
@@ -38,20 +38,20 @@
     <color name="settingslib_track_off_color">@color/settingslib_materialColorSurfaceContainerHighest</color>
 
     <!-- Dialog text button color. -->
-    <color name="settingslib_dialog_accent">@color/settingslib_materialColorPrimary</color>
+    <color name="settingslib_dialog_accent">@*android:color/e_accent_light</color>
 
     <!-- Dialog background color. -->
-    <color name="settingslib_dialog_background">@color/settingslib_materialColorSurfaceContainerHigh</color>
+    <color name="settingslib_dialog_background">@*android:color/e_floating_background_light</color>
 
     <!-- Material next track outline color-->
     <color name="settingslib_track_online_color">@color/settingslib_switch_track_outline_color</color>
 
-    <color name="settingslib_colorSurfaceHeader">@color/settingslib_materialColorSurfaceVariant</color>
+    <color name="settingslib_colorSurfaceHeader">@*android:color/e_action_bar_light</color>
 
     <color name="settingslib_text_color_preference_category_title">@color/settingslib_materialColorPrimary</color>
 
     <!-- The text color of spinner title -->
-    <color name="settingslib_spinner_title_color">@color/settingslib_materialColorOnPrimaryContainer</color>
+    <color name="settingslib_spinner_title_color">@*android:color/e_primary_text_color_light</color>
     <!-- The text color of dropdown item title -->
-    <color name="settingslib_spinner_dropdown_color">@color/settingslib_materialColorOnPrimaryContainer</color>
+    <color name="settingslib_spinner_dropdown_color">@*android:color/e_primary_text_color_light</color>
 </resources>
