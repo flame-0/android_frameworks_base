@@ -6177,6 +6177,10 @@ public final class Settings {
          */
         public static final String LOCALE_PREFERENCES = "locale_preferences";
 
+        /** @hide */
+        public static final String HIDE_MICROG_PACKAGES_FOR_PACKAGE =
+                "hide_microg_packages_for_package";
+
         /**
          * Setting to enable camera flash notification feature.
          * <ul>
@@ -6357,6 +6361,7 @@ public final class Settings {
             PRIVATE_SETTINGS.add(SCREEN_FLASH_NOTIFICATION);
             PRIVATE_SETTINGS.add(SCREEN_FLASH_NOTIFICATION_COLOR);
             PRIVATE_SETTINGS.add(DEFAULT_DEVICE_FONT_SCALE);
+            PRIVATE_SETTINGS.add(HIDE_MICROG_PACKAGES_FOR_PACKAGE);
         }
 
         /**
