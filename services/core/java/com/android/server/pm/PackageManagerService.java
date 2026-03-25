@@ -38,6 +38,9 @@ import static android.os.storage.StorageManager.FLAG_STORAGE_CE;
 import static android.os.storage.StorageManager.FLAG_STORAGE_DE;
 import static android.os.storage.StorageManager.FLAG_STORAGE_EXTERNAL;
 import static android.provider.DeviceConfig.NAMESPACE_PACKAGE_MANAGER_SERVICE;
+import static android.provider.Settings.System.HIDE_MICROG_PACKAGES_FOR_PACKAGE;
+import static android.provider.Settings.System.getStringForUser;
+import static android.provider.Settings.System.getUriFor;
 
 import static com.android.internal.annotations.VisibleForTesting.Visibility;
 import static com.android.internal.util.FrameworkStatsLog.BOOT_TIME_EVENT_DURATION__EVENT__OTA_PACKAGE_MANAGER_INIT_TIME;
@@ -4237,6 +4240,40 @@ public class PackageManagerService implements PackageSender, TestUtilityService 
                 .getUriFor(Secure.INSTANT_APPS_ENABLED), false, co, UserHandle.USER_ALL);
         co.onChange(true);
 
+        final ContentObserver hideMicrogPackagesObserver = new ContentObserver(mHandler) {
+            @Override
+            public void onChange(boolean selfChange) {
+                onChange(selfChange, (Uri) null, UserHandle.USER_ALL);
+            }
+
+            @Override
+            public void onChange(boolean selfChange, @Nullable Uri uri, int userId) {
+                final Computer snapshot = snapshotComputer();
+                if (userId != UserHandle.USER_ALL) {
+                    mAppsFilter.updateHiddenMicrogPackagesConfig(snapshot, userId,
+                            getHiddenMicrogPackagesForCaller(resolver, userId));
+
+                    return;
+                }
+
+                final SparseArray<ArraySet<String>> packageNamesByUser = new SparseArray<>();
+                for (UserInfo userInfo : snapshot.getUserInfos()) {
+                    final ArraySet<String> packageNames =
+                            getHiddenMicrogPackagesForCaller(resolver, userInfo.id);
+
+                    if (packageNames != null) {
+                        packageNamesByUser.put(userInfo.id, packageNames);
+                    }
+                }
+                mAppsFilter.updateHiddenMicrogPackagesConfig(snapshot, packageNamesByUser);
+            }
+        };
+        mContext.getContentResolver().registerContentObserver(
+                getUriFor(
+                        HIDE_MICROG_PACKAGES_FOR_PACKAGE),
+                false, hideMicrogPackagesObserver, UserHandle.USER_ALL);
+        hideMicrogPackagesObserver.onChange(true);
+
         mAppsFilter.onSystemReady(LocalServices.getService(PackageManagerInternal.class));
 
         // Disable any carrier apps. We do this very early in boot to prevent the apps from being
@@ -4377,6 +4414,28 @@ public class PackageManagerService implements PackageSender, TestUtilityService 
         if (dexUseManager != null) {
             dexUseManager.systemReady();
         }
+    }
+
+    @Nullable
+    private static ArraySet<String> getHiddenMicrogPackagesForCaller(
+            @NonNull ContentResolver resolver, @UserIdInt int userId) {
+        final String packageList = getStringForUser(
+                resolver,
+                HIDE_MICROG_PACKAGES_FOR_PACKAGE,
+                userId);
+
+        if (TextUtils.isEmpty(packageList)) {
+            return null;
+        }
+
+        final ArraySet<String> packageNames = new ArraySet<>();
+        for (String packageName : packageList.split(",")) {
+            final String trimmedPackageName = packageName.trim();
+            if (!trimmedPackageName.isEmpty()) {
+                packageNames.add(trimmedPackageName);
+            }
+        }
+        return packageNames.isEmpty() ? null : packageNames;
     }
 
     //TODO: b/111402650
