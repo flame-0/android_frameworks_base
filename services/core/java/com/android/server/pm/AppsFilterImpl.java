@@ -55,6 +55,7 @@ import android.provider.DeviceConfig;
 import android.util.ArrayMap;
 import android.util.ArraySet;
 import android.util.Slog;
+import android.util.SparseArray;
 import android.util.SparseBooleanArray;
 import android.util.SparseSetArray;
 
@@ -499,6 +500,62 @@ public final class AppsFilterImpl extends AppsFilterLocked implements Watchable,
 
         updateEntireShouldFilterCacheAsync(pmInternal,
                 PACKAGE_MANAGER_APPS_FILTER_CACHE_BUILD_REPORTED__EVENT_TYPE__BOOT);
+    }
+
+    public void updateHiddenMicrogPackagesConfig(Computer snapshot,
+            @NonNull SparseArray<ArraySet<String>> packageNamesByUser) {
+        final SparseArray<ArraySet<String>> oldPackageNamesByUser =
+                mHideMicrogPackagesForCallerByUser;
+        final SparseArray<ArraySet<String>> newPackageNamesByUser =
+                copyPackageNamesByUser(packageNamesByUser);
+
+        if (samePackageNamesByUser(oldPackageNamesByUser, newPackageNamesByUser)) {
+            return;
+        }
+
+        mHideMicrogPackagesForCallerByUser = newPackageNamesByUser;
+
+        if (mCacheReady) {
+            for (UserInfo userInfo : snapshot.getUserInfos()) {
+                final int userId = userInfo.id;
+                if (!Objects.equals(oldPackageNamesByUser.get(userId),
+                        newPackageNamesByUser.get(userId))) {
+                    updateEntireShouldFilterCache(snapshot, userId);
+                }
+            }
+        }
+
+        onChanged();
+    }
+
+    public void updateHiddenMicrogPackagesConfig(Computer snapshot, @UserIdInt int userId,
+            @Nullable ArraySet<String> packageNames) {
+        final SparseArray<ArraySet<String>> oldPackageNamesByUser =
+                mHideMicrogPackagesForCallerByUser;
+        final ArraySet<String> oldPackageNames = oldPackageNamesByUser.get(userId);
+        final ArraySet<String> newPackageNames =
+                packageNames == null ? null : new ArraySet<>(packageNames);
+
+        if (Objects.equals(oldPackageNames, newPackageNames)) {
+            return;
+        }
+
+        final SparseArray<ArraySet<String>> newPackageNamesByUser =
+                copyPackageNamesByUser(oldPackageNamesByUser);
+
+        if (newPackageNames == null || newPackageNames.isEmpty()) {
+            newPackageNamesByUser.remove(userId);
+        } else {
+            newPackageNamesByUser.put(userId, newPackageNames);
+        }
+
+        mHideMicrogPackagesForCallerByUser = newPackageNamesByUser;
+
+        if (mCacheReady && hasUser(snapshot.getUserInfos(), userId)) {
+            updateEntireShouldFilterCache(snapshot, userId);
+        }
+
+        onChanged();
     }
 
     /**
@@ -1299,5 +1356,31 @@ public final class AppsFilterImpl extends AppsFilterLocked implements Watchable,
         }
         FrameworkStatsLog.write(PACKAGE_MANAGER_APPS_FILTER_CACHE_UPDATE_REPORTED,
                 eventId, appId, latency, userCount, packageCount, mShouldFilterCache.size());
+    }
+
+    private static boolean samePackageNamesByUser(
+            @NonNull SparseArray<ArraySet<String>> oldPackageNamesByUser,
+            @NonNull SparseArray<ArraySet<String>> newPackageNamesByUser) {
+        if (oldPackageNamesByUser.size() != newPackageNamesByUser.size()) {
+            return false;
+        }
+
+        for (int i = 0; i < oldPackageNamesByUser.size(); i++) {
+            final int userId = oldPackageNamesByUser.keyAt(i);
+            if (!Objects.equals(oldPackageNamesByUser.valueAt(i),
+                    newPackageNamesByUser.get(userId))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static boolean hasUser(@NonNull UserInfo[] users, @UserIdInt int userId) {
+        for (UserInfo user : users) {
+            if (user.id == userId) {
+                return true;
+            }
+        }
+        return false;
     }
 }

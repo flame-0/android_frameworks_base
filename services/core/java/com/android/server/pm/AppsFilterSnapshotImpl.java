@@ -57,9 +57,13 @@ public final class AppsFilterSnapshotImpl extends AppsFilterBase {
         }
         mProtectedBroadcastsSnapshot = new SnapshotCache.Sealed<>();
         mQueriesViaComponentRequireRecompute = orig.mQueriesViaComponentRequireRecompute;
+        mHideMicrogPackagesForCallerByUser =
+                copyPackageNamesByUser(orig.mHideMicrogPackagesForCallerByUser);
+
         mForceQueryableByDevicePackageNames =
                 Arrays.copyOf(orig.mForceQueryableByDevicePackageNames,
                         orig.mForceQueryableByDevicePackageNames.length);
+
         mSystemAppsQueryable = orig.mSystemAppsQueryable;
         mFeatureConfig = orig.mFeatureConfig.snapshot();
         mOverlayReferenceMapper = orig.mOverlayReferenceMapper;

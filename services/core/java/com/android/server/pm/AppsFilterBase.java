@@ -63,6 +63,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public abstract class AppsFilterBase implements AppsFilterSnapshot {
     protected static final String TAG = "AppsFilter";
+    private static final String GOOGLE_PLAY_SERVICES_PACKAGE = "com.google.android.gms";
+    private static final String GOOGLE_PLAY_STORE_PACKAGE = "com.android.vending";
+    private static final String GOOGLE_SERVICES_FRAMEWORK_PACKAGE = "com.google.android.gsf";
 
     // Logs all filtering instead of enforcing
     protected static final boolean DEBUG_ALLOW_ALL = false;
@@ -199,10 +202,80 @@ public abstract class AppsFilterBase implements AppsFilterSnapshot {
     protected volatile boolean mCacheReady = false;
     protected volatile boolean mCacheEnabled = true;
     protected volatile boolean mNeedToUpdateCacheForImplicitAccess = false;
+    @NonNull
+    protected volatile SparseArray<ArraySet<String>> mHideMicrogPackagesForCallerByUser =
+            new SparseArray<>();
 
     protected static final boolean CACHE_VALID = true;
     protected static final boolean CACHE_INVALID = false;
     protected final AtomicBoolean mCacheValid = new AtomicBoolean(CACHE_INVALID);
+
+    protected static SparseArray<ArraySet<String>> copyPackageNamesByUser(
+            @NonNull SparseArray<ArraySet<String>> packageNamesByUser) {
+        final SparseArray<ArraySet<String>> copy = new SparseArray<>(packageNamesByUser.size());
+        for (int i = 0; i < packageNamesByUser.size(); i++) {
+            final ArraySet<String> packageNames = packageNamesByUser.valueAt(i);
+            copy.put(packageNamesByUser.keyAt(i),
+                    packageNames == null ? null : new ArraySet<>(packageNames));
+        }
+        return copy;
+    }
+
+    private static boolean isMicrogPackageHiddenByConfig(@NonNull String packageName) {
+        return GOOGLE_PLAY_SERVICES_PACKAGE.equals(packageName)
+                || GOOGLE_PLAY_STORE_PACKAGE.equals(packageName)
+                || GOOGLE_SERVICES_FRAMEWORK_PACKAGE.equals(packageName);
+    }
+
+    private boolean shouldHideMicrogPackagesForCaller(int callingUserId,
+            @Nullable String[] callingPackageNames, @NonNull String targetPackageName) {
+        if (!isMicrogPackageHiddenByConfig(targetPackageName)) {
+            return false;
+        }
+
+        final ArraySet<String> configuredPackageNames =
+                mHideMicrogPackagesForCallerByUser.get(callingUserId);
+
+        if (configuredPackageNames == null || configuredPackageNames.isEmpty()
+                || callingPackageNames == null) {
+            return false;
+        }
+
+        for (String callingPackageName : callingPackageNames) {
+            if (configuredPackageNames.contains(callingPackageName)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean shouldHideMicrogPackagesForCaller(int callingUid,
+            @Nullable PackageStateInternal callingPkgSetting,
+            @NonNull ArraySet<PackageStateInternal> callingSharedPkgSettings,
+            @NonNull PackageStateInternal targetPkgSetting) {
+        if (!isMicrogPackageHiddenByConfig(targetPkgSetting.getPackageName())) {
+            return false;
+        }
+
+        final ArraySet<String> configuredPackageNames =
+                mHideMicrogPackagesForCallerByUser.get(UserHandle.getUserId(callingUid));
+
+        if (configuredPackageNames == null || configuredPackageNames.isEmpty()) {
+            return false;
+        }
+
+        if (callingPkgSetting != null) {
+            return configuredPackageNames.contains(callingPkgSetting.getPackageName());
+        }
+
+        for (int i = 0; i < callingSharedPkgSettings.size(); i++) {
+            if (configuredPackageNames.contains(
+                    callingSharedPkgSettings.valueAt(i).getPackageName())) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     protected boolean isForceQueryable(int callingAppId) {
         return mForceQueryable.contains(callingAppId);
@@ -342,6 +415,13 @@ public abstract class AppsFilterBase implements AppsFilterSnapshot {
                     || callingAppId == targetPkgSetting.getAppId()) {
                 return false;
             } else if (Process.isSdkSandboxUid(callingAppId)) {
+                final Computer computer = (Computer) snapshot;
+                if (shouldHideMicrogPackagesForCaller(UserHandle.getUserId(callingUid),
+                        computer.getPackagesForUid(Process.getAppUidForSdkSandboxUid(callingUid)),
+                        targetPkgSetting.getPackageName())) {
+                    return true;
+                }
+
                 final int targetAppId = targetPkgSetting.getAppId();
                 final int targetUid = UserHandle.getUid(userId, targetAppId);
                 // we only allow sdk sandbox processes access to forcequeryable packages or
@@ -451,6 +531,15 @@ public abstract class AppsFilterBase implements AppsFilterSnapshot {
             }
             if (DEBUG_TRACING) {
                 Trace.traceEnd(TRACE_TAG_PACKAGE_MANAGER);
+            }
+
+            if (shouldHideMicrogPackagesForCaller(callingUid, callingPkgSetting,
+                    callingSharedPkgSettings, targetPkgSetting)) {
+                if (DEBUG_LOGGING) {
+                    log(callingSetting, targetPkgSetting, "hidden package by microg config");
+                }
+
+                return true;
             }
 
             if (callingPkgSetting != null) {
