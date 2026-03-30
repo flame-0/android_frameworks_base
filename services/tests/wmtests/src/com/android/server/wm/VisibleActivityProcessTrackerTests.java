@@ -69,7 +69,6 @@ public class VisibleActivityProcessTrackerTests extends WindowTestsBase {
         assertThat(mTracker.hasVisibleActivity(wpc.mUid)).isFalse();
     }
 
-
     @Test
     public void hasVisibleNotPinnedActivity_whenProcessHasNoActivities_returnsFalse() {
         WindowProcessController wpc = createWindowProcessController();
