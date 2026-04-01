@@ -6421,6 +6421,10 @@ public final class Settings {
          */
         public static final String PREFERRED_REGION = "preferred_region";
 
+        /** @hide */
+        public static final String HIDE_MICROG_PACKAGES_FOR_PACKAGE =
+                "hide_microg_packages_for_package";
+
         /**
          * Setting to enable camera flash notification feature.
          * <ul>
@@ -6607,6 +6611,7 @@ public final class Settings {
             PRIVATE_SETTINGS.add(MOUSE_REVERSE_VERTICAL_SCROLLING);
             PRIVATE_SETTINGS.add(MOUSE_SWAP_PRIMARY_BUTTON);
             PRIVATE_SETTINGS.add(PREFERRED_REGION);
+            PRIVATE_SETTINGS.add(HIDE_MICROG_PACKAGES_FOR_PACKAGE);
         }
 
         /**
