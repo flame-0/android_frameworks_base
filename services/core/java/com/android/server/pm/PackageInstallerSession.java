@@ -437,6 +437,8 @@ public class PackageInstallerSession extends IPackageInstallerSession.Stub {
     /** Default max string length of each pre-verified domain */
     private static final long DEFAULT_PRE_VERIFIED_DOMAIN_LENGTH_LIMIT = 256;
 
+   private static final String E_APP_LOUNGE = "foundation.e.apps";
+
     // TODO: enforce INSTALL_ALLOW_TEST
     // TODO: enforce INSTALL_ALLOW_DOWNGRADE
 
@@ -1229,7 +1231,8 @@ public class PackageInstallerSession extends IPackageInstallerSession.Stub {
                 && !isUpdateOwner
                 && !isInstallerShell
                 // We don't enforce the update ownership for the managed user and profile.
-                && !isFromManagedUserOrProfile) {
+                && !isFromManagedUserOrProfile
+                && !E_APP_LOUNGE.equals(getInstallerPackageName())) {
             return USER_ACTION_REQUIRED_UPDATE_OWNER_REMINDER;
         }
 
