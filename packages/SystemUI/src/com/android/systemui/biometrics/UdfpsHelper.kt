@@ -54,6 +54,22 @@ class UdfpsHelper(
         visibility = View.GONE
     }
 ) {
+    constructor(
+        context: Context,
+        windowManager: WindowManager,
+        shadeInteractor: ShadeInteractor,
+        requestReason: Int
+    ) : this(
+        context,
+        windowManager,
+        shadeInteractor,
+        requestReason,
+        View(context).apply {
+            setBackgroundColor(Color.BLACK)
+            visibility = View.GONE
+        }
+    )
+
     private val displayManager = context.getSystemService(DisplayManager::class.java)!!
     private val isKeyguard = requestReason == REASON_AUTH_KEYGUARD
     private var newIsQsExpanded = false

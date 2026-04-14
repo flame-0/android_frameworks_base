@@ -236,6 +236,21 @@ public class UdfpsController implements DozeReceiver, Dumpable {
     private final List<String> mUdfpsSysfsNodePaths;
     private Handler mHandler;
 
+    private UdfpsHelper mUdfpsHelper;
+    private boolean mUseFrameworkDimming;
+
+    private UdfpsHelper getUdfpsHelper(int reason) {
+        if (mUdfpsHelper == null && mUseFrameworkDimming) {
+            mUdfpsHelper = new UdfpsHelper(
+                mContext,
+                mWindowManager,
+                mShadeInteractor,
+                reason
+            );
+        }
+        return mUdfpsHelper;
+    }
+
     private void updateUdfpsNodes(String value) {
         if (!mIsUdfpsNodeFeatureEnabled) {
             Log.d(TAG, "UDFPS node functionality is disabled via overlay.");
@@ -325,31 +340,36 @@ public class UdfpsController implements DozeReceiver, Dumpable {
         public void showUdfpsOverlay(long requestId, int sensorId, int reason,
                 @NonNull IUdfpsOverlayControllerCallback callback) {
             mUdfpsOverlayInteractor.setRequestId(requestId);
-            mFgExecutor.execute(() -> UdfpsController.this.showUdfpsOverlay(
-                    new UdfpsControllerOverlay(
-                        mContext,
-                        mInflater,
-                        mWindowManager,
-                        mAccessibilityManager,
-                        mKeyguardUpdateMonitor,
-                        mKeyguardStateController,
-                        mUdfpsDisplayMode,
-                        requestId,
-                        reason,
-                        callback,
-                        (view, event) -> onTouch(
+	    mHandler.post(() -> {
+                UdfpsHelper helper = getUdfpsHelper(reason);
+
+                mFgExecutor.execute(() -> UdfpsController.this.showUdfpsOverlay(
+                        new UdfpsControllerOverlay(
+                            mContext,
+                            mInflater,
+                            mWindowManager,
+                            mAccessibilityManager,
+                            mKeyguardUpdateMonitor,
+                            mKeyguardStateController,
+                            mUdfpsDisplayMode,
                             requestId,
-                            event
-                        ),
-                        mKeyguardTransitionInteractor,
-                        mDeviceEntryUdfpsTouchOverlayViewModel,
-                        mDefaultUdfpsTouchOverlayViewModel,
-                        mPromptUdfpsTouchOverlayViewModel,
-                        mShadeInteractor,
-                        mUdfpsOverlayInteractor,
-                        mPowerInteractor,
-                        mScope
-                    )));
+                            reason,
+                            callback,
+                            (view, event) -> onTouch(
+                                requestId,
+                                event
+                            ),
+                            mKeyguardTransitionInteractor,
+                            mDeviceEntryUdfpsTouchOverlayViewModel,
+                            mDefaultUdfpsTouchOverlayViewModel,
+                            mPromptUdfpsTouchOverlayViewModel,
+                            mShadeInteractor,
+                            mUdfpsOverlayInteractor,
+                            mPowerInteractor,
+                            mScope,
+                            helper
+                        )));
+            });
         }
 
         @Override
@@ -802,6 +822,9 @@ public class UdfpsController implements DozeReceiver, Dumpable {
         mPromptUdfpsTouchOverlayViewModel = promptUdfpsTouchOverlayViewModel;
         mHandler = new Handler(Looper.getMainLooper());
 
+        mUseFrameworkDimming = context.getResources().getBoolean(
+            com.android.systemui.res.R.bool.config_udfpsFrameworkDimming);
+
         mIsUdfpsNodeFeatureEnabled = mContext.getResources().getBoolean(
             com.android.systemui.res.R.bool.config_enableUdfpsSysfsNodes
         );
@@ -1119,6 +1142,9 @@ public class UdfpsController implements DozeReceiver, Dumpable {
         }
         if (isOptical()) {
             mLatencyTracker.onActionStart(ACTION_UDFPS_ILLUMINATE);
+	    if (mUdfpsHelper != null) {
+                mUdfpsHelper.addDimLayer();
+            }
         }
         // Refresh screen timeout and boost process priority if possible.
         if (Flags.bouncerUiRevamp()) {
@@ -1192,6 +1218,9 @@ public class UdfpsController implements DozeReceiver, Dumpable {
                 for (Callback cb : mCallbacks) {
                     cb.onFingerUp();
                 }
+               if (mUdfpsHelper != null) {
+                   mUdfpsHelper.removeDimLayer();
+               }
             }
         }
         mOnFingerDown = false;

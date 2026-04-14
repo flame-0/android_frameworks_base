@@ -89,6 +89,7 @@ constructor(
     private val udfpsOverlayInteractor: UdfpsOverlayInteractor,
     private val powerInteractor: PowerInteractor,
     @Application private val scope: CoroutineScope,
+    private val udfpsHelper: UdfpsHelper?,
 ) {
     private val currentStateUpdatedToOffAodOrDozing: Flow<Unit> =
         transitionInteractor.currentKeyguardState
@@ -117,12 +118,6 @@ constructor(
     private val useFrameworkDimming = context.resources.getBoolean(
         com.android.systemui.res.R.bool.config_udfpsFrameworkDimming
     )
-
-    private val udfpsHelper: UdfpsHelper? = if (useFrameworkDimming) {
-        UdfpsHelper(context, windowManager, shadeInteractor, requestReason)
-    } else {
-        null
-    }
 
     private val coreLayoutParams =
         WindowManager.LayoutParams(
@@ -226,7 +221,6 @@ constructor(
     }
 
     private fun addViewNowOrLater(view: View, animation: UdfpsAnimationViewController<*>?) {
-        udfpsHelper?.addDimLayer()
         addViewRunnable =
             kotlinx.coroutines.Runnable {
                 Trace.setCounter("UdfpsAddView", 1)
@@ -275,7 +269,6 @@ constructor(
             }
         }
         udfpsDisplayModeProvider.disable(null)
-        udfpsHelper?.removeDimLayer()
         getTouchOverlay()?.apply {
             if (this.parent != null) {
                 windowManager.removeView(this)
