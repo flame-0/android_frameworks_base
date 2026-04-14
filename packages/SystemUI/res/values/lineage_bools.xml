@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Boolean to enable/disable the UDFPS onPress node functionality -->
-    <bool name="config_enableUdfpsSysfsNodes">false</bool>
-</resources>
