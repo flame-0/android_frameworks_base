@@ -73,6 +73,7 @@ import com.android.keyguard.UserActivityNotifier;
 import com.android.systemui.Dumpable;
 import com.android.systemui.Flags;
 import com.android.systemui.animation.ActivityTransitionAnimator;
+import com.android.systemui.biometrics.MtkUdfpsScrimController;
 import com.android.systemui.biometrics.dagger.BiometricsBackground;
 import com.android.systemui.biometrics.domain.interactor.UdfpsOverlayInteractor;
 import com.android.systemui.biometrics.shared.model.UdfpsOverlayParams;
@@ -119,14 +120,9 @@ import kotlin.Unit;
 
 import kotlinx.coroutines.CoroutineScope;
 
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 import java.util.concurrent.Executor;
 
@@ -232,51 +228,7 @@ public class UdfpsController implements DozeReceiver, Dumpable {
     private boolean mAttemptedToDismissKeyguard;
     private final Set<Callback> mCallbacks = new HashSet<>();
 
-    private final boolean mIsUdfpsNodeFeatureEnabled;
-    private final List<String> mUdfpsSysfsNodePaths;
-    private Handler mHandler;
-
-    private void updateUdfpsNodes(String value) {
-        if (!mIsUdfpsNodeFeatureEnabled) {
-            Log.d(TAG, "UDFPS node functionality is disabled via overlay.");
-            return;
-        }
-
-        if (mUdfpsSysfsNodePaths == null || mUdfpsSysfsNodePaths.isEmpty()) {
-            Log.e(TAG, "UDFPS node paths are not properly initialized.");
-            return;
-        }
-
-        for (String path : mUdfpsSysfsNodePaths) {
-            writeToUdfpsNode(path, value);
-        }
-    }
-
-    private void writeToUdfpsNode(String path, String value) {
-         mBiometricExecutor.execute(() -> {
-             if (isFileWritable(path)) {
-                 try (FileWriter writer = new FileWriter(path)) {
-                      writer.write(value);
-                      Log.d(TAG, "Successfully set " + path + " to " + value);
-                 } catch (IOException e) {
-                      Log.e(TAG, "Failed to write to " + path, e);
-                 }
-             }
-         });
-    }
-
-    private boolean isFileWritable(String path) {
-         File file = new File(path);
-         if (!file.exists()) {
-              Log.e(TAG, "File does not exist: " + path);
-              return false;
-         }
-         if (!file.canWrite()) {
-              Log.e(TAG, "File is not writable: " + path);
-              return false;
-         }
-         return true;
-    }
+    private boolean mUseMtkGhbmDimming;
 
     @VisibleForTesting
     public static final VibrationAttributes UDFPS_VIBRATION_ATTRIBUTES =
@@ -800,19 +752,6 @@ public class UdfpsController implements DozeReceiver, Dumpable {
         mDeviceEntryUdfpsTouchOverlayViewModel = deviceEntryUdfpsTouchOverlayViewModel;
         mDefaultUdfpsTouchOverlayViewModel = defaultUdfpsTouchOverlayViewModel;
         mPromptUdfpsTouchOverlayViewModel = promptUdfpsTouchOverlayViewModel;
-        mHandler = new Handler(Looper.getMainLooper());
-
-        mIsUdfpsNodeFeatureEnabled = mContext.getResources().getBoolean(
-            com.android.systemui.res.R.bool.config_enableUdfpsSysfsNodes
-        );
-        Log.d(TAG, "UDFPS sysfs node feature enabled: " + mIsUdfpsNodeFeatureEnabled);
-
-        mUdfpsSysfsNodePaths = Arrays.asList(
-            mContext.getResources().getStringArray(
-                com.android.systemui.res.R.array.config_udfpsSysfsNodePaths
-            )
-        );
-        Log.d(TAG, "Initialized UDFPS node paths: " + mUdfpsSysfsNodePaths);
 
         mDumpManager.registerDumpable(TAG, this);
 
@@ -839,6 +778,9 @@ public class UdfpsController implements DozeReceiver, Dumpable {
 
         udfpsHapticsSimulator.setUdfpsController(this);
         udfpsShell.setUdfpsOverlayController(mUdfpsOverlayController);
+
+        mUseMtkGhbmDimming = mContext.getResources().getBoolean(
+            com.android.systemui.res.R.bool.config_udfpsMtkGhbmDimming);
     }
 
     /**
@@ -911,6 +853,15 @@ public class UdfpsController implements DozeReceiver, Dumpable {
             if (oldView != null) {
                 onFingerUp(mOverlay.getRequestId(), oldView);
             }
+
+            // Ensure HBM views are removed from WindowManager
+            if (mUseMtkGhbmDimming) {
+                View hbmView = mOverlay.getHbmView();
+                if (hbmView != null) {
+                    hbmView.setVisibility(View.GONE);
+                }
+            }
+
             final boolean removed = mOverlay.hide();
             mKeyguardViewManager.hideAlternateBouncer(true);
             Log.v(TAG, "hideUdfpsOverlay | removing window: " + removed);
@@ -929,12 +880,6 @@ public class UdfpsController implements DozeReceiver, Dumpable {
         UdfpsTouchOverlay udfpsView = (UdfpsTouchOverlay) view;
         if (udfpsView.isDisplayConfigured()) {
             udfpsView.unconfigureDisplay();
-        }
-
-        // Check if the fingerprint is still pressed before proceeding
-        if (mIsUdfpsNodeFeatureEnabled && mOnFingerDown) {
-            Log.v(TAG, "Fingerprint is still pressed; skipping unconfigureDisplay.");
-            return;
         }
     }
 
@@ -1071,9 +1016,6 @@ public class UdfpsController implements DozeReceiver, Dumpable {
         mFingerprintManager.onUdfpsUiEvent(FingerprintManager.UDFPS_UI_READY, requestId,
                 mSensorProps.sensorId);
         mLatencyTracker.onActionEnd(LatencyTracker.ACTION_UDFPS_ILLUMINATE);
-        mHandler.postDelayed(() -> {
-            updateUdfpsNodes("1");
-        }, 50);
     }
 
     private void onFingerDown(
@@ -1137,6 +1079,30 @@ public class UdfpsController implements DozeReceiver, Dumpable {
         mOnFingerDown = true;
         mFingerprintManager.onPointerDown(requestId, mSensorProps.sensorId, pointerId, x, y,
                 minor, major, orientation, time, gestureStart, isAod);
+
+        if (mUseMtkGhbmDimming && mOverlay != null) {
+            View hbmView = mOverlay.getHbmView(); // Ensure UdfpsControllerOverlay exposes this
+            WindowManager.LayoutParams hbmParams = mOverlay.getHbmLayoutParamsFull();
+
+            if (hbmView != null && hbmParams != null) {
+                MtkUdfpsScrimController mtkController = MtkUdfpsScrimController.getInstance(mContext);
+
+                int brightness = mtkController.getSystemBrightness();
+                float alpha = mtkController.calculateAlpha(brightness);
+
+                Log.d(TAG, "UDFPS Scrim: Brightness=" + brightness + " CalculatedAlpha=" + alpha);
+
+                if (hbmView.getVisibility() != View.VISIBLE) {
+                    hbmView.setVisibility(View.VISIBLE);
+                }
+
+                if (Math.abs(hbmParams.alpha - alpha) > 0.001f) {
+                    hbmParams.alpha = alpha;
+                    mWindowManager.updateViewLayout(hbmView, hbmParams);
+                }
+            }
+        }
+
         Trace.endAsyncSection("UdfpsController.e2e.onPointerDown", 0);
 
         final View view = mOverlay.getTouchOverlay();
@@ -1196,7 +1162,12 @@ public class UdfpsController implements DozeReceiver, Dumpable {
         }
         mOnFingerDown = false;
 
-	updateUdfpsNodes("0");
+        if (mUseMtkGhbmDimming && mOverlay != null) {
+            View hbmView = mOverlay.getHbmView();
+            if (hbmView != null) {
+                hbmView.setVisibility(View.GONE);
+            }
+        }
 
         unconfigureDisplay(view);
         cancelAodSendFingerUpAction();
