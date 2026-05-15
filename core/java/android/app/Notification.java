@@ -7172,7 +7172,7 @@ public class Notification implements Parcelable
             if (emphasizedMode) {
                 // change the background bgColor
                 CharSequence title = action.title;
-                int buttonFillColor = getColors(p).getSecondaryAccentColor();
+                int buttonFillColor = getColors(p).getPrimaryAccentColor();
                 if (tombstone) {
                     buttonFillColor = setAlphaComponentByFloatDimen(mContext,
                             ContrastColorUtil.resolveSecondaryColor(
@@ -7218,8 +7218,7 @@ public class Notification implements Parcelable
                 } else {
                     button.setTextViewText(R.id.action0, label);
                 }
-                int textColor = ContrastColorUtil.resolvePrimaryColor(mContext,
-                        buttonFillColor, mInNightMode);
+                int textColor = getColors(p).getBackgroundColor();
                 if (tombstone) {
                     textColor = setAlphaComponentByFloatDimen(mContext,
                             ContrastColorUtil.resolveSecondaryColor(
