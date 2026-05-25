@@ -14,6 +14,6 @@
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-  <solid android:color="?attr/colorAccentPrimary"/>
+  <solid android:color="@color/e_accent"/>
   <corners android:radius="28dp"/>
 </shape>
