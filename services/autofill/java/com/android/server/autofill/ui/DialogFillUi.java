@@ -236,7 +236,7 @@ final class DialogFillUi {
     private void setDismissButton(View decor) {
         final TextView noButton = decor.findViewById(R.id.autofill_dialog_no);
         // set "No thinks" by default
-        noButton.setText(R.string.autofill_save_no);
+        noButton.setText(R.string.e_autofill_dismiss);
         noButton.setOnClickListener((v) -> mCallback.onDismissed());
     }
 

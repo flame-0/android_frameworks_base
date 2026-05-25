@@ -97,8 +97,9 @@
             android:paddingTop="0dp"
             android:paddingBottom="0dp"
             android:minWidth="0dp"
+            android:textColor="@color/e_accent"
             style="?android:attr/borderlessButtonStyle"
-            android:text="@string/autofill_save_no">
+            android:text="@string/e_autofill_dismiss">
         </Button>
 
         <Space
