@@ -247,7 +247,7 @@ final class SaveUi {
         mType = info.getType();
 
         if ((mType & SaveInfo.SAVE_DATA_TYPE_PASSWORD) != 0) {
-            types.add(context.getString(R.string.autofill_save_type_password));
+            types.add(context.getString(R.string.e_autofill_save_type_password));
         }
         if ((mType & SaveInfo.SAVE_DATA_TYPE_ADDRESS) != 0) {
             types.add(context.getString(R.string.autofill_save_type_address));
@@ -341,7 +341,7 @@ final class SaveUi {
                 break;
             case SaveInfo.NEGATIVE_BUTTON_STYLE_CANCEL:
             default:
-                noButton.setText(R.string.autofill_save_no);
+                noButton.setText(R.string.e_autofill_dismiss);
         }
         noButton.setOnClickListener((v) -> mListener.onCancel(info.getNegativeActionListener()));
 
