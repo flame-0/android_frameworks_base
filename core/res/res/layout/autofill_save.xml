@@ -103,8 +103,9 @@
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="4dp"
                 android:minWidth="0dp"
+                android:textColor="@color/e_accent"
                 style="?android:attr/borderlessButtonStyle"
-                android:text="@string/autofill_save_no">
+                android:text="@string/e_autofill_discard">
             </Button>
 
             <Space

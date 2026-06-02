@@ -1542,7 +1542,7 @@ please see styles_device_defaults.xml.
     </style>
     <!-- @hide Tonal button for Autofill half screen dialog -->
     <style name="AutofillHalfSheetTonalButton" parent="AutofillHalfSheetButton">
-        <item name="textColor">?attr/textColorPrimary</item>
+        <item name="textColor">@color/e_background</item>
         <item name="background">@drawable/btn_tonal</item>
         <item name="stateListAnimator">@null</item>
     </style>
