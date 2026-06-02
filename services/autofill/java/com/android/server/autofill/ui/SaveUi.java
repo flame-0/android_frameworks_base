@@ -341,7 +341,7 @@ final class SaveUi {
                 break;
             case SaveInfo.NEGATIVE_BUTTON_STYLE_CANCEL:
             default:
-                noButton.setText(R.string.e_autofill_dismiss);
+                noButton.setText(R.string.e_autofill_discard);
         }
         noButton.setOnClickListener((v) -> mListener.onCancel(info.getNegativeActionListener()));
 
