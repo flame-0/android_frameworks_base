@@ -99,7 +99,7 @@
             android:minWidth="0dp"
             android:textColor="@color/e_accent"
             style="?android:attr/borderlessButtonStyle"
-            android:text="@string/e_autofill_dismiss">
+            android:text="@string/autofill_save_no">
         </Button>
 
         <Space

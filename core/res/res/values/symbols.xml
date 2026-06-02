@@ -3765,7 +3765,7 @@
   <java-symbol type="string" name="autofill_save_title_with_3types" />
   <java-symbol type="string" name="autofill_save_yes" />
   <java-symbol type="string" name="autofill_save_no" />
-  <java-symbol type="string" name="e_autofill_dismiss" />
+  <java-symbol type="string" name="e_autofill_discard" />
   <java-symbol type="string" name="autofill_save_notnow" />
   <java-symbol type="string" name="autofill_save_never" />
   <java-symbol type="string" name="autofill_save_type_password" />
