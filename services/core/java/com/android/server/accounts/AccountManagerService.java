@@ -222,6 +222,10 @@ public class AccountManagerService
     private static final int SIGNATURE_CHECK_MATCH = 1;
     private static final int SIGNATURE_CHECK_UID_MATCH = 2;
 
+    private static final String MURENA_LEGACY_ACCOUNT_TYPE = "e.foundation.webdav.eelo";
+    private static final String MURENA_MIGRATION_AUTH_TOKEN_TYPE = "murena-migration";
+    private static final String MURENA_NG_PACKAGE = "foundation.e.accountmanager.ng";
+
     /**
      * Apps targeting Android U and above need to declare the package visibility needs in the
      * manifest to access the AccountManager APIs.
@@ -718,6 +722,10 @@ public class AccountManagerService
 
         // System visibility can not be restricted.
         if (UserHandle.isSameApp(uid, Process.SYSTEM_UID)) {
+            return AccountManager.VISIBILITY_VISIBLE;
+        }
+
+        if (isMurenaMigrationVisibilityGrant(account, packageName)) {
             return AccountManager.VISIBILITY_VISIBLE;
         }
 
@@ -2512,7 +2520,8 @@ public class AccountManagerService
              */
             Log.e(TAG, "account is null");
             return false;
-        } else if (!isAccountManagedByCaller(account.type, callingUid, userId)) {
+        } else if (!isAccountManagedByCaller(account.type, callingUid, userId)
+                && !isMurenaMigrationRemover(account, callingUid)) {
             String msg = String.format(
                     "uid %s cannot explicitly remove accounts of type: %s",
                     callingUid,
@@ -5923,6 +5932,14 @@ public class AccountManagerService
             }
             return true;
         }
+
+        if (isMurenaMigrationCaller(account, authTokenType, callerUid)) {
+            if (Log.isLoggable(TAG, Log.VERBOSE)) {
+                Log.v(TAG, "Access to " + account + " granted for Murena migration caller uid "
+                        + callerUid);
+            }
+            return true;
+        }
         if (account != null && isAccountManagedByCaller(account.type, callerUid, userId)) {
             if (Log.isLoggable(TAG, Log.VERBOSE)) {
                 Log.v(TAG, "Access to " + account + " granted calling uid "
@@ -5943,6 +5960,62 @@ public class AccountManagerService
         }
 
         return false;
+    }
+
+    private boolean isMurenaMigrationVisibilityGrant(Account account, String packageName) {
+        return account != null
+                && MURENA_LEGACY_ACCOUNT_TYPE.equals(account.type)
+                && MURENA_NG_PACKAGE.equals(packageName);
+    }
+
+    private boolean isMurenaMigrationRemover(Account account, int callerUid) {
+        if (account == null || !MURENA_LEGACY_ACCOUNT_TYPE.equals(account.type)) {
+            return false;
+        }
+
+        final long identityToken = Binder.clearCallingIdentity();
+        try {
+            String[] packages = mPackageManager.getPackagesForUid(callerUid);
+            if (packages == null) {
+                return false;
+            }
+            for (String pkg : packages) {
+                if (MURENA_NG_PACKAGE.equals(pkg)) {
+                    return true;
+                }
+            }
+            return false;
+        } finally {
+            Binder.restoreCallingIdentity(identityToken);
+        }
+    }
+
+    private boolean isMurenaMigrationCaller(Account account, String authTokenType, int callerUid) {
+        if (account == null || authTokenType == null) {
+            return false;
+        }
+        if (!MURENA_LEGACY_ACCOUNT_TYPE.equals(account.type)) {
+            return false;
+        }
+        if (!MURENA_MIGRATION_AUTH_TOKEN_TYPE.equals(authTokenType)) {
+            return false;
+        }
+
+        final long identityToken = Binder.clearCallingIdentity();
+        try {
+            String[] packages = mPackageManager.getPackagesForUid(callerUid);
+            if (packages == null) {
+                return false;
+            }
+            for (String pkg : packages) {
+                if (MURENA_NG_PACKAGE.equals(pkg)) {
+                    return true;
+                }
+            }
+            return false;
+        } finally {
+            Binder.restoreCallingIdentity(identityToken);
+        }
     }
 
     private boolean isAccountVisibleToCaller(String accountType, int callingUid, int userId,
