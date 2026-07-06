@@ -76,6 +76,8 @@ public final class SELinuxMMAC {
     private static final List<File> sMacPermissions = new ArrayList<>();
 
     private static final String DEFAULT_SEINFO = "default";
+    private static final String GOOGLE_PLAY_SERVICES_PACKAGE = "com.google.android.gms";
+    private static final String GOOGLE_PLAY_STORE_PACKAGE = "com.android.vending";
 
     // Append privapp to existing seinfo label
     private static final String PRIVILEGED_APP_STR = ":privapp";
@@ -449,6 +451,12 @@ public final class SELinuxMMAC {
         }
 
         if (seInfo == null) {
+            seInfo = DEFAULT_SEINFO;
+        }
+
+        if ((GOOGLE_PLAY_SERVICES_PACKAGE.equals(pkg.getPackageName())
+                || GOOGLE_PLAY_STORE_PACKAGE.equals(pkg.getPackageName()))
+                && "platform".equals(seInfo)) {
             seInfo = DEFAULT_SEINFO;
         }
 
