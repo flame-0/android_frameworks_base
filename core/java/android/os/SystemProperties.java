@@ -56,6 +56,8 @@ import java.util.HashMap;
 public class SystemProperties {
     private static final String TAG = "SystemProperties";
     private static final boolean TRACK_KEY_ACCESS = false;
+    private static final String PACKAGE_GMS = "com.google.android.gms";
+    private static final String PACKAGE_VENDING = "com.android.vending";
 
     /**
      * Android O removed the property name length limit, but com.amazon.kindle 7.8.1.5
@@ -148,6 +150,8 @@ public class SystemProperties {
     @SystemApi
     public static String get(@NonNull String key) {
         if (TRACK_KEY_ACCESS) onKeyAccess(key);
+        String override = getGmsIntegrityPropertyOverride(key);
+        if (override != null) return override;
         return native_get(key);
     }
 
@@ -164,6 +168,8 @@ public class SystemProperties {
     @SystemApi
     public static String get(@NonNull String key, @Nullable String def) {
         if (TRACK_KEY_ACCESS) onKeyAccess(key);
+        String override = getGmsIntegrityPropertyOverride(key);
+        if (override != null) return override;
         return native_get(key, def);
     }
 
@@ -179,6 +185,14 @@ public class SystemProperties {
     @SystemApi
     public static int getInt(@NonNull String key, int def) {
         if (TRACK_KEY_ACCESS) onKeyAccess(key);
+        String override = getGmsIntegrityPropertyOverride(key);
+        if (override != null) {
+            try {
+                return Integer.parseInt(override);
+            } catch (NumberFormatException ignored) {
+                return def;
+            }
+        }
         return native_get_int(key, def);
     }
 
@@ -194,6 +208,14 @@ public class SystemProperties {
     @SystemApi
     public static long getLong(@NonNull String key, long def) {
         if (TRACK_KEY_ACCESS) onKeyAccess(key);
+        String override = getGmsIntegrityPropertyOverride(key);
+        if (override != null) {
+            try {
+                return Long.parseLong(override);
+            } catch (NumberFormatException ignored) {
+                return def;
+            }
+        }
         return native_get_long(key, def);
     }
 
@@ -214,7 +236,108 @@ public class SystemProperties {
     @SystemApi
     public static boolean getBoolean(@NonNull String key, boolean def) {
         if (TRACK_KEY_ACCESS) onKeyAccess(key);
+        String override = getGmsIntegrityPropertyOverride(key);
+        if (override != null) {
+            if ("1".equals(override) || "true".equals(override) || "y".equals(override)
+                    || "yes".equals(override) || "on".equals(override)) {
+                return true;
+            }
+            if ("0".equals(override) || "false".equals(override) || "n".equals(override)
+                    || "no".equals(override) || "off".equals(override)) {
+                return false;
+            }
+            return def;
+        }
         return native_get_boolean(key, def);
+    }
+
+    private static boolean isGmsIntegrityProcess() {
+        String processName = Process.myProcessName();
+        return PACKAGE_VENDING.equals(processName)
+                || PACKAGE_GMS.equals(processName)
+                || (processName != null && processName.startsWith(PACKAGE_GMS + ":"));
+    }
+
+    @Nullable
+    private static String getGmsIntegrityPropertyOverride(@Nullable String key) {
+        if (key == null || !isGmsIntegrityProcess()) return null;
+        switch (key) {
+            case "ro.build.fingerprint":
+                return "google/oriole_beta/oriole:CANARY/ZP11.260515.009/15513807:user/release-keys";
+            case "ro.build.id":
+                return "ZP11.260515.009";
+            case "ro.build.display.id":
+                return "ZP11.260515.009";
+            case "ro.build.version.release":
+            case "ro.build.version.release_or_codename":
+            case "ro.build.version.release_or_preview_display":
+                return "CANARY";
+            case "ro.build.version.incremental":
+                return "15513807";
+            case "ro.build.version.security_patch":
+                return "2026-05-01";
+            case "ro.build.version.sdk":
+                return "36";
+            case "ro.build.version.preview_sdk":
+                return "0";
+            case "ro.build.version.preview_sdk_fingerprint":
+                return "";
+            case "ro.build.version.codename":
+                return "REL";
+            case "ro.build.type":
+                return "user";
+            case "ro.build.tags":
+                return "release-keys";
+            case "ro.debuggable":
+                return "0";
+            case "ro.secure":
+                return "1";
+            case "ro.product.brand":
+            case "ro.product.product.brand":
+            case "ro.product.system.brand":
+            case "ro.product.vendor.brand":
+                return "google";
+            case "ro.product.manufacturer":
+            case "ro.product.product.manufacturer":
+            case "ro.product.system.manufacturer":
+            case "ro.product.vendor.manufacturer":
+                return "Google";
+            case "ro.product.model":
+            case "ro.product.product.model":
+            case "ro.product.system.model":
+            case "ro.product.vendor.model":
+                return "Pixel 6";
+            case "ro.product.device":
+            case "ro.product.product.device":
+            case "ro.product.system.device":
+            case "ro.product.vendor.device":
+                return "oriole";
+            case "ro.product.name":
+            case "ro.product.product.name":
+            case "ro.product.system.name":
+            case "ro.product.vendor.name":
+                return "oriole_beta";
+            case "ro.product.board":
+            case "ro.hardware":
+            case "ro.boot.hardware":
+                return "oriole";
+            case "ro.product.first_api_level":
+            case "ro.vendor.api_level":
+                return "32";
+            case "ro.boot.verifiedbootstate":
+                return "green";
+            case "ro.boot.vbmeta.device_state":
+                return "locked";
+            case "ro.boot.flash.locked":
+                return "1";
+            case "ro.boot.veritymode":
+                return "enforcing";
+            case "ro.boot.warranty_bit":
+            case "ro.oem_unlock_supported":
+                return "0";
+            default:
+                return null;
+        }
     }
 
     /**
