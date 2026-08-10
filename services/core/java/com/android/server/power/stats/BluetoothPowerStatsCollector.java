@@ -83,6 +83,9 @@ public class BluetoothPowerStatsCollector extends PowerStatsCollector {
     private long mLastTxTime;
     private long mLastIdleTime;
 
+    private static final int MAX_CONSECUTIVE_FAILURES = 3;
+    private int mConsecutiveFailures;
+
     private static class UidStats {
         public long rxCount;
         public long lastRxCount;
@@ -192,7 +195,11 @@ public class BluetoothPowerStatsCollector extends PowerStatsCollector {
             activityInfo = immediateFuture.get(BLUETOOTH_ACTIVITY_REQUEST_TIMEOUT,
                     TimeUnit.MILLISECONDS);
         } catch (Exception e) {
-            Slog.e(TAG, "Cannot acquire BluetoothActivityEnergyInfo", e);
+            if (++mConsecutiveFailures == MAX_CONSECUTIVE_FAILURES) {
+                Slog.e(TAG, "Cannot acquire BluetoothActivityEnergyInfo, disabling collection",
+                        e);
+                setEnabled(false);
+            }
             activityInfo = null;
         }
 
