@@ -603,7 +603,7 @@ public final class TelephonyPermissions {
      */
     @RequiresPermission(Manifest.permission.ACCESS_LAST_KNOWN_CELL_ID)
     public static boolean checkLastKnownCellIdAccessPermission(Context context) {
-        return context.checkCallingOrSelfPermission(Manifest.permission.ACCESS_LAST_KNOWN_CELL_ID)
+        return context.checkCallingOrSelfPermission("com.android.phone.permission.ACCESS_LAST_KNOWN_CELL_ID")
                 == PackageManager.PERMISSION_GRANTED;
     }
 
