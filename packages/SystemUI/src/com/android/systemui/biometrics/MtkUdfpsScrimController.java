@@ -36,6 +36,8 @@ public class MtkUdfpsScrimController {
 
     private final Context mContext;
 
+    private static final float MIN_HBM_ALPHA = 0.0039215684f;
+
     public MtkUdfpsScrimController(Context context) {
         mContext = context;
     }
@@ -66,7 +68,7 @@ public class MtkUdfpsScrimController {
         Log.d("MtkUdfpsScrimController", "Alpha Value: " + alpha);
 
         // Ensure we stay in bounds
-        return Math.max(0.0f, Math.min(1.0f, alpha));
+        return Math.max(MIN_HBM_ALPHA, Math.min(1.0f, alpha));
     }
 
     public int getSystemBrightness() {
