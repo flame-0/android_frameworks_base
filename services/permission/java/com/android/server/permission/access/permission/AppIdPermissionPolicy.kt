@@ -963,8 +963,8 @@ class AppIdPermissionPolicy : SchemePolicy() {
         val requestingPackageStates = MutableIndexedList<PackageState>()
         var hasMissingPackage = false
         packageNames.forEachIndexed { _, packageName ->
-            val packageState = newState.externalState.packageStates[packageName]!!
-            val androidPackage = packageState.androidPackage
+            val packageState = newState.packageStateIfStillTracked(packageName)
+            val androidPackage = packageState?.androidPackage
             if (androidPackage != null) {
                 if (permissionName in androidPackage.requestedPermissions) {
                     requestingPackageStates += packageState
@@ -1566,6 +1566,9 @@ class AppIdPermissionPolicy : SchemePolicy() {
             }
         }
 
+    private fun AccessState.packageStateIfStillTracked(packageName: String): PackageState? =
+        externalState.packageStates[packageName]
+
     private inline fun MutateStateScope.anyPackageInAppId(
         appId: Int,
         state: AccessState = newState,
@@ -1573,7 +1576,8 @@ class AppIdPermissionPolicy : SchemePolicy() {
     ): Boolean {
         val packageNames = state.externalState.appIdPackageNames[appId]!!
         return packageNames.anyIndexed { _, packageName ->
-            val packageState = state.externalState.packageStates[packageName]!!
+            val packageState =
+                state.packageStateIfStillTracked(packageName) ?: return@anyIndexed false
             packageState.androidPackage != null && predicate(packageState)
         }
     }
@@ -1585,7 +1589,8 @@ class AppIdPermissionPolicy : SchemePolicy() {
     ) {
         val packageNames = state.externalState.appIdPackageNames[appId]!!
         packageNames.forEachIndexed { _, packageName ->
-            val packageState = state.externalState.packageStates[packageName]!!
+            val packageState =
+                state.packageStateIfStillTracked(packageName) ?: return@forEachIndexed
             if (packageState.androidPackage != null) {
                 action(packageState)
             }
@@ -1601,8 +1606,8 @@ class AppIdPermissionPolicy : SchemePolicy() {
     ): Int {
         val packageNames = state.externalState.appIdPackageNames[appId]!!
         return packageNames.reduceIndexed(initialValue) { value, _, packageName ->
-            val packageState = state.externalState.packageStates[packageName]!!
-            if (packageState.androidPackage != null) {
+            val packageState = state.packageStateIfStillTracked(packageName)
+            if (packageState?.androidPackage != null) {
                 accumulator(value, packageState)
             } else {
                 value
