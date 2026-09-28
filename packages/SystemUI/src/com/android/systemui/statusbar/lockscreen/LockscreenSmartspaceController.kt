@@ -515,10 +515,10 @@ constructor(
             UserHandle.USER_ALL,
         )
         contentResolver.registerContentObserver(
-                secureSettings.getUriFor(MEDIA_CONTROLS_LOCK_SCREEN),
-                true,
-                settingsObserver,
-                UserHandle.USER_ALL,
+            secureSettings.getUriFor(MEDIA_CONTROLS_LOCK_SCREEN),
+            true,
+            settingsObserver,
+            UserHandle.USER_ALL,
         )
         configurationController.addCallback(configChangeListener)
         statusBarStateController.addCallback(statusBarStateListener)

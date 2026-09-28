@@ -1514,8 +1514,6 @@ public class UsbService extends IUsbManager.Stub {
      */
     @VisibleForTesting
     class StrongAuthTracker extends LockPatternUtils.StrongAuthTracker {
-        private static final IUsbOperationInternal sDefaultOperation =
-                new IUsbOperationInternal.Default();
         private boolean mLockdownModeStatus;
         private UserManagerInternal mUserManagerInternal;
 
@@ -1536,20 +1534,20 @@ public class UsbService extends IUsbManager.Stub {
             mLockdownModeStatus = lockDownTriggeredByUser;
             /*
              * TODO(b/500854486)
-            * Since entering guest mode or switching to non-main user from lockscreen may not
-            * require auth, USB should not be enabled for non-main users. Should remove user switch
-            * access when device is locked down as a follow up.
-            *
-            * For now, we will only re-enable USB for the main user when the device is unlocked.
-            * Secondary users will not have USB enabled even if the device is unlocked, this is
-            * a temporary solution until we remove user switch access from lockscreen under lockdown
-            * mode.
-            */
-            if(lockDownTriggeredByUser || mUserManagerInternal.getMainUserId() == userId) {
+             * Since entering guest mode or switching to non-main user from lockscreen may not
+             * require auth, USB should not be enabled for non-main users. Should remove user switch
+             * access when device is locked down as a follow up.
+             *
+             * For now, we will only re-enable USB for the main user when the device is unlocked.
+             * Secondary users will not have USB enabled even if the device is unlocked, this is
+             * a temporary solution until we remove user switch access from lockscreen under lockdown
+             * mode.
+             */
+            if (lockDownTriggeredByUser || mUserManagerInternal.getMainUserId() == userId) {
                 for (UsbPort port: mPortManager.getPorts()) {
                     enableUsbDataInternal(port.getId(), !lockDownTriggeredByUser,
                         STRONG_AUTH_OPERATION_ID,
-                        sDefaultOperation,
+                        new IUsbOperationInternal.Default(),
                         UsbManagerInternal.OS_USB_DISABLE_REASON_LOCKDOWN_MODE,
                         true);
                 }
