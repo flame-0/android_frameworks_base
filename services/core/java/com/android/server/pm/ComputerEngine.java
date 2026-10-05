@@ -1491,10 +1491,6 @@ public class ComputerEngine implements Computer {
     public static native boolean isDebuggable();
 
     public static boolean isMicrogSigned(AndroidPackage p) {
-        if (!isDebuggable()) {
-            Slog.v(TAG, "Detected user build for microg spoofing");
-        }
-
         // Following apps are shipped as system apps:
         // * com.android.vending - FakeStore
         // * com.google.android.gms - GmsCore
