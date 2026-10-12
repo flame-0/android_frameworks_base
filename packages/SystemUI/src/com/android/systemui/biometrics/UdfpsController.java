@@ -380,7 +380,9 @@ public class UdfpsController implements DozeReceiver, Dumpable {
                     }
                     mAcquiredReceived = true;
                     final View view = mOverlay.getTouchOverlay();
-                    unconfigureDisplay(view);
+                    if (!mUseMtkGhbmDimming || !mOnFingerDown) {
+                        unconfigureDisplay(view);
+                    }
                     tryAodSendFingerUp();
                 });
             }
