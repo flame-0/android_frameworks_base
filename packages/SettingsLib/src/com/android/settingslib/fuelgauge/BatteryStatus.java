@@ -34,8 +34,11 @@ import static android.os.OsProtoEnums.BATTERY_PLUGGED_NONE;
 import android.content.Context;
 import android.content.Intent;
 import android.os.BatteryManager;
+import android.os.UserHandle;
 
 import com.android.settingslib.R;
+
+import lineageos.providers.LineageSettings;
 
 import java.util.Optional;
 
@@ -157,6 +160,10 @@ public class BatteryStatus {
 
     /** Return current charging speed is fast, slow or normal. */
     public final int getChargingSpeed(Context context) {
+        if (isChargeLimitedBySetting(context)) {
+            return maxChargingWattage <= 0 ? CHARGING_UNKNOWN : CHARGING_SLOWLY;
+        }
+
         final int slowThreshold = context.getResources().getInteger(
                 R.integer.config_chargingSlowlyThreshold);
         final int fastThreshold = context.getResources().getInteger(
@@ -394,6 +401,8 @@ public class BatteryStatus {
 
         if (maxChargingMicroWatt <= 0) {
             return CHARGING_UNKNOWN;
+        } else if (isChargeLimitedBySetting(context)) {
+            return CHARGING_SLOWLY;
         } else if (maxChargingMicroWatt
                 < context.getResources().getInteger(R.integer.config_chargingSlowlyThreshold)) {
             return CHARGING_SLOWLY;
@@ -425,6 +434,12 @@ public class BatteryStatus {
         } else {
             return -1;
         }
+    }
+
+    private static boolean isChargeLimitedBySetting(Context context) {
+        // The broadcast reports the charger's power, not the limit. 1 == FastChargeMode.NONE (slow)
+        return LineageSettings.System.getIntForUser(context.getContentResolver(),
+                LineageSettings.System.FAST_CHARGE_MODE, 0, UserHandle.USER_CURRENT) == 1;
     }
 
     private static int getFastChargingThresholdResId() {

@@ -23,7 +23,7 @@ android_library {
         "guava",
         "zxing-core",
         "usertypelib",
-
+        "org.lineageos.platform.internal",
         "//frameworks/libs/systemui:iconloader",
         "WifiTrackerLibRes",
         "setupdesign",
