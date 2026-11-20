@@ -54,4 +54,7 @@
     <color name="settingslib_spinner_title_color">@color/settingslib_materialColorOnPrimaryContainer</color>
     <!-- The text color of dropdown item title -->
     <color name="settingslib_spinner_dropdown_color">@color/settingslib_materialColorOnPrimaryContainer</color>
+    <color name="settingslib_e_page_background">@color/settingslib_materialColorSurface</color>
+    <color name="settingslib_e_card_background">@color/settingslib_materialColorSurfaceContainerHigh</color>
+    <color name="settingslib_e_back_button_background">@color/settingslib_materialColorSurfaceContainerHighest</color>
 </resources>

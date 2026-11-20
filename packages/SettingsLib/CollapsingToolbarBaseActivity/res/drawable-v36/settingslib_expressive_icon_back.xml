@@ -19,7 +19,7 @@
     <item>
         <shape>
             <size android:width="40dp" android:height="40dp" />
-            <solid android:color="@color/settingslib_materialColorSurfaceContainerHighest" />
+            <solid android:color="@color/settingslib_e_back_button_background" />
             <corners
                 android:radius="100dp" />
         </shape>

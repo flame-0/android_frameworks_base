@@ -248,9 +248,8 @@ private fun IconButton(actionButton: ActionButton) {
         // to prevent highlight the wrong button.
         interactionSource = remember(actionButton) { MutableInteractionSource() },
         colors = IconButtonDefaults.filledIconButtonColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-            disabledContainerColor = MaterialTheme.colorScheme.surface,
+            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+            contentColor = MaterialTheme.colorScheme.primary,
         ),
     ) {
         Icon(

@@ -17,6 +17,7 @@
 package com.android.settingslib.spa.widget.scaffold
 
 import androidx.appcompat.R
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Clear
@@ -56,7 +57,9 @@ private fun BackAction(contentDescription: String, onClick: () -> Unit) {
         FilledTonalIconButton(
             onClick = onClick, shape = IconButtonDefaults.smallRoundShape,
             colors = IconButtonDefaults.filledTonalIconButtonColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                containerColor =
+                    if (isSystemInDarkTheme()) MaterialTheme.colorScheme.surfaceContainerHigh
+                    else MaterialTheme.colorScheme.surfaceContainerHighest,
             )
         ) {
             ArrowBack(contentDescription)

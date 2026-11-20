@@ -33,9 +33,9 @@
 
     <style name="SettingsLibSectionButtonStyle.Expressive"
         parent="@style/SettingsLibButtonStyle.Expressive.Filled.Large">
-        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:textColor">@color/settingslib_materialColorOnSecondaryContainer</item>
         <item name="backgroundTint">@color/settingslib_section_button_background</item>
-        <item name="iconTint">?android:attr/textColorPrimary</item>
+        <item name="iconTint">@color/settingslib_materialColorPrimary</item>
     </style>
 
     <style name="SettingsLibNumberButtonStyle.Number"

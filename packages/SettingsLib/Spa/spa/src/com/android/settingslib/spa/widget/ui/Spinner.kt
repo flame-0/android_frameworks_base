@@ -118,6 +118,7 @@ fun Spinner(options: List<SpinnerOption>, selectedId: Int?, setId: (id: Int) -> 
                         .padding(horizontal = SettingsSpace.extraSmall4),
                 offset = DpOffset(0.dp, SettingsSpace.extraSmall2),
                 shape = SettingsShape.CornerLarge1,
+                containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
             ) {
                 val contentDesOfSelected = stringResource(R.string.spa_spinner_selected_item)
                 for (option in options) {

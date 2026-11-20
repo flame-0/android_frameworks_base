@@ -17,6 +17,6 @@
 
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_enabled="false"
-        android:alpha="@dimen/material_emphasis_disabled_background" android:color="@color/settingslib_materialColorSurfaceBright"/>
-    <item android:color="@color/settingslib_materialColorSurfaceBright" />
+        android:alpha="@dimen/material_emphasis_disabled_background" android:color="@color/settingslib_materialColorSecondaryContainer"/>
+    <item android:color="@color/settingslib_materialColorSecondaryContainer" />
 </selector>

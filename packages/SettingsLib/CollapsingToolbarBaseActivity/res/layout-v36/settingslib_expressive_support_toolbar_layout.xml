@@ -25,9 +25,11 @@
         android:fitsSystemWindows="true"
         android:outlineAmbientShadowColor="@android:color/transparent"
         android:outlineSpotShadowColor="@android:color/transparent"
-        android:background="@android:color/transparent"
+        android:background="@color/settingslib_e_page_background"
         android:touchscreenBlocksFocus="false"
         app:expanded="false"
+        app:liftOnScroll="true"
+        app:liftOnScrollColor="@color/settingslib_materialColorSurfaceContainer"
         android:theme="@style/SettingsLibTheme.CollapsingToolbar.Expressive">
 
         <com.google.android.material.appbar.CollapsingToolbarLayout
