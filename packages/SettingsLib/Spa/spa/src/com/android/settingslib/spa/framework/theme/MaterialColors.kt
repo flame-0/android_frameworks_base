@@ -33,8 +33,15 @@ internal fun materialColorScheme(isDarkTheme: Boolean): ColorScheme {
     return remember(isDarkTheme) {
         when {
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-                if (isDarkTheme) dynamicDarkColorScheme(context)
-                else dynamicLightColorScheme(context)
+                val scheme =
+                    if (isDarkTheme) dynamicDarkColorScheme(context)
+                    else dynamicLightColorScheme(context)
+                val card = scheme.surfaceContainerHigh
+                scheme.copy(
+                    surfaceContainerHigh = card,
+                    surfaceBright = card,
+                    surfaceVariant = card,
+                )
             }
             isDarkTheme -> darkColorScheme()
             else -> lightColorScheme()
@@ -50,4 +57,4 @@ val ColorScheme.surfaceTone: Color
 
 /** The overall background color in Settings. */
 val ColorScheme.settingsBackground: Color
-    get() = surfaceContainer
+    get() = surface

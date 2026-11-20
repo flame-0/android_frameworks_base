@@ -468,7 +468,7 @@
         <item name="android:layout_marginEnd">@dimen/settingslib_expressive_space_extrasmall4</item>
         <item name="android:background">@drawable/settingslib_expressive_button_background_outline</item>
         <item name="backgroundTint">@color/settingslib_materialColorOutlineVariant</item>
-        <item name="android:textColor">@color/settingslib_materialColorPrimary</item>
+        <item name="android:textColor">@color/settingslib_materialColorOnSurfaceVariant</item>
     </style>
 
     <style name="SettingslibSliderStyle.Expressive" parent="">

@@ -23,6 +23,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -58,7 +59,11 @@ fun MoreOptionsAction(
     var expanded by rememberSaveable { mutableStateOf(false) }
     MoreOptionsActionButton { expanded = true }
     val onDismiss = { expanded = false }
-    DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
+    DropdownMenu(
+        expanded = expanded,
+        onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+    ) {
         val moreOptionsScope = remember(this) {
             object : MoreOptionsScope() {
                 override fun dismiss() {

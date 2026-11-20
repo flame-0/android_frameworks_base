@@ -190,11 +190,11 @@ private fun Title(title: String, maxLines: Int = Int.MAX_VALUE, paddingStart: Dp
 private fun topAppBarColors() =
     if (isSpaExpressiveEnabled) {
         TopAppBarColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            containerColor = MaterialTheme.colorScheme.settingsBackground,
             scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
             navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
             titleContentColor = MaterialTheme.colorScheme.onSurface,
-            actionIconContentColor = MaterialTheme.colorScheme.primary,
+            actionIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     } else {
         TopAppBarColors(
@@ -300,7 +300,7 @@ private fun SingleRowTopAppBar(
     // Compose a Surface with a TopAppBarLayout content.
     Box(
         modifier =
-            Modifier.drawBehind { drawRect(color = colors.scrolledContainerColor) }
+            Modifier.drawBehind { drawRect(color = colors.containerColor) }
                 .semantics { isTraversalGroup = true }
                 .pointerInput(Unit) {}
     ) {

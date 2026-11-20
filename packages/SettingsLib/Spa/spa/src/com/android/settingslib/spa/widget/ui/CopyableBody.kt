@@ -60,6 +60,7 @@ fun CopyableBody(body: String) {
             expanded = expanded,
             onDismissRequest = { expanded = false },
             offset = dpOffset,
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
         ) {
             DropdownMenuTitle(body)
             DropdownMenuCopy(body) { expanded = false }
