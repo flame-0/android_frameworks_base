@@ -20,6 +20,7 @@ android_library {
         "androidx.sqlite_sqlite",
         "guava",
         "zxing-core",
+        "org.lineageos.platform.internal",
 
         "//frameworks/libs/systemui:iconloader",
         "WifiTrackerLibRes",
