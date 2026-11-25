@@ -83,7 +83,7 @@ constructor(
                             if (isEnabled) {
                                 com.android.internal.R.color.materialColorOnPrimary
                             } else {
-                                com.android.internal.R.color.materialColorOnSurface
+                                com.android.internal.R.color.materialColorOnSurfaceVariant
                             }
                         )
                     )

@@ -73,14 +73,14 @@ fun VolumePanelButton(
                 when {
                     !isEnabled -> MaterialTheme.colorScheme.surfaceContainerHighest
                     isActive -> MaterialTheme.colorScheme.primary
-                    else -> MaterialTheme.colorScheme.surfaceContainerHigh
+                    else -> MaterialTheme.colorScheme.surfaceContainer
                 },
             shape = RoundedCornerShape(28.dp),
             contentColor =
                 when {
                     !isEnabled -> MaterialTheme.colorScheme.outline
                     isActive -> MaterialTheme.colorScheme.onPrimary
-                    else -> MaterialTheme.colorScheme.onSurface
+                    else -> MaterialTheme.colorScheme.onSurfaceVariant
                 },
             onClick = { onClick(it) },
         ) {

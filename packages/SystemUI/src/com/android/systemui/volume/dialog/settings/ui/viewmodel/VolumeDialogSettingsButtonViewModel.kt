@@ -83,7 +83,7 @@ constructor(
     @SuppressLint("UseCompatLoadingForDrawables")
     private val drawables: Flow<Drawables> =
         flow {
-                val color = context.getColor(internalR.color.materialColorPrimary)
+                val color = context.getColor(internalR.color.materialColorOnSurfaceVariant)
                 emit(
                     Drawables(
                         start =

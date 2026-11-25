@@ -1606,6 +1606,7 @@
         <item name="android:layout_marginTop">2dp</item>
         <item name="android:layout_marginBottom">2dp</item>
         <item name="android:background">@drawable/grant_permissions_buttons_top</item>
+        <item name="android:textColor">@color/materialColorOnPrimary</item>
     </style>
 
     <style name="PermissionGrantButtonBottom"
@@ -1615,6 +1616,7 @@
         <item name="android:layout_marginTop">2dp</item>
         <item name="android:layout_marginBottom">2dp</item>
         <item name="android:background">@drawable/grant_permissions_buttons_bottom</item>
+        <item name="android:textColor">@color/materialColorOnPrimary</item>
     </style>
 
     <!-- Magnification styles -->
@@ -1681,9 +1683,7 @@
         <item name="android:textColor">@color/materialColorOnSurfaceVariant</item>
     </style>
 
-    <style name="Theme.PrivacyDialog" parent="@style/Theme.SystemUI.Dialog">
-        <item name="android:colorBackground">@color/materialColorSurfaceContainer</item>
-    </style>
+    <style name="Theme.PrivacyDialog" parent="@style/Theme.SystemUI.Dialog" />
 
     <style name="Theme.SystemUI.Dialog.StickyKeys" parent="@style/Theme.SystemUI.Dialog">
         <item name="android:colorBackground">@color/transparent</item>

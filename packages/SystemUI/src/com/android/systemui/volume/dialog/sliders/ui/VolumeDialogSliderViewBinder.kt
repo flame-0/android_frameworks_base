@@ -107,7 +107,8 @@ private fun VolumeDialogSlider(
         if (isVolumeDialogVertical) {
             SliderDefaults.colors(
                 activeTickColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                inactiveTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                inactiveTickColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                inactiveTrackColor = MaterialTheme.colorScheme.secondaryContainer,
                 disabledActiveTickColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                 disabledInactiveTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
             )

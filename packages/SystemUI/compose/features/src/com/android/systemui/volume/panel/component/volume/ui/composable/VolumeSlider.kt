@@ -256,7 +256,8 @@ object VolumeSliderColors {
             SliderDefaults.colors()
                 .copy(
                     activeTickColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    inactiveTrackColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    inactiveTickColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    inactiveTrackColor = MaterialTheme.colorScheme.secondaryContainer,
                     disabledActiveTickColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                     disabledInactiveTrackColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                 )
