@@ -16,7 +16,6 @@
 package com.android.systemui.media.dialog
 
 import android.app.Dialog
-import android.app.WallpaperColors
 import android.content.Context
 import android.content.res.ColorStateList
 import android.content.res.Configuration
@@ -39,7 +38,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.android.internal.logging.UiEvent
 import com.android.internal.logging.UiEventLogger
-import com.android.media.flags.Flags.enableMediaOutputSwitcherEntryPointTheming
 import com.android.systemui.broadcast.BroadcastSender
 import com.android.systemui.res.R
 import com.android.systemui.statusbar.phone.SystemUIDialog
@@ -238,22 +236,8 @@ constructor(
         val headerIcon = mMediaSwitchingController.getHeaderIcon()
         if (headerIcon != null) {
             val icon = headerIcon.toIcon(mContext)
-            val iconSupportsColorExtraction =
-                icon.type == Icon.TYPE_BITMAP || icon.type == Icon.TYPE_ADAPTIVE_BITMAP
-            val useSystemColors = enableMediaOutputSwitcherEntryPointTheming() && mUseSystemColors
-            if (!iconSupportsColorExtraction || useSystemColors) {
-                // icon doesn't support getBitmap, use default value for color scheme
-                updateButtonBackgroundColorFilter()
-                updateDialogBackgroundColor()
-            } else {
-                val config = mContext.resources.configuration
-                val currentNightMode = config.uiMode and Configuration.UI_MODE_NIGHT_MASK
-                val isDarkThemeOn = currentNightMode == Configuration.UI_MODE_NIGHT_YES
-                val wallpaperColors = WallpaperColors.fromBitmap(icon.getBitmap())
-                mMediaSwitchingController.updateCurrentColorScheme(wallpaperColors, isDarkThemeOn)
-                updateButtonBackgroundColorFilter()
-                updateDialogBackgroundColor()
-            }
+            updateButtonBackgroundColorFilter()
+            updateDialogBackgroundColor()
             mHeaderIcon.setVisibility(View.VISIBLE)
             mHeaderIcon.setImageIcon(icon)
         } else {
@@ -319,10 +303,10 @@ constructor(
         mDoneButton.background?.setTint(colorScheme.getPrimary())
         mDoneButton.setTextColor(colorScheme.getOnPrimary())
         mStopButton.background?.setTint(colorScheme.getOutlineVariant())
-        mStopButton.setTextColor(colorScheme.getPrimary())
+        mStopButton.setTextColor(colorScheme.getOnSurfaceVariant())
         mConnectDeviceButton.setTextColor(colorScheme.getOnSurfaceVariant())
         mConnectDeviceButton.setStrokeColor(ColorStateList.valueOf(colorScheme.getOutlineVariant()))
-        mConnectDeviceButton.setIconTint(ColorStateList.valueOf(colorScheme.getPrimary()))
+        mConnectDeviceButton.setIconTint(ColorStateList.valueOf(colorScheme.getOnSurfaceVariant()))
 
         mAudioSharingButton.setTextColor(
             getButtonColorStateList(

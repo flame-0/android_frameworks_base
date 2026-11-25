@@ -851,9 +851,9 @@
     <!-- Background color for Quick Settings tiles when they are in the inactive (off) state in light mode. This value can be overlaid at runtime by OverlayManager RROs. -->
     <color name="system_shade_inactive_light">#2F3035</color>
     <!-- Base layer color for blurred surface effects in light mode. This value can be overlaid at runtime by OverlayManager RROs. -->
-    <color name="system_surface_effect_0_light">#D9E2FF</color>
+    <color name="system_surface_effect_0_light">@color/e_surface_effect_0_light</color>
     <!-- Solid color fallback for unsupported devices that cannot render the blurred surface effect in light mode. This value can be overlaid at runtime by OverlayManager RROs. -->
-    <color name="system_surface_effect_0_fallback_light">#C0C6DC</color>
+    <color name="system_surface_effect_0_fallback_light">@color/e_surface_container_high_light</color>
     <!-- Second layer color for blurred surface effects in light mode. This value can be overlaid at runtime by OverlayManager RROs. -->
     <color name="system_surface_effect_1_light">@color/e_surface_effect_1_light</color>
     <!-- Third layer color for blurred surface effects in light mode. This value can be overlaid at runtime by OverlayManager RROs. -->
@@ -905,9 +905,9 @@
     <!-- Background color for Quick Settings tiles when they are in the inactive (off) state in dark mode. This value can be overlaid at runtime by OverlayManager RROs. -->
     <color name="system_shade_inactive_dark">#2F3035</color>
     <!-- Base layer color for blurred surface effects in dark mode. This value can be overlaid at runtime by OverlayManager RROs. -->
-    <color name="system_surface_effect_0_dark">#223050</color>
+    <color name="system_surface_effect_0_dark">@color/e_surface_effect_0_dark</color>
     <!-- Solid color fallback for unsupported devices that cannot render the blurred surface effect in dark mode. This value can be overlaid at runtime by OverlayManager RROs. -->
-    <color name="system_surface_effect_0_fallback_dark">#2A3042</color>
+    <color name="system_surface_effect_0_fallback_dark">@color/e_surface_container_lowest_dark</color>
     <!-- Second layer color for blurred surface effects in dark mode. This value can be overlaid at runtime by OverlayManager RROs. -->
     <color name="system_surface_effect_1_dark">@color/e_surface_effect_1_dark</color>
     <!-- Third layer color for blurred surface effects in dark mode. This value can be overlaid at runtime by OverlayManager RROs. -->
