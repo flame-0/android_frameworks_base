@@ -73,8 +73,8 @@ object KeyguardBouncerConstants {
     }
 
     object Color {
-        @JvmField val actionButtonText = colors.materialColorOnSecondaryContainer
-        @JvmField val actionButtonBg = colors.materialColorSecondaryContainer
+        @JvmField val actionButtonText = colors.materialColorOnPrimary
+        @JvmField val actionButtonBg = colors.materialColorPrimary
     }
 }
 
@@ -112,7 +112,7 @@ object PinBouncerConstants {
         val bgPressed = c(old = NUM_PAD_BACKGROUND_PRESSED, colors.materialColorPrimaryContainer)
         @JvmField
         val actionWithAutoConfirm = c(old = NUM_PAD_KEY, new = colors.materialColorOnSurface)
-        @JvmField val action = c(old = NUM_PAD_BUTTON, new = colors.materialColorOnSurface)
+        @JvmField val action = c(old = NUM_PAD_BUTTON, new = colors.materialColorOnPrimary)
     }
 
     object Animation {

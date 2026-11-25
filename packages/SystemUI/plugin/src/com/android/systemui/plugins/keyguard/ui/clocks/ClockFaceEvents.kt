@@ -69,8 +69,8 @@ data class ThemeConfig(
     fun getDefaultColor(context: Context): Int {
         return when {
             seedColor != null -> seedColor
-            isDarkTheme -> context.resources.getColor(android.R.color.system_accent1_100)
-            else -> context.resources.getColor(android.R.color.system_accent2_600)
+            isDarkTheme -> context.resources.getColor(android.R.color.white)
+            else -> context.resources.getColor(android.R.color.system_on_surface_light)
         }
     }
 
@@ -82,6 +82,6 @@ data class ThemeConfig(
                     false, // darkTheme is not used for palette generation
                 )
             colorScheme.accent1.s100
-        } ?: context.resources.getColor(android.R.color.system_accent1_100)
+        } ?: context.resources.getColor(android.R.color.white)
     }
 }
