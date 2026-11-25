@@ -474,7 +474,7 @@ constructor(
             background = background.mutate()
         } else if (!isAnimated) {
             setBackgroundResource(R.drawable.volume_ringer_item_bg)
-            setColorFilter(context.getColor(internalR.color.materialColorOnSurface))
+            setColorFilter(context.getColor(internalR.color.materialColorOnSurfaceVariant))
             background = background.mutate()
         }
         setOnClickListener {

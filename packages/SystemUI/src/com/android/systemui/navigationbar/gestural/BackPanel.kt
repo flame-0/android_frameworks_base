@@ -1,7 +1,6 @@
 package com.android.systemui.navigationbar.gestural
 
 import android.content.Context
-import android.content.res.Configuration
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
@@ -152,27 +151,10 @@ class BackPanel(context: Context, private val latencyTracker: LatencyTracker) : 
     internal fun updateArrowPaint(arrowThickness: Float) {
         arrowPaint.strokeWidth = arrowThickness
 
-        val isDeviceInNightTheme =
-            resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
-                Configuration.UI_MODE_NIGHT_YES
-
-        arrowPaint.color =
-            context.getColor(
-                if (isDeviceInNightTheme) {
-                    com.android.internal.R.color.materialColorOnSecondaryContainer
-                } else {
-                    com.android.internal.R.color.materialColorOnSecondaryFixed
-                }
-            )
+        arrowPaint.color = context.getColor(com.android.internal.R.color.materialColorOnPrimary)
 
         arrowBackgroundPaint.color =
-            context.getColor(
-                if (isDeviceInNightTheme) {
-                    com.android.internal.R.color.materialColorSecondaryContainer
-                } else {
-                    com.android.internal.R.color.materialColorSecondaryFixedDim
-                }
-            )
+            context.getColor(com.android.internal.R.color.materialColorPrimary)
     }
 
     inner class AnimatedFloat(

@@ -418,12 +418,12 @@ constructor(
     @ColorInt
     private fun getForegroundColor(active: Boolean) =
         if (active) context.getColor(com.android.internal.R.color.materialColorOnPrimaryFixed)
-        else context.getColor(com.android.internal.R.color.materialColorOnSurface)
+        else context.getColor(com.android.internal.R.color.materialColorOnSecondaryContainer)
 
     @ColorInt
     private fun getBackgroundColor(active: Boolean) =
         if (active) context.getColor(com.android.internal.R.color.materialColorPrimaryFixed)
-        else context.getColor(com.android.internal.R.color.materialColorSurfaceContainerHigh)
+        else context.getColor(com.android.internal.R.color.materialColorSecondaryContainer)
 
     private fun getMutableDrawable(@DrawableRes resId: Int) = context.getDrawable(resId)!!.mutate()
 
