@@ -16,7 +16,11 @@
 
 package com.android.systemui.bouncer.ui
 
+import android.app.ActivityManager
 import android.content.Context
+import android.os.SystemProperties
+import android.view.CrossWindowBlurListeners.CROSS_WINDOW_BLUR_SUPPORTED
+import android.view.WindowManager
 import com.android.systemui.Flags
 import com.android.systemui.bouncer.shared.constants.KeyguardBouncerConstants.ColorId.NUM_PAD_BACKGROUND
 import com.android.systemui.common.shared.colors.SurfaceEffectColors
@@ -36,10 +40,21 @@ object BouncerColors {
     @JvmStatic
     fun Context.pinDigitBg(): Int {
         return if (Flags.bouncerUiRevamp() && Flags.bouncerUiRevamp2()) {
-            return SurfaceEffectColors.surfaceEffect1(context = this)
+            return if (isWindowBlurEnabled()) {
+                SurfaceEffectColors.surfaceEffect1(context = this)
+            } else {
+                getColor(color.bouncer_pin_digit_fallback_bg)
+            }
         } else {
             getColor(NUM_PAD_BACKGROUND)
         }
+    }
+
+    private fun Context.isWindowBlurEnabled(): Boolean {
+        return CROSS_WINDOW_BLUR_SUPPORTED &&
+            ActivityManager.isHighEndGfx() &&
+            !SystemProperties.getBoolean("persist.sysui.disableBlur", false) &&
+            getSystemService(WindowManager::class.java)?.isCrossWindowBlurEnabled == true
     }
 
     @JvmStatic

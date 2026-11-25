@@ -850,6 +850,7 @@ public class KeyguardSecurityContainer extends ConstraintLayout {
     public void enableTransparentMode() {
         mTransparentModeEnabled = true;
         reloadBackgroundColor();
+        reloadPinKeyColors();
     }
 
     /**
@@ -858,6 +859,16 @@ public class KeyguardSecurityContainer extends ConstraintLayout {
     public void disableTransparentMode() {
         mTransparentModeEnabled = false;
         reloadBackgroundColor();
+        reloadPinKeyColors();
+    }
+
+    private void reloadPinKeyColors() {
+        if (mSecurityViewFlipper == null) return;
+        for (int i = 0; i < mSecurityViewFlipper.getChildCount(); i++) {
+            if (mSecurityViewFlipper.getChildAt(i) instanceof KeyguardPinBasedInputView view) {
+                view.reloadColors();
+            }
+        }
     }
 
     private void reloadBackgroundColor() {

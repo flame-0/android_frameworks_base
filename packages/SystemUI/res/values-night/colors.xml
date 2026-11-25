@@ -112,11 +112,11 @@
     <!-- Color of background circle of user avatars in quick settings user switcher -->
     <color name="qs_user_switcher_avatar_background">#3C4043</color>
     <!-- Color of border for keyguard password input when focused -->
-    <color name="bouncer_password_focus_color">@*android:color/system_secondary_dark</color>
+    <color name="bouncer_password_focus_color">@android:color/system_primary_dark</color>
     <!-- BG color for confirm and backspace button in non-auto confirm PIN bouncer.   -->
-    <color name="pin_bouncer_action_button_bg">@color/customColorSurfaceEffect3</color>
-    <!-- Bouncer background when blur is not enabled.   -->
-    <color name="bouncer_fallback_bg">@android:color/system_accent1_800</color>
+    <color name="pin_bouncer_action_button_bg">@android:color/system_primary_dark</color>
+    <!-- BG color for PIN digit keys when blur is not enabled. -->
+    <color name="bouncer_pin_digit_fallback_bg">@android:color/system_surface_container_high_dark</color>
 
     <!-- Accessibility floating menu -->
     <color name="accessibility_floating_menu_background">#B3000000</color> <!-- 70% -->
