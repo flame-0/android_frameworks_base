@@ -85,7 +85,7 @@ fun RecordDetailsSettings(
 
     Surface(
         modifier = modifier,
-        color = MaterialTheme.colorScheme.surface,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
         shape = RoundedCornerShape(28.dp),
     ) {
         Column(

@@ -24,6 +24,7 @@ import static com.android.systemui.util.ColorUtilKt.hexColorString;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.content.res.Resources;
+import android.graphics.Color;
 import android.graphics.Rect;
 import android.os.Bundle;
 import android.util.AttributeSet;
@@ -984,6 +985,10 @@ public class NotificationShelf extends ActivatableNotificationView {
             iconState.hidden = false;
         }
         int backgroundColor = getBackgroundColorWithoutTint();
+        int currentTint = getCurrentBackgroundTint();
+        if (Color.alpha(backgroundColor) != 255 && Color.alpha(currentTint) == 255) {
+            backgroundColor = currentTint;
+        }
         int shelfColor = icon.getContrastedStaticDrawableColor(backgroundColor);
         if (row.isShowingIcon() && shelfColor != StatusBarIconView.NO_COLOR) {
             int iconColor = row.getOriginalIconColor();

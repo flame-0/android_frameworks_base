@@ -83,8 +83,8 @@
     <color name="media_dialog_on_primary">@android:color/system_on_primary_dark</color>
     <color name="media_dialog_secondary">@android:color/system_secondary_dark</color>
     <color name="media_dialog_secondary_container">@android:color/system_secondary_container_dark</color>
-    <color name="media_dialog_surface_container">@android:color/system_surface_container_dark</color>
-    <color name="media_dialog_surface_container_high">@android:color/system_surface_container_high_dark</color>
+    <color name="media_dialog_surface_container">@android:color/system_surface_container_high_dark</color>
+    <color name="media_dialog_surface_container_high">@android:color/system_surface_container_highest_dark</color>
     <color name="media_dialog_on_surface">@android:color/system_on_surface_dark</color>
     <color name="media_dialog_on_surface_variant">@android:color/system_on_surface_variant_dark</color>
     <color name="media_dialog_outline">@android:color/system_outline_dark</color>
@@ -125,12 +125,11 @@
 
     <color name="people_tile_background">@color/material_dynamic_secondary20</color>
 
-    <!-- Dark theme base colors for notification shade/scrim, the alpha component is adjusted
-     programmatically to match the spec -->
-    <color name="notification_scrim_base">@android:color/system_accent1_800</color>
+    <!-- Dark theme base colors for notification shade/scrim, alpha included -->
+    <color name="notification_scrim_base">@color/e_notification_panel</color>
 
     <!-- Dark theme fallback colors for notification shade/scrim -->
-    <color name="shade_panel_fallback">@android:color/system_accent2_800</color>
+    <color name="shade_panel_fallback">@android:color/system_surface_container_lowest_dark</color>
     <color name="notification_scrim_fallback">@android:color/system_surface_dim_dark</color>
 
     <!-- Keyboard shortcut helper dialog -->

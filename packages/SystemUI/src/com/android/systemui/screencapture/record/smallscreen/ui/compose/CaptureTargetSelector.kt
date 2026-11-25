@@ -16,7 +16,6 @@
 
 package com.android.systemui.screencapture.record.smallscreen.ui.compose
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Box
@@ -74,9 +73,11 @@ fun <T> CaptureTargetSelector(
         TextButton(
             onClick = { expanded = true },
             shape = shape,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
             colors =
-                ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
+                ButtonDefaults.textButtonColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                ),
             contentPadding = PaddingValues(horizontal = 16.dp),
             modifier =
                 Modifier.height(itemHeight)
@@ -107,7 +108,7 @@ fun <T> CaptureTargetSelector(
             // -1.dp guarantees overlap with the TextButton border. Otherwise, the dialog doesn't
             // fully cover its top
             offset = DpOffset(0.dp, -itemHeight - 1.dp),
-            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
             onDismissRequest = { expanded = false },
             // DropdownMenu adds unavoidable vertical padding to the content. This offsets it
             modifier = Modifier.width { buttonWidthPx }.padding(vertical = { -8.dp.roundToPx() }),

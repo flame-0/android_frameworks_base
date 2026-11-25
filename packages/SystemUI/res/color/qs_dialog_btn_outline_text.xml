@@ -19,5 +19,5 @@
     <item android:state_enabled="false"
         android:color="@color/materialColorOnSurface"
         android:alpha="0.30"/>
-    <item android:color="@color/materialColorOnSurface"/>
+    <item android:color="@color/materialColorOnSurfaceVariant"/>
 </selector>

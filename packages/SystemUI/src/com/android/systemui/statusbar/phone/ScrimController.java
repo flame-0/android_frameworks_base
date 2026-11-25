@@ -465,6 +465,7 @@ public class ScrimController implements ViewTreeObserver.OnPreDrawListener, Dump
 
         behindScrim.enableBottomEdgeConcave(mClipsQsScrim);
         mNotificationsScrim.enableRoundedCorners(true);
+        mNotificationsScrim.setBlendWithMainColor(false);
 
         final ScrimState[] states = ScrimState.values();
         for (ScrimState scrimState : states) {
@@ -1664,8 +1665,7 @@ public class ScrimController implements ViewTreeObserver.OnPreDrawListener, Dump
 
     private void updateThemeColors() {
         if (mScrimBehind == null) return;
-        int background = mContext.getColor(
-                com.android.internal.R.color.materialColorSurfaceDim);
+        int background = mContext.getColor(R.color.shade_panel_fallback);
         int accent = mContext.getColor(
                 com.android.internal.R.color.materialColorPrimary);
         mColors.setMainColor(background);

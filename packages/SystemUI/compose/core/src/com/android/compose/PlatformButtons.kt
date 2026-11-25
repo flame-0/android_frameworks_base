@@ -160,7 +160,7 @@ private fun filledButtonColors(): ButtonColors {
 
 @Composable
 private fun outlineButtonColors(): ButtonColors {
-    return ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface)
+    return ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @Composable
@@ -172,7 +172,7 @@ private fun iconButtonColors(): IconButtonColors {
 
 @Composable
 private fun outlineButtonBorder(): BorderStroke {
-    return BorderStroke(width = 1.dp, color = MaterialTheme.colorScheme.primary)
+    return BorderStroke(width = 1.dp, color = MaterialTheme.colorScheme.outlineVariant)
 }
 
 @Composable

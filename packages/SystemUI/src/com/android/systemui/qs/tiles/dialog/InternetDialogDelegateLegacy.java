@@ -777,7 +777,7 @@ public class InternetDialogDelegateLegacy implements
         mConnectedWifiIcon.setImageDrawable(
                 mInternetDetailsContentController.getInternetWifiDrawable(mConnectedWifiEntry));
         mWifiSettingsIcon.setColorFilter(
-                mDialog.getContext().getColor(R.color.connected_network_primary_color));
+                mDialog.getContext().getColor(com.android.internal.R.color.materialColorPrimary));
         if (mSecondaryMobileNetworkLayout != null) {
             mSecondaryMobileNetworkLayout.setVisibility(View.GONE);
         }

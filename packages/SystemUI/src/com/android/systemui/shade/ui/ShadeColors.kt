@@ -101,10 +101,7 @@ object ShadeColors {
 
     @JvmStatic
     private fun notificationScrimStandard(context: Context): Int {
-        return ColorUtils.setAlphaComponent(
-            context.getColor(R.color.notification_scrim_base),
-            (0.5f * 255).toInt(),
-        )
+        return context.getColor(R.color.notification_scrim_base)
     }
 
     @JvmStatic
