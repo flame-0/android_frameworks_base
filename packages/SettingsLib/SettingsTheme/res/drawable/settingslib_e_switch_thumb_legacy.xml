@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android"
+    android:paddingLeft="6dp"
+    android:paddingRight="6dp">
+    <item android:drawable="@drawable/settingslib_e_switch_thumb" />
+</layer-list>

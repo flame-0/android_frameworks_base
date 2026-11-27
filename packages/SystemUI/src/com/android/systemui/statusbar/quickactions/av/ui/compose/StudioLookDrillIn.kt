@@ -20,7 +20,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
@@ -29,6 +28,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import com.android.compose.ESwitch
 import com.android.systemui.lifecycle.rememberViewModel
 import com.android.systemui.statusbar.quickactions.av.ui.viewmodel.ButtonViewModel
 import com.android.systemui.statusbar.quickactions.av.ui.viewmodel.StudioLookDrillInViewModel
@@ -87,7 +87,7 @@ fun StudioLookSwitch(shape: Shape, viewModel: ButtonViewModel) {
             }
         },
         trailingContent = {
-            Switch(
+            ESwitch(
                 checked = viewModel.state.isEnabled,
                 onCheckedChange = { scope.launch { viewModel.onClick() } },
             )

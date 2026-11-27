@@ -27,15 +27,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -49,6 +43,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.dp
+import com.android.compose.ESwitch
 import com.android.compose.ui.graphics.painter.rememberDrawablePainter
 import com.android.systemui.accessibility.shortcutchooser.shared.model.AccessibilityTargetModel
 
@@ -188,26 +183,11 @@ private fun Modifier.interactable(
 
 @Composable
 private fun PickerSwitch(checked: Boolean) {
-    Switch(
+    ESwitch(
         checked = checked,
         onCheckedChange = null,
         // Scaling instead of setting width because Switch is a composite composable so setting
         // the width is ignored.
         modifier = Modifier.scale(Constants.ICON_SWITCH_SCALE),
-        thumbContent = {
-            if (checked) {
-                Icon(
-                    imageVector = Icons.Default.Check,
-                    contentDescription = null,
-                    modifier = Modifier.size(SwitchDefaults.IconSize),
-                )
-            } else {
-                Icon(
-                    imageVector = Icons.Default.Close,
-                    contentDescription = null,
-                    modifier = Modifier.size(SwitchDefaults.IconSize),
-                )
-            }
-        },
     )
 }
