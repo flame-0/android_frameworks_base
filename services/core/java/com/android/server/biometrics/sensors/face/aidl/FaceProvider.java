@@ -16,7 +16,6 @@
 
 package com.android.server.biometrics.sensors.face.aidl;
 
-import static android.hardware.face.FaceSensorConfigurations.getIFace;
 import static android.hardware.face.FaceSensorConfigurations.remapFqName;
 
 import android.annotation.NonNull;
@@ -80,6 +79,7 @@ import com.android.server.biometrics.sensors.SensorList;
 import com.android.server.biometrics.sensors.face.ServiceProvider;
 import com.android.server.biometrics.sensors.face.UsageStats;
 import com.android.server.biometrics.sensors.face.hidl.HidlToAidlSensorAdapter;
+import com.android.server.libremobileos.FaceUnlockHelper;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -336,7 +336,7 @@ public class FaceProvider implements IBinder.DeathRecipient, ServiceProvider {
 
         Slog.d(getTag(), "Daemon was null, reconnecting");
 
-        mDaemon = getIFace(IFace.DESCRIPTOR + "/" + mHalInstanceNameCurrent);
+        mDaemon = FaceUnlockHelper.getIFace(IFace.DESCRIPTOR + "/" + mHalInstanceNameCurrent);
         if (mDaemon == null) {
             Slog.e(getTag(), "Unable to get daemon");
             return null;
