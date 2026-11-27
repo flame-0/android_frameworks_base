@@ -115,6 +115,7 @@
 
             <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/bluetooth_toggle"
+                style="@style/Widget.SystemUI.Dialog.Switch"
                 android:layout_width="wrap_content"
                 android:layout_height="68dp"
                 android:gravity="start|center_vertical"
@@ -154,6 +155,7 @@
 
             <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/bluetooth_auto_on_toggle"
+                style="@style/Widget.SystemUI.Dialog.Switch"
                 android:layout_width="wrap_content"
                 android:layout_height="68dp"
                 android:layout_marginBottom="20dp"

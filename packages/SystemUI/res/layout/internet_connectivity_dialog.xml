@@ -179,6 +179,7 @@
                         android:layout_gravity="end|center_vertical">
                         <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/mobile_toggle"
+                            style="@style/Widget.SystemUI.Dialog.Switch"
                             android:contentDescription="@string/mobile_data_settings_title"
                             android:switchMinWidth="@dimen/settingslib_switch_track_width"
                             android:layout_gravity="center"
@@ -233,6 +234,7 @@
                         android:layout_marginBottom="10dp">
                         <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/wifi_toggle"
+                            style="@style/Widget.SystemUI.Dialog.Switch"
                             android:contentDescription="@string/turn_on_wifi"
                             android:switchMinWidth="@dimen/settingslib_switch_track_width"
                             android:layout_gravity="center"

@@ -333,10 +333,12 @@
         <item name="android:background">@null</item>
         <item name="android:clickable">false</item>
         <item name="android:focusable">false</item>
-        <item name="thumbIcon">@drawable/settingslib_expressive_switch_thumb_icon</item>
-        <item name="thumbIconTint">@color/settingslib_expressive_color_switch_thumb_icon</item>
-        <item name="thumbTint">@color/settingslib_expressive_color_switch_thumb</item>
-        <item name="trackTint">@color/settingslib_expressive_color_switch_track</item>
+        <item name="android:thumb">@drawable/settingslib_e_switch_thumb</item>
+        <item name="track">@drawable/settingslib_e_switch_track</item>
+        <item name="thumbTint">@null</item>
+        <item name="trackTint">@null</item>
+        <item name="trackDecoration">@null</item>
+        <item name="thumbIcon">@null</item>
     </style>
 
     <style name="SettingslibMainSwitchStyle.Expressive" parent="SettingslibSwitchStyle.Expressive">

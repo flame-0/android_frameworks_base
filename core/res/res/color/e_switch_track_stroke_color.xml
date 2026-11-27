@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false" android:state_checked="false" android:color="@color/e_on_surface" android:alpha="@dimen/e_disabled_container_alpha" />
+    <item android:color="@android:color/transparent" />
+</selector>

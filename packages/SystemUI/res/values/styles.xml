@@ -1745,4 +1745,14 @@
         <item name="android:windowMinWidthMajor">60%</item>
         <item name="android:windowMinWidthMinor">100%</item>
     </style>
+
+    <style name="Widget.SystemUI.Dialog.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="android:thumb">@drawable/settingslib_e_switch_thumb</item>
+        <item name="track">@drawable/settingslib_e_switch_track</item>
+        <item name="android:background">@drawable/settingslib_e_switch_background</item>
+        <item name="thumbTint">@null</item>
+        <item name="trackTint">@null</item>
+        <item name="trackDecoration">@null</item>
+        <item name="thumbIcon">@null</item>
+    </style>
 </resources>

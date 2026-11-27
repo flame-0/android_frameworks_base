@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android"
+    android:paddingLeft="6dp"
+    android:paddingRight="6dp">
+    <item android:drawable="@drawable/e_switch_track" />
+</layer-list>

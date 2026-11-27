@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <dimen name="switch_disabled">0.75</dimen>
+    <item name="e_state_layer_pressed_alpha" format="float" type="dimen">0.10</item>
+    <item name="e_state_layer_focused_alpha" format="float" type="dimen">0.17</item>
+    <item name="e_state_layer_hovered_alpha" format="float" type="dimen">0.40</item>
+    <item name="e_state_layer_default_alpha" format="float" type="dimen">0.16</item>
+    <item name="e_disabled_container_alpha" format="float" type="dimen">0.10</item>
+    <item name="e_disabled_content_alpha" format="float" type="dimen">0.38</item>
 </resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="settingslib_e_switch_track_on">#2CC766</color>
+    <color name="settingslib_e_switch_track_off">#C8CDD0</color>
+    <color name="settingslib_e_switch_handle">#FFFFFF</color>
+
+    <item name="settingslib_e_state_layer_pressed_alpha" format="float" type="dimen">0.10</item>
+    <item name="settingslib_e_state_layer_focused_alpha" format="float" type="dimen">0.17</item>
+    <item name="settingslib_e_state_layer_hovered_alpha" format="float" type="dimen">0.40</item>
+    <item name="settingslib_e_state_layer_default_alpha" format="float" type="dimen">0.16</item>
+    <item name="settingslib_e_disabled_container_alpha" format="float" type="dimen">0.10</item>
+    <item name="settingslib_e_disabled_content_alpha" format="float" type="dimen">0.38</item>
+</resources>
