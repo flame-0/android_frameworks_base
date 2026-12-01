@@ -20,6 +20,7 @@ import java.lang.reflect.Field;
 import java.util.Arrays;
 
 import android.app.Application;
+import android.content.pm.ApplicationInfo;
 import android.os.Build;
 import android.util.Log;
 
@@ -32,6 +33,7 @@ public final class SafetyNetHooks {
     private static final String SPOOFED_DEVICE_PRODUCT = "walleye";
     private static final String SPOOFED_FINGERPRINT = "google/walleye/walleye:8.1.0/OPM1.171019.011/4448085:user/release-keys";
     private static final String SPOOFED_TYPE_DOCKMANAGER = "userdebug";
+    private static final String LINEAGE_PRODUCT_PREFIX = "lineage_";
 
     private static volatile boolean sIsGms = false;
 
@@ -55,6 +57,18 @@ public final class SafetyNetHooks {
             setBuildField("FINGERPRINT", SPOOFED_FINGERPRINT);
         } else if (DOCKMANAGER_PACKAGE_NAME.equals(app.getPackageName())) {
             setBuildField("TYPE", SPOOFED_TYPE_DOCKMANAGER);
+        } else if (isThirdPartyApp(app)) {
+            hideLineageProduct();
+        }
+    }
+
+    private static boolean isThirdPartyApp(Application app) {
+        return (app.getApplicationInfo().flags & ApplicationInfo.FLAG_SYSTEM) == 0;
+    }
+
+    private static void hideLineageProduct() {
+        if (Build.PRODUCT.startsWith(LINEAGE_PRODUCT_PREFIX)) {
+            setBuildField("PRODUCT", Build.PRODUCT.substring(LINEAGE_PRODUCT_PREFIX.length()));
         }
     }
 
