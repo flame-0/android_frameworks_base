@@ -16,11 +16,11 @@
 
 package com.android.server;
 
-import static android.app.Flags.modesApi;
 import static android.app.Flags.enableCurrentModeTypeBinderCache;
 import static android.app.Flags.enableNightModeBinderCache;
 import static android.app.UiModeManager.ContrastUtils.CONTRAST_DEFAULT_VALUE;
 import static android.app.UiModeManager.DEFAULT_PRIORITY;
+import static android.app.UiModeManager.MODE_ATTENTION_THEME_OVERLAY_NIGHT;
 import static android.app.UiModeManager.MODE_ATTENTION_THEME_OVERLAY_OFF;
 import static android.app.UiModeManager.MODE_NIGHT_AUTO;
 import static android.app.UiModeManager.MODE_NIGHT_CUSTOM;
@@ -1478,11 +1478,15 @@ final class UiModeManagerService extends SystemService {
     private void onCustomTimeUpdated(int user) {
         persistNightMode(user);
         if (mNightMode.get() != MODE_NIGHT_CUSTOM) return;
-        if (shouldApplyAutomaticChangesImmediately()) {
-            unregisterDeviceInactiveListenerLocked();
-            updateLocked(0, 0);
-        } else {
-            registerDeviceInactiveListenerLocked();
+
+        synchronized (mLock) {
+            resetNightModeOverrideLocked();
+            if (shouldApplyAutomaticChangesImmediately()) {
+                unregisterDeviceInactiveListenerLocked();
+                updateLocked(0, 0);
+            } else {
+                registerDeviceInactiveListenerLocked();
+            }
         }
     }
 
@@ -2072,27 +2076,21 @@ final class UiModeManagerService extends SystemService {
     }
 
     private void updateComputedNightModeLocked(boolean activate) {
-        boolean newComputedValue = activate;
-        boolean appliedOverrides = false;
-        if (mNightMode.get() != MODE_NIGHT_YES && mNightMode.get() != UiModeManager.MODE_NIGHT_NO) {
-            if (mOverrideNightModeOn && !newComputedValue) {
-                newComputedValue = true;
-            } else if (mOverrideNightModeOff && newComputedValue) {
-                newComputedValue = false;
-            }
-            appliedOverrides = true;
-        }
+        mComputedNightMode = activate;
 
-        if (modesApi()) {
-            // Computes final night mode values based on Attention Mode.
-            mComputedNightMode = switch (mAttentionModeThemeOverlay) {
-                case (UiModeManager.MODE_ATTENTION_THEME_OVERLAY_NIGHT) -> true;
-                case (UiModeManager.MODE_ATTENTION_THEME_OVERLAY_DAY) -> false;
-                default -> newComputedValue; // case OFF
-            };
+        if (mAttentionModeThemeOverlay != MODE_ATTENTION_THEME_OVERLAY_OFF) {
+            mComputedNightMode = mAttentionModeThemeOverlay == MODE_ATTENTION_THEME_OVERLAY_NIGHT;
+            return;
         }
-
-        if (appliedOverrides) {
+        if (mNightMode.get() == MODE_NIGHT_YES || mNightMode.get() == UiModeManager.MODE_NIGHT_NO) {
+            return;
+        }
+        if (mOverrideNightModeOn && !mComputedNightMode) {
+            mComputedNightMode = true;
+            return;
+        }
+        if (mOverrideNightModeOff && mComputedNightMode) {
+            mComputedNightMode = false;
             return;
         }
 
